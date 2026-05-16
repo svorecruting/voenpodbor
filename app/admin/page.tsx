@@ -28,6 +28,14 @@ import {
   ReviewsEditor,
   FaqEditor,
   AboutEditor,
+  HeaderEditor,
+  VacanciesEditor,
+  QuizEditor,
+  EquipmentEditor,
+  RequirementsEditor,
+  StepsEditor,
+  DocumentsEditor,
+  RegionsEditor,
 } from "@/components/admin/block-editors"
 
 // Content-aware block versions (read from context)
@@ -194,7 +202,9 @@ export default function AdminPage() {
 
       {/* Push content down below the fixed admin toolbar */}
       <div className="pt-10">
-        <SiteHeader />
+        <EditableBlock label="Хедер" editor={<HeaderEditor />}>
+          <SiteHeader />
+        </EditableBlock>
 
         <main className="min-h-screen bg-background py-8">
           <EditableBlock label="Главный экран" editor={<HeroEditor />}>
@@ -213,25 +223,44 @@ export default function AdminPage() {
             <AdminExtraRewardsBlock />
           </EditableBlock>
 
-          {/* Non-editable blocks — wrapped for visual consistency */}
+          {/* Non-editable benefits block */}
           <EditableBlock label="Льготы (редактирование недоступно)" editor={
             <p className="text-sm text-gray-400">Этот блок не имеет редактируемого контента.</p>
           }>
             <BenefitsBlock />
           </EditableBlock>
 
-          <VacanciesBlock />
-          <QuizBlock />
-          <EquipmentBlock />
-          <RequirementsBlock />
-          <StepsBlock />
+          <EditableBlock label="Гарантированное поступление в войска" editor={<VacanciesEditor />}>
+            <VacanciesBlock />
+          </EditableBlock>
+
+          <EditableBlock label="Квиз" editor={<QuizEditor />}>
+            <QuizBlock />
+          </EditableBlock>
+
+          <EditableBlock label="Экипировка от Правительства" editor={<EquipmentEditor />}>
+            <EquipmentBlock />
+          </EditableBlock>
+
+          <EditableBlock label="Требования и условия" editor={<RequirementsEditor />}>
+            <RequirementsBlock />
+          </EditableBlock>
+
+          <EditableBlock label="Этапы заключения контракта" editor={<StepsEditor />}>
+            <StepsBlock />
+          </EditableBlock>
 
           <EditableBlock label="О компании" editor={<AboutEditor />}>
             <AdminAboutBlock />
           </EditableBlock>
 
-          <DocumentsBlock />
-          <RegionsBlock />
+          <EditableBlock label="Необходимые документы" editor={<DocumentsEditor />}>
+            <DocumentsBlock />
+          </EditableBlock>
+
+          <EditableBlock label="Регионы для отправки" editor={<RegionsEditor />}>
+            <RegionsBlock />
+          </EditableBlock>
         </main>
 
         <EditableBlock label="Отзывы" editor={<ReviewsEditor />}>

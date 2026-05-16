@@ -1,21 +1,14 @@
-export function EquipmentBlock() {
-  const items = [
-    "1. Экипировка по сезону",
-    "2. Демисезонный тактический костюм",
-    "3. Ботинки тактические",
-    "4. Спецперчатки",
-    "5. Тёплая мужская тактическая кофта (флис)",
-    "6. Коврик термоизоляционный",
-    "7. Термобельё",
-    "8. Спальный мешок",
-    "9. Непромокаемый вещмешок",
-    "10. Набор в подсумке/средства личной гигиены",
-    "11. Тактическая медицинская аптечка в сборе",
-  ]
+"use client"
 
-  const half = Math.ceil(items.length / 2)
-  const itemsLeft = items.slice(0, half)
-  const itemsRight = items.slice(half)
+import { useSiteContent } from "@/lib/content-context"
+
+export function EquipmentBlock() {
+  const { content } = useSiteContent()
+  const eq = content.equipment
+
+  const half = Math.ceil(eq.items.length / 2)
+  const itemsLeft = eq.items.slice(0, half)
+  const itemsRight = eq.items.slice(half)
 
   return (
     <section
@@ -29,23 +22,17 @@ export function EquipmentBlock() {
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <div
           className="relative rounded-2xl overflow-hidden"
-          style={{
-            backgroundColor: "#1e1e1e",
-          }}
+          style={{ backgroundColor: "#1e1e1e" }}
         >
-          {/* Backpack image — absolutely positioned, blend-mode removes white bg */}
+          {/* Backpack image */}
           <img
             src="/backpack.jpg"
             alt=""
             aria-hidden="true"
             className="absolute inset-y-0 right-0 h-full pointer-events-none"
-            style={{
-              width: "auto",
-              objectFit: "cover",
-              objectPosition: "center",
-            }}
+            style={{ width: "auto", objectFit: "cover", objectPosition: "center" }}
           />
-          {/* Gradient overlay: opaque dark left → transparent right */}
+          {/* Gradient overlay */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -71,9 +58,13 @@ export function EquipmentBlock() {
                   marginBottom: "clamp(0.4rem, 1.5vw, 0.75rem)",
                 }}
               >
-                Получите современную{" "}
-                <span style={{ color: "#c0392b" }}>экипировку</span>{" "}
-                от Правительства
+                {eq.heading.includes("экипировку") ? (
+                  <>
+                    {eq.heading.split("экипировку")[0]}
+                    <span style={{ color: "#c0392b" }}>экипировку</span>
+                    {eq.heading.split("экипировку")[1]}
+                  </>
+                ) : eq.heading}
               </h2>
 
               <div
@@ -111,8 +102,6 @@ export function EquipmentBlock() {
                 </ul>
               </div>
             </div>
-
-
           </div>
         </div>
       </div>

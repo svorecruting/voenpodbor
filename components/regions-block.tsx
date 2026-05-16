@@ -3,17 +3,7 @@
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-
-const cities = [
-  { name: "Санкт-Петербург", image: "/cities/spb.jpg" },
-  { name: "Нижний Новгород", image: "/cities/nn.jpg" },
-  { name: "Краснодар",       image: "/cities/krasnodar.jpg" },
-  { name: "Казань",          image: "/cities/kazan.jpg" },
-  { name: "Уфа",             image: "/cities/ufa.jpg" },
-  { name: "Тюмень",          image: "/cities/tyumen.jpg" },
-  { name: "Челябинск",       image: "/cities/chelyabinsk.jpg" },
-  { name: "Самара",          image: "/cities/samara.jpg" },
-]
+import { useSiteContent } from "@/lib/content-context"
 
 function getVisible(w: number) {
   if (w < 480) return 1
@@ -22,6 +12,9 @@ function getVisible(w: number) {
 }
 
 export function RegionsBlock() {
+  const { content } = useSiteContent()
+  const reg = content.regions
+
   const [startIndex, setStartIndex] = useState(0)
   const [visible, setVisible] = useState(3)
 
@@ -32,11 +25,16 @@ export function RegionsBlock() {
     return () => window.removeEventListener("resize", update)
   }, [])
 
+  // Reset index if content changes (e.g. regions removed)
+  useEffect(() => {
+    setStartIndex(0)
+  }, [reg.regions.length])
+
   const canPrev = startIndex > 0
-  const canNext = startIndex + visible < cities.length
+  const canNext = startIndex + visible < reg.regions.length
   const prev = () => { if (canPrev) setStartIndex((i) => i - 1) }
   const next = () => { if (canNext) setStartIndex((i) => i + 1) }
-  const shown = cities.slice(startIndex, startIndex + visible)
+  const shown = reg.regions.slice(startIndex, startIndex + visible)
 
   return (
     <section
@@ -56,11 +54,14 @@ export function RegionsBlock() {
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >
-          <span style={{ color: "#c0392b" }}>Регионы</span>{" "}
-          <span style={{ color: "#1a1a1a" }}>для отправки</span>
+          <span style={{ color: "#c0392b" }}>
+            {reg.heading.split(" ")[0]}
+          </span>{" "}
+          <span style={{ color: "#1a1a1a" }}>
+            {reg.heading.split(" ").slice(1).join(" ")}
+          </span>
         </h2>
 
-        {/* Slider with inline nav arrows on mobile */}
         <div style={{ display: "flex", alignItems: "center", gap: "clamp(0.5rem, 1.5vw, 1rem)" }}>
           <button
             onClick={prev}
@@ -87,7 +88,13 @@ export function RegionsBlock() {
             {shown.map((city) => (
               <div key={city.name} style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                 <div className="relative w-full rounded-xl overflow-hidden" style={{ aspectRatio: "4/3" }}>
-                  <Image src={city.image} alt={city.name} fill className="object-cover" />
+                  <Image
+                    src={city.image}
+                    alt={city.name}
+                    fill
+                    className="object-cover"
+                    unoptimized={city.image.startsWith("data:")}
+                  />
                 </div>
                 <p style={{ color: "#1a1a1a", fontSize: "clamp(0.8rem, 2.5vw, 1.125rem)", fontWeight: 400 }}>
                   {city.name}
@@ -131,7 +138,7 @@ export function RegionsBlock() {
               width: "clamp(200px, 60%, 400px)",
             }}
           >
-            Все регионы
+            {reg.buttonLabel}
           </button>
         </div>
       </div>
