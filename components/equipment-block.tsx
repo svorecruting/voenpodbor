@@ -29,8 +29,22 @@ export function EquipmentBlock() {
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <div
           className="relative rounded-2xl overflow-hidden"
-          style={{ backgroundColor: "#1e1e1e" }}
+          style={{
+            backgroundColor: "#1e1e1e",
+            backgroundImage: "url(/backpack.jpg)",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "right center",
+            backgroundSize: "auto 100%",
+          }}
         >
+          {/* Gradient overlay: opaque dark left → transparent right */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(to right, rgba(30,30,30,1) 0%, rgba(30,30,30,1) 35%, rgba(30,30,30,0.85) 50%, rgba(30,30,30,0.4) 68%, rgba(30,30,30,0) 80%)",
+            }}
+          />
           <div className="equipment-inner" style={{ display: "flex", alignItems: "stretch" }}>
             {/* Text content */}
             <div
@@ -38,6 +52,8 @@ export function EquipmentBlock() {
                 flex: 1,
                 minWidth: 0,
                 padding: "clamp(1.25rem, 4vw, 2.5rem)",
+                position: "relative",
+                zIndex: 1,
               }}
             >
               <h2
@@ -88,33 +104,12 @@ export function EquipmentBlock() {
               </div>
             </div>
 
-            {/* Backpack image — hidden on very small screens */}
-            <div
-              className="equipment-backpack-col relative flex-shrink-0 flex items-end justify-center"
-              style={{ width: "clamp(100px, 22vw, 300px)" }}
-            >
-              <img
-                src="/backpack.jpg"
-                alt="Тактический рюкзак"
-                style={{
-                  width: "90%",
-                  maxWidth: "260px",
-                  objectFit: "contain",
-                  position: "relative",
-                  marginBottom: "-2px",
-                  marginTop: "clamp(-10px, -3vw, -40px)",
-                  filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.5))",
-                }}
-              />
-            </div>
+
           </div>
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 420px) {
-          .equipment-backpack-col { display: none !important; }
-        }
         @media (min-width: 500px) {
           .equipment-list-grid { grid-template-columns: 1fr 1fr !important; }
         }
