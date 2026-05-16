@@ -19,8 +19,12 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-100 shadow-sm">
       <div
-        className="container-fluid"
         style={{
+          width: "100%",
+          maxWidth: 1280,
+          margin: "0 auto",
+          paddingLeft: "clamp(1.5rem, 5vw, 5rem)",
+          paddingRight: "clamp(1.5rem, 5vw, 5rem)",
           display: "flex",
           alignItems: "center",
           gap: "clamp(0.5rem, 2vw, 1.5rem)",
@@ -72,7 +76,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* Right side — desktop */}
+        {/* Right side — desktop only */}
         <div
           className="nav-desktop"
           style={{
@@ -120,7 +124,7 @@ export function SiteHeader() {
           </a>
         </div>
 
-        {/* Burger — only at <500px */}
+        {/* Burger + Написать — only at <500px */}
         <div className="nav-mobile" style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginLeft: "auto" }}>
           <a
             href="https://t.me/"
@@ -176,10 +180,10 @@ export function SiteHeader() {
       )}
 
       <style>{`
-        /* Show desktop nav above 500px, show burger below */
+        /* Desktop: show nav links, hide burger */
         .nav-desktop { display: flex; }
         .nav-mobile  { display: none; }
-        .nav-mobile-drawer { display: block; }
+        /* Mobile (≤500px): hide nav links, show burger */
         @media (max-width: 500px) {
           .nav-desktop { display: none !important; }
           .nav-mobile  { display: flex !important; }
