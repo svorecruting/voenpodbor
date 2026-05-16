@@ -102,13 +102,31 @@ export function StepsBlock() {
             </div>
           ))}
 
-          {/* Dark card — step 05 */}
+          {/* Dark card — step 05 with soldier as background */}
           <div
-            className="rounded-2xl flex flex-col overflow-hidden relative steps-dark-card"
-            style={{ background: "#1e1e1e", minHeight: "clamp(220px, 50vw, 400px)" }}
+            className="rounded-2xl overflow-hidden relative steps-dark-card"
+            style={{
+              background: "#1e1e1e",
+              backgroundImage: "url(/soldier.jpg)",
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "center top",
+              backgroundSize: "cover",
+              minHeight: "clamp(220px, 50vw, 400px)",
+            }}
           >
-            <div style={{ padding: "clamp(1rem,3vw,1.5rem)", position: "relative", zIndex: 10 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: "clamp(0.75rem,2vw,1rem)" }}>
+            {/* Gradient overlay — dark at bottom where text sits, fades up */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(to top, rgba(30,30,30,1) 0%, rgba(30,30,30,1) 35%, rgba(30,30,30,0.7) 60%, rgba(30,30,30,0.2) 80%, rgba(30,30,30,0) 100%)",
+              }}
+            />
+            <div
+              className="absolute bottom-0 left-0 right-0"
+              style={{ padding: "clamp(1rem,3vw,1.5rem)", zIndex: 10 }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: "clamp(0.5rem,1.5vw,0.75rem)" }}>
                 <svg width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="18" cy="18" r="10"/><circle cx="18" cy="18" r="4"/>
                   <line x1="18" y1="4" x2="18" y2="8"/><line x1="18" y1="28" x2="18" y2="32"/>
@@ -121,10 +139,6 @@ export function StepsBlock() {
                 После завершения оформления вы получите экипировку, пройдете обучение и отправитесь к месту службы. Мы окажем вам полную поддержку на всех этапах.
               </p>
             </div>
-            <div className="relative flex-1" style={{ minHeight: "clamp(100px, 25vw, 220px)" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/soldier.jpg" alt="Военнослужащий" className="absolute inset-0 w-full h-full object-cover object-top" />
-            </div>
           </div>
         </div>
       </div>
@@ -132,13 +146,11 @@ export function StepsBlock() {
       <style>{`
         @media (min-width: 480px) {
           .steps-grid { grid-template-columns: repeat(2, 1fr) !important; }
-          .steps-dark-card { grid-column: span 2; flex-direction: row; }
-          .steps-dark-card > div:last-child { min-height: unset !important; min-width: 40%; }
+          .steps-dark-card { grid-column: span 2; }
         }
         @media (min-width: 900px) {
           .steps-grid { grid-template-columns: repeat(5, 1fr) !important; }
-          .steps-dark-card { grid-column: span 1; flex-direction: column; }
-          .steps-dark-card > div:last-child { min-height: clamp(100px, 18vw, 260px) !important; }
+          .steps-dark-card { grid-column: span 1; }
         }
       `}</style>
     </section>
