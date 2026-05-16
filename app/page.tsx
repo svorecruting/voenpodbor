@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/site-header"
 import { HeroBlock } from "@/components/hero-block"
 import { PaymentsBlock } from "@/components/payments-block"
 import { BonusesBlock } from "@/components/bonuses-block"
@@ -18,6 +19,7 @@ import { SiteFooter } from "@/components/site-footer"
 export default function Home() {
   return (
     <>
+      <SiteHeader />
       <main className="min-h-screen bg-background py-8">
         <HeroBlock />
         <PaymentsBlock />
