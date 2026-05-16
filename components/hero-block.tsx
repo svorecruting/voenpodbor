@@ -35,12 +35,12 @@ export function HeroBlock() {
           backgroundSize: "auto 100%",
         }}
       >
-        {/* Dark overlay on the left so text stays readable */}
+        {/* Smooth overlay: solid bg on far left, fades fully transparent by ~70% */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to right, var(--hero-bg) 35%, rgba(30,20,10,0.75) 65%, transparent 100%)",
+              "linear-gradient(to right, var(--hero-bg) 0%, var(--hero-bg) 25%, rgba(26,18,10,0.85) 45%, rgba(26,18,10,0.4) 60%, transparent 72%)",
           }}
         />
 
