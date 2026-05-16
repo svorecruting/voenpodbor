@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import { FileText, Plane, Shirt, Coins } from "lucide-react"
 import { useSiteContent } from "@/lib/content-context"
 
@@ -25,30 +24,32 @@ export function HeroBlock() {
         paddingBottom: "clamp(0.75rem, 2vw, 2rem)",
       }}
     >
-      {/* Hero card */}
+      {/* Hero card — soldier is background-image aligned right */}
       <div
         className="relative w-full rounded-2xl overflow-hidden hero-card"
-        style={{ backgroundColor: "var(--hero-bg)" }}
+        style={{
+          backgroundColor: "var(--hero-bg)",
+          backgroundImage: `url(${hero.heroImage})`,
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "right bottom",
+          backgroundSize: "auto 100%",
+        }}
       >
-        {/* Glow */}
+        {/* Dark overlay on the left so text stays readable */}
         <div
-          className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
-            width: "clamp(150px, 40vw, 520px)",
-            height: "clamp(150px, 40vw, 520px)",
-            borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(80,60,40,0.55) 0%, rgba(30,20,10,0.25) 55%, transparent 75%)",
+              "linear-gradient(to right, var(--hero-bg) 35%, rgba(30,20,10,0.75) 65%, transparent 100%)",
           }}
         />
 
-        {/* Content row */}
-        <div className="relative z-10 flex w-full hero-content-row" style={{ alignItems: "stretch" }}>
-          {/* Left: text + CTA */}
+        {/* Content — text only, left-aligned, z above overlay */}
+        <div className="relative z-10 flex w-full" style={{ alignItems: "stretch" }}>
           <div
             className="hero-text-col"
             style={{
-              flex: "1 1 0",
+              flex: "0 1 clamp(260px, 55%, 680px)",
               minWidth: 0,
               display: "flex",
               flexDirection: "column",
@@ -105,27 +106,6 @@ export function HeroBlock() {
               {hero.ctaLabel}
             </button>
           </div>
-
-          {/* Right: soldier image */}
-          <div
-            className="hero-soldier-col"
-            style={{
-              flexShrink: 0,
-              width: "clamp(120px, 32vw, 460px)",
-              position: "relative",
-              alignSelf: "stretch",
-              minHeight: "clamp(200px, 40vw, 500px)",
-            }}
-          >
-            <Image
-              src={hero.heroImage}
-              alt="Военнослужащий"
-              fill
-              className="object-cover object-top"
-              unoptimized={hero.heroImage.startsWith("data:")}
-              priority
-            />
-          </div>
         </div>
       </div>
 
@@ -165,13 +145,13 @@ export function HeroBlock() {
       </div>
 
       <style>{`
-        .hero-card { min-height: clamp(200px, 45vw, 500px); }
-        /* Stack text full-width, hide soldier below 480px */
+        .hero-card { min-height: clamp(220px, 45vw, 500px); }
         @media (max-width: 480px) {
-          .hero-soldier-col { display: none !important; }
-          .hero-card { min-height: unset; }
+          .hero-card {
+            background-position: right -60px bottom !important;
+            background-size: auto 80% !important;
+          }
         }
-        /* 4-col features from 600px */
         @media (min-width: 600px) {
           .hero-features { grid-template-columns: repeat(4, 1fr) !important; }
         }
