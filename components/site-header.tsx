@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useState } from "react"
-import { ChevronDown, Send, Menu, X, Phone } from "lucide-react"
+import { ChevronDown, Menu, X } from "lucide-react"
 
 const navItems = [
   { label: "Вакансии", hasDropdown: true },
@@ -13,20 +13,45 @@ const navItems = [
   { label: "О компании", hasDropdown: true },
 ]
 
+const telegramSvg = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+  </svg>
+)
+
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white shadow-sm">
 
-      {/* ── TOP BAR (mobile only) ── */}
+      {/* ── TOP BAR — desktop only ── */}
+      <div className="desktop-topbar" style={{
+        backgroundColor: "#1a1a1a",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "0 clamp(0.75rem, 2vw, 1.5rem)",
+        height: 30,
+        maxWidth: "100%",
+      }}>
+        <span style={{ color: "#fff", fontSize: "0.7rem", fontWeight: 500, letterSpacing: "0.02em" }}>
+          По всей России
+        </span>
+        <a
+          href="tel:+78001234567"
+          style={{ color: "#fff", fontSize: "0.7rem", fontWeight: 600, textDecoration: "none", letterSpacing: "0.02em" }}
+        >
+          8 800 123-45-67
+        </a>
+      </div>
+
+      {/* ── TOP BAR — mobile only ── */}
       <div className="mobile-topbar" style={{
         backgroundColor: "#1a1a1a",
-        display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
         padding: "0 1rem",
-        height: 32,
+        height: 30,
       }}>
         <span style={{ color: "#fff", fontSize: "0.68rem", fontWeight: 500, letterSpacing: "0.01em" }}>
           По всей России
@@ -51,7 +76,6 @@ export function SiteHeader() {
           alignItems: "center",
           gap: "clamp(0.5rem, 2vw, 1.5rem)",
           height: "clamp(3rem, 7vw, 3.75rem)",
-          borderBottom: "1px solid #f0f0f0",
         }}
       >
         {/* Logo */}
@@ -98,54 +122,68 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* Right side — desktop only */}
+        {/* Desktop right — messenger buttons only, no phone */}
         <div
           className="nav-desktop"
           style={{
             alignItems: "center",
-            gap: "clamp(0.4rem, 1vw, 0.75rem)",
+            gap: "clamp(0.4rem, 0.8vw, 0.6rem)",
             flexShrink: 0,
           }}
         >
-          <a
-            href="tel:+78001234567"
-            className="font-medium text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap flex items-center"
-            style={{ fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)", minHeight: 44 }}
-          >
-            8 800 123-45-67
-          </a>
-          <button
-            className="rounded-lg overflow-hidden border border-gray-200 hover:opacity-90 transition-opacity shrink-0"
-            aria-label="Куратор"
-            style={{ width: "clamp(28px, 3vw, 36px)", height: "clamp(28px, 3vw, 36px)" }}
-          >
-            <Image
-              src="/max012.webp"
-              alt="Куратор"
-              width={36}
-              height={36}
-              className="w-full h-full object-cover"
-            />
-          </button>
+          {/* Telegram — rectangular with label */}
           <a
             href="https://t.me/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center bg-[#c0392b] hover:bg-[#a93226] text-white font-semibold transition-colors whitespace-nowrap"
+            aria-label="Написать в Telegram"
+            className="flex items-center hover:opacity-80 transition-opacity"
             style={{
-              gap: "clamp(0.25rem, 0.5vw, 0.4rem)",
-              padding: "clamp(0.35rem, 0.8vw, 0.5rem) clamp(0.6rem, 1.5vw, 1rem)",
-              fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)",
-              borderRadius: "0.5rem",
-              minHeight: 44,
+              gap: "0.4rem",
+              padding: "0.35rem 0.75rem",
+              borderRadius: 8,
+              border: "1.5px solid #c0392b",
+              backgroundColor: "transparent",
+              color: "#c0392b",
+              fontSize: "clamp(0.7rem, 1vw, 0.82rem)",
+              fontWeight: 600,
+              whiteSpace: "nowrap",
+              minHeight: 36,
             }}
           >
-            <Send size={13} />
-            Написать
+            {telegramSvg}
+            Telegram
+          </a>
+
+          {/* MAX — square icon button */}
+          <a
+            href="https://max.ru/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Написать в MAX"
+            className="flex items-center justify-center hover:opacity-80 transition-opacity"
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 8,
+              border: "1.5px solid #c0392b",
+              backgroundColor: "transparent",
+              flexShrink: 0,
+            }}
+          >
+            <img
+              src="/icons/max-icon.png"
+              alt="MAX"
+              width={18}
+              height={18}
+              style={{
+                filter: "brightness(0) saturate(100%) invert(18%) sepia(85%) saturate(1200%) hue-rotate(345deg) brightness(90%) contrast(110%)",
+              }}
+            />
           </a>
         </div>
 
-        {/* Mobile main row — logo already shown above, here: messenger buttons + burger */}
+        {/* Mobile main row — messenger buttons + burger */}
         <div className="nav-mobile" style={{ alignItems: "center", gap: "0.5rem", marginLeft: "auto" }}>
           {/* Telegram */}
           <a
@@ -169,7 +207,7 @@ export function SiteHeader() {
               <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
             </svg>
           </a>
-          {/* MAX messenger */}
+          {/* MAX */}
           <a
             href="https://max.ru/"
             target="_blank"
@@ -187,15 +225,13 @@ export function SiteHeader() {
               flexShrink: 0,
             }}
           >
-            {/* MAX messenger logo tinted to site red via CSS filter */}
             <img
               src="/icons/max-icon.png"
               alt=""
               width={18}
               height={18}
               style={{
-                filter:
-                  "brightness(0) saturate(100%) invert(18%) sepia(85%) saturate(1200%) hue-rotate(345deg) brightness(90%) contrast(110%)",
+                filter: "brightness(0) saturate(100%) invert(18%) sepia(85%) saturate(1200%) hue-rotate(345deg) brightness(90%) contrast(110%)",
               }}
             />
           </a>
@@ -239,14 +275,16 @@ export function SiteHeader() {
       )}
 
       <style>{`
-        .nav-desktop { display: flex !important; }
-        .nav-mobile  { display: none !important; }
-        .mobile-topbar { display: none !important; }
+        .desktop-topbar { display: flex !important; }
+        .mobile-topbar  { display: none !important; }
+        .nav-desktop    { display: flex !important; }
+        .nav-mobile     { display: none !important; }
         .nav-mobile-drawer { display: block; }
         @media (max-width: 500px) {
+          .desktop-topbar { display: none !important; }
+          .mobile-topbar  { display: flex !important; }
           .nav-desktop    { display: none !important; }
           .nav-mobile     { display: flex !important; }
-          .mobile-topbar  { display: flex !important; }
         }
       `}</style>
     </header>
