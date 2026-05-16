@@ -43,8 +43,6 @@ export function EquipmentBlock() {
               width: "auto",
               objectFit: "cover",
               objectPosition: "center",
-              mixBlendMode: "multiply",
-              filter: "brightness(0.85) contrast(1.1)",
             }}
           />
           {/* Gradient overlay: opaque dark left → transparent right */}
