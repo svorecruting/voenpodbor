@@ -33,16 +33,16 @@ export function BenefitsBlock() {
       style={{
         paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
         paddingRight: "clamp(0.75rem, 3vw, 4rem)",
-        paddingTop: "clamp(2rem, 4vw, 4rem)",
-        paddingBottom: "clamp(2rem, 4vw, 4rem)",
+        paddingTop: "clamp(1.5rem, 4vw, 4rem)",
+        paddingBottom: "clamp(1.5rem, 4vw, 4rem)",
       }}
     >
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <h2
           className="font-bold leading-tight text-balance"
           style={{
-            fontSize: "clamp(1.3rem, 3vw, 2rem)",
-            marginBottom: "clamp(1.25rem, 3vw, 2.5rem)",
+            fontSize: "clamp(1.2rem, 4vw, 2rem)",
+            marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >
           <span style={{ color: "#c0392b" }}>Льготы участникам СВО и гарантии</span>{" "}
@@ -50,41 +50,40 @@ export function BenefitsBlock() {
         </h2>
 
         {/* Tabs */}
-        <div style={{ marginBottom: "clamp(1.25rem, 2.5vw, 2.5rem)" }}>
-          <div style={{ display: "flex" }}>
-            {["Льготы военнослужащим СВО", "Льготы семьям СВО"].map((label, i) => (
-              <button
-                key={label}
-                onClick={() => setActiveTab(i)}
-                style={{
-                  flex: 1,
-                  paddingBottom: "0.75rem",
-                  paddingTop: "0.5rem",
-                  fontSize: "clamp(0.72rem, 1.1vw, 0.875rem)",
-                  fontWeight: "normal",
-                  color: activeTab === i ? "#c0392b" : "#1a1a1a",
-                  borderBottom: activeTab === i ? "2px solid #c0392b" : "2px solid #1a1a1a",
-                  transition: "color 0.2s",
-                  minHeight: 44,
-                  background: "none",
-                  border: "none",
-                  borderBottom: activeTab === i ? "2px solid #c0392b" : "2px solid #1a1a1a",
-                  cursor: "pointer",
-                  textAlign: "center",
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        <div style={{ marginBottom: "clamp(1rem, 2.5vw, 2.5rem)", display: "flex" }}>
+          {["Льготы военнослужащим СВО", "Льготы семьям СВО"].map((label, i) => (
+            <button
+              key={label}
+              onClick={() => setActiveTab(i)}
+              style={{
+                flex: 1,
+                paddingBottom: "0.75rem",
+                paddingTop: "0.5rem",
+                fontSize: "clamp(0.72rem, 2.5vw, 0.875rem)",
+                fontWeight: "normal",
+                color: activeTab === i ? "#c0392b" : "#1a1a1a",
+                borderBottom: activeTab === i ? "2px solid #c0392b" : "2px solid #d0d0d0",
+                transition: "color 0.2s, border-color 0.2s",
+                minHeight: 44,
+                background: "none",
+                border: "none",
+                borderBottom: activeTab === i ? "2px solid #c0392b" : "2px solid #d0d0d0",
+                cursor: "pointer",
+                textAlign: "center",
+              }}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
-        {/* Items — auto-fit, min 200px */}
+        {/* Items — 1 col on mobile, 2 from 420px, 3 from 700px */}
         <div
+          className="benefits-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))",
-            gap: "clamp(1rem, 2.5vw, 2rem) clamp(1.5rem, 3vw, 3rem)",
+            gridTemplateColumns: "1fr",
+            gap: "clamp(1rem, 3vw, 2rem) clamp(1.5rem, 3vw, 3rem)",
           }}
         >
           {items.map((item) => (
@@ -95,10 +94,10 @@ export function BenefitsBlock() {
                   backgroundColor: "#1e1e1e",
                   color: "#c0392b",
                   borderRadius: "4px",
-                  width: "clamp(28px, 3.5vw, 36px)",
-                  height: "clamp(28px, 3.5vw, 36px)",
-                  fontSize: "clamp(0.7rem, 1vw, 0.875rem)",
-                  marginBottom: "clamp(0.5rem, 1vw, 1rem)",
+                  width: "clamp(26px, 5vw, 36px)",
+                  height: "clamp(26px, 5vw, 36px)",
+                  fontSize: "clamp(0.7rem, 2vw, 0.875rem)",
+                  marginBottom: "clamp(0.4rem, 1vw, 0.75rem)",
                   flexShrink: 0,
                 }}
               >
@@ -106,17 +105,26 @@ export function BenefitsBlock() {
               </div>
               <h3
                 className="font-bold text-foreground leading-snug whitespace-pre-line"
-                style={{ fontSize: "clamp(0.8rem, 1.1vw, 0.9375rem)", marginBottom: "0.375rem" }}
+                style={{ fontSize: "clamp(0.82rem, 2.5vw, 0.9375rem)", marginBottom: "0.375rem" }}
               >
                 {item.title}
               </h3>
-              <p className="leading-relaxed" style={{ color: "#555555", fontSize: "clamp(0.72rem, 1vw, 0.875rem)" }}>
+              <p className="leading-relaxed" style={{ color: "#555555", fontSize: "clamp(0.75rem, 2vw, 0.875rem)" }}>
                 {item.desc}
               </p>
             </div>
           ))}
         </div>
       </div>
+
+      <style>{`
+        @media (min-width: 420px) {
+          .benefits-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (min-width: 700px) {
+          .benefits-grid { grid-template-columns: repeat(3, 1fr) !important; }
+        }
+      `}</style>
     </section>
   )
 }

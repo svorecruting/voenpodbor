@@ -13,25 +13,25 @@ export function PaymentsBlock() {
       className="flex items-center rounded-2xl"
       style={{
         backgroundColor: "#f0f0f0",
-        gap: "clamp(0.75rem, 2vw, 1.5rem)",
-        padding: "clamp(0.75rem, 2vw, 1.25rem) clamp(0.75rem, 2vw, 1.5rem)",
+        gap: "clamp(0.5rem, 2vw, 1.5rem)",
+        padding: "clamp(0.65rem, 2vw, 1.25rem) clamp(0.75rem, 2vw, 1.5rem)",
       }}
     >
       <span
         className="flex-shrink-0 font-medium"
-        style={{ color: "#b0b0b0", fontSize: "clamp(0.8rem, 1.1vw, 1rem)", minWidth: "1.5rem" }}
+        style={{ color: "#b0b0b0", fontSize: "clamp(0.8rem, 2vw, 1rem)", minWidth: "1.25rem" }}
       >
         {item.num}
       </span>
       <span
         className="flex-1 text-foreground whitespace-pre-line leading-snug"
-        style={{ fontSize: "clamp(0.8rem, 1.1vw, 0.9375rem)" }}
+        style={{ fontSize: "clamp(0.75rem, 2vw, 0.9375rem)" }}
       >
         {item.label}
       </span>
       <span
         className="flex-shrink-0 font-bold text-right"
-        style={{ color: "var(--cta-red)", fontSize: "clamp(0.8rem, 1.3vw, 1.0625rem)" }}
+        style={{ color: "var(--cta-red)", fontSize: "clamp(0.75rem, 2.5vw, 1.0625rem)", whiteSpace: "nowrap" }}
       >
         {item.amount}
       </span>
@@ -44,15 +44,15 @@ export function PaymentsBlock() {
       style={{
         paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
         paddingRight: "clamp(0.75rem, 3vw, 4rem)",
-        paddingTop: "clamp(2rem, 4vw, 4rem)",
-        paddingBottom: "clamp(2rem, 4vw, 4rem)",
+        paddingTop: "clamp(1.5rem, 4vw, 4rem)",
+        paddingBottom: "clamp(1.5rem, 4vw, 4rem)",
       }}
     >
       <h2
         className="font-bold text-foreground text-balance"
         style={{
-          fontSize: "clamp(1.3rem, 3vw, 2.5rem)",
-          marginBottom: "clamp(1.5rem, 3vw, 2.5rem)",
+          fontSize: "clamp(1.2rem, 4vw, 2.5rem)",
+          marginBottom: "clamp(1rem, 3vw, 2.5rem)",
         }}
       >
         Денежные{" "}
@@ -60,20 +60,20 @@ export function PaymentsBlock() {
         контрактникам в зоне СВО
       </h2>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
-          gap: "clamp(0.5rem, 1.5vw, 0.75rem)",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: "clamp(0.5rem, 1vw, 0.75rem)" }}>
-          {left.map((p, i) => <Row key={i} item={p} />)}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: "clamp(0.5rem, 1vw, 0.75rem)" }}>
-          {right.map((p, i) => <Row key={i} item={p} />)}
-        </div>
+      {/* Single column on mobile, two columns from 580px */}
+      <div className="payments-grid" style={{ display: "flex", flexDirection: "column", gap: "clamp(0.4rem, 1vw, 0.75rem)" }}>
+        {payments.map((p, i) => <Row key={i} item={p} />)}
       </div>
+
+      <style>{`
+        @media (min-width: 580px) {
+          .payments-grid {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(0.4rem, 1vw, 0.75rem) clamp(0.75rem, 2vw, 1.5rem);
+          }
+        }
+      `}</style>
     </section>
   )
 }
