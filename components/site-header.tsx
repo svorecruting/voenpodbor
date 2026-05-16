@@ -52,7 +52,6 @@ export function SiteHeader() {
           className="nav-desktop"
           style={{
             flex: 1,
-            display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
             justifyContent: "center",
@@ -80,7 +79,6 @@ export function SiteHeader() {
         <div
           className="nav-desktop"
           style={{
-            display: "flex",
             alignItems: "center",
             gap: "clamp(0.4rem, 1vw, 0.75rem)",
             flexShrink: 0,
@@ -125,7 +123,7 @@ export function SiteHeader() {
         </div>
 
         {/* Burger + Написать — only at <500px */}
-        <div className="nav-mobile" style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginLeft: "auto" }}>
+        <div className="nav-mobile" style={{ alignItems: "center", gap: "0.5rem", marginLeft: "auto" }}>
           <a
             href="https://t.me/"
             target="_blank"
@@ -180,10 +178,8 @@ export function SiteHeader() {
       )}
 
       <style>{`
-        /* Desktop: show nav links, hide burger */
-        .nav-desktop { display: flex; }
-        .nav-mobile  { display: none; }
-        /* Mobile (≤500px): hide nav links, show burger */
+        .nav-desktop { display: flex !important; }
+        .nav-mobile  { display: none !important; }
         @media (max-width: 500px) {
           .nav-desktop { display: none !important; }
           .nav-mobile  { display: flex !important; }
