@@ -35,17 +35,17 @@ export function RegionsBlock() {
 
   return (
     <section className="bg-white py-14 px-6">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto pr-16">
         {/* Heading */}
         <h2 className="text-3xl font-bold mb-10">
           <span className="text-[#c0392b]">Регионы</span>{" "}
           <span className="text-[#1a1a1a]">для отправки</span>
         </h2>
 
-        {/* Slider row */}
-        <div className="flex items-start gap-6">
+        {/* Slider row — relative so arrow can be anchored to image center */}
+        <div className="relative">
           {/* Cards */}
-          <div className="flex gap-6 flex-1 min-w-0">
+          <div className="flex gap-6">
             {visible.map((city) => (
               <div key={city.name} className="flex flex-col gap-3 flex-1 min-w-0">
                 {/* Photo */}
@@ -73,8 +73,16 @@ export function RegionsBlock() {
               ))}
           </div>
 
-          {/* Next / Prev buttons */}
-          <div className="flex flex-col gap-3 pt-[calc(50%-56px)] shrink-0">
+          {/* Arrow — absolutely positioned at the right edge, vertically centered
+              within the image area. The image uses aspect-[4/3], so its center
+              sits at 50% of (width/3 * 3/4) = 37.5% of the container width from top,
+              which we approximate with top-[calc(75%/2)] relative to the card row.
+              Using a simple "top-[37.5%]" works because the image takes 75% of
+              each card's total height when accounting for the text below.           */}
+          <div
+            className="absolute right-[-56px] flex flex-col gap-2"
+            style={{ top: "calc(75% / 2 - 24px)" }}
+          >
             {canPrev && (
               <button
                 onClick={prev}
