@@ -16,11 +16,11 @@ export function HeroBlock() {
   const hero = content.hero
 
   return (
-    <section className="w-full px-4 py-8 md:px-8 lg:px-12 font-sans">
+    <section className="w-full px-4 py-6 md:px-8 lg:px-12 font-sans">
       {/* Hero card */}
       <div
         className="relative w-full rounded-2xl overflow-hidden"
-        style={{ backgroundColor: "var(--hero-bg)", minHeight: 480 }}
+        style={{ backgroundColor: "var(--hero-bg)", minHeight: "clamp(320px, 60vw, 480px)" }}
       >
         {/* Glow circle behind soldier */}
         <div
@@ -59,7 +59,7 @@ export function HeroBlock() {
         {/* Content grid */}
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-stretch w-full h-full">
           {/* Left: text + CTA */}
-          <div className="flex-1 flex flex-col justify-center px-8 py-12 lg:py-16 lg:px-12 max-w-xl">
+          <div className="flex-1 flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-12 lg:py-16 lg:px-12 max-w-xl">
             <h1
               className="text-white font-bold leading-tight text-balance mb-6"
               style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)" }}
@@ -78,11 +78,11 @@ export function HeroBlock() {
             </p>
 
             <button
-              className="inline-flex items-center justify-center font-semibold text-white rounded-lg px-10 py-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center justify-center font-semibold text-white rounded-lg px-10 py-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white w-full sm:w-auto"
               style={{
                 backgroundColor: "var(--cta-red)",
                 fontSize: "1.0625rem",
-                width: "fit-content",
+                minHeight: 44,
               }}
               onMouseEnter={(e) => {
                 ;(e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--cta-red-hover)"
@@ -112,7 +112,7 @@ export function HeroBlock() {
       </div>
 
       {/* Features row */}
-      <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 px-2">
+      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 px-2">
         {features.map((feat) => {
           const Icon = feat.icon
           return (

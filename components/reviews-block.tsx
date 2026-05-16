@@ -28,12 +28,12 @@ export function ReviewsBlock() {
   return (
     <section className="bg-white py-14 px-6">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-10">
+        <h2 className="text-2xl sm:text-3xl font-bold mb-8">
           <span className="text-[#c0392b]">Отзывы</span>{" "}
           <span className="text-[#1a1a1a]">людей, которым мы помогли</span>
         </h2>
 
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {reviews.map((review, i) => (
             <div key={i} className="flex flex-col bg-[#f0f2f5] rounded-2xl p-6">
               <p className="text-[#1a1a1a] font-bold text-base mb-3">{review.name}</p>

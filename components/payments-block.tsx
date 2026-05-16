@@ -27,7 +27,7 @@ export function PaymentsBlock() {
       </span>
       <span
         className="flex-shrink-0 font-bold"
-        style={{ color: "var(--cta-red)", fontSize: "1.0625rem", minWidth: 160, textAlign: "right" }}
+        style={{ color: "var(--cta-red)", fontSize: "clamp(0.875rem, 2.5vw, 1.0625rem)", minWidth: 0, textAlign: "right" }}
       >
         {item.amount}
       </span>

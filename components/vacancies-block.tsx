@@ -18,7 +18,7 @@ export function VacanciesBlock() {
     >
       <div className="max-w-6xl mx-auto">
         {/* Heading */}
-        <h2 className="text-white text-3xl font-bold mb-10 leading-tight">
+        <h2 className="text-white text-2xl sm:text-3xl font-bold mb-8 leading-tight">
           <span style={{ color: "#c0392b" }}>Гарантированное</span>{" "}
           поступление в желаемые войска
         </h2>
@@ -28,11 +28,12 @@ export function VacanciesBlock() {
           {/* Left card */}
           <div className="bg-white rounded-2xl overflow-hidden">
             {/* Soldier image */}
-            <div className="w-full h-64 overflow-hidden">
+            <div className="w-full h-48 sm:h-64 overflow-hidden">
               <img
                 src="/soldier-tank.jpg"
                 alt="Военнослужащий"
                 className="w-full h-full object-cover object-top"
+                style={{ maxWidth: "100%", height: "auto" }}
               />
             </div>
             {/* Text content */}
@@ -112,7 +113,7 @@ export function VacanciesBlock() {
             <div className="flex justify-end">
               <button
                 style={{ backgroundColor: "#c0392b" }}
-                className="text-white font-semibold text-sm px-8 py-4 rounded-xl hover:opacity-90 transition-opacity"
+                className="text-white font-semibold text-sm px-8 py-4 rounded-xl hover:opacity-90 transition-opacity w-full sm:w-auto min-h-[44px]"
               >
                 Все вакансии на СВО
               </button>

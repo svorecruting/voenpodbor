@@ -137,7 +137,7 @@ export function QuizBlock() {
     <section className="py-16 px-4" style={{ backgroundColor: "#f5f5f7" }}>
       <div className="max-w-5xl mx-auto">
         {/* Heading */}
-        <h2 className="text-3xl font-bold text-gray-900 mb-10 leading-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8 leading-tight">
           Ответь на{" "}
           <span style={{ color: "#c0392b" }}>5 вопросов</span>
           {", "}чтобы мы подобрали
@@ -146,10 +146,10 @@ export function QuizBlock() {
         </h2>
 
         {/* Card */}
-        <div className="bg-white rounded-2xl overflow-hidden shadow-sm flex" style={{ minHeight: 520 }}>
+        <div className="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col md:flex-row" style={{ minHeight: "clamp(400px, 70vw, 520px)" }}>
           {/* Left sidebar */}
           <div
-            className="flex flex-col justify-between p-6"
+            className="hidden md:flex flex-col justify-between p-6"
             style={{ width: 280, minWidth: 280, backgroundColor: "#f8f8f8", borderRight: "1px solid #efefef" }}
           >
             <div>
@@ -188,14 +188,14 @@ export function QuizBlock() {
               />
             </div>
 
-            <div className="flex-1 p-8 flex flex-col justify-between">
+            <div className="flex-1 p-5 sm:p-8 flex flex-col justify-between">
               {/* Question area */}
               <div className="flex-1">
                 {/* RADIO */}
                 {current.type === "radio" && (
                   <>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-6">{current.question}</h3>
-                    <div className="grid grid-cols-2 gap-3">
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">{current.question}</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {current.options.map((option, i) => {
                         const isFullWidth =
                           current.fullWidthLast && i === current.options.length - 1 && current.options.length % 2 !== 0
@@ -241,7 +241,7 @@ export function QuizBlock() {
                 {/* SLIDER */}
                 {current.type === "slider" && (
                   <>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-8">{current.question}</h3>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-8">{current.question}</h3>
                     <div className="pr-4">
                       {/* Value tooltip */}
                       <div className="mb-3 relative" style={{ height: 36 }}>
@@ -290,8 +290,8 @@ export function QuizBlock() {
                 {/* CHECKBOX */}
                 {current.type === "checkbox" && (
                   <>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-6">{current.question}</h3>
-                    <div className="grid grid-cols-2 gap-3">
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">{current.question}</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {current.options.map((option) => {
                         const selected = (checkboxAnswers[current.id] || []).includes(option)
                         return (
@@ -340,7 +340,7 @@ export function QuizBlock() {
                       </div>
                     ) : (
                       <>
-                        <h3 className="text-2xl font-bold text-gray-900 mb-2">{current.question}</h3>
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">{current.question}</h3>
                         <p className="text-gray-500 text-sm mb-6">Укажите ваш номер телефона, чтобы мы с вами связались</p>
                         <p className="text-sm text-gray-700 mb-2">Удобный способ для связи</p>
                         {/* Contact method select */}

@@ -21,7 +21,7 @@ export function AboutBlock() {
         <div className="flex flex-col lg:flex-row gap-10 items-start mb-10">
           {/* Left content */}
           <div className="flex-1 min-w-0">
-            <h2 className="text-4xl font-bold text-foreground mb-5 leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-bold text-foreground mb-5 leading-tight">
               О нашей{" "}
               <span style={{ color: "#c0392b" }}>организации</span>
             </h2>
@@ -41,11 +41,12 @@ export function AboutBlock() {
           </div>
 
           {/* Right photo */}
-          <div className="lg:w-[480px] shrink-0">
+          <div className="w-full lg:w-[480px] shrink-0">
             <img
               src={about.photoSrc}
               alt="Военнослужащие на бронетехнике"
-              className="w-full h-[360px] object-cover rounded-2xl"
+              className="w-full h-48 sm:h-72 lg:h-[360px] object-cover rounded-2xl"
+              style={{ maxWidth: "100%", height: "auto" }}
             />
           </div>
         </div>

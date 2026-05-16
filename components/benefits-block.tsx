@@ -92,7 +92,7 @@ export function BenefitsBlock() {
     <section className="py-16 px-4 bg-background">
       <div className="max-w-6xl mx-auto">
         {/* Heading */}
-        <h2 className="text-3xl font-bold mb-10 leading-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold mb-8 leading-tight">
           <span style={{ color: "#c0392b" }}>Льготы участникам СВО и гарантии</span>{" "}
           <span className="text-foreground">от государства</span>
         </h2>
@@ -102,7 +102,7 @@ export function BenefitsBlock() {
           <div className="flex">
             <button
               onClick={() => setActiveTab(0)}
-              className="flex-1 pb-3 text-center text-sm font-normal transition-colors"
+              className="flex-1 pb-3 text-center text-sm font-normal transition-colors min-h-[44px]"
               style={{
                 color: activeTab === 0 ? "#c0392b" : "#1a1a1a",
                 borderBottom: activeTab === 0 ? "2px solid #c0392b" : "2px solid #1a1a1a",
@@ -112,7 +112,7 @@ export function BenefitsBlock() {
             </button>
             <button
               onClick={() => setActiveTab(1)}
-              className="flex-1 pb-3 text-center text-sm font-normal transition-colors"
+              className="flex-1 pb-3 text-center text-sm font-normal transition-colors min-h-[44px]"
               style={{
                 color: activeTab === 1 ? "#c0392b" : "#1a1a1a",
                 borderBottom: activeTab === 1 ? "2px solid #c0392b" : "2px solid #1a1a1a",
@@ -124,7 +124,7 @@ export function BenefitsBlock() {
         </div>
 
         {/* Items grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-8">
           {items.map((item) => (
             <div key={item.num}>
               {/* Number badge */}
