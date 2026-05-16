@@ -1,11 +1,11 @@
 export function DocumentsBlock() {
   const docs = [
-    { num: "01", name: "Паспорт",                                                type: "Оригинал", img: "/docs/passport.jpg",     dark: true  },
-    { num: "02", name: "Военный билет",                                          type: "Оригинал", img: "/docs/military-id.jpg",  dark: false },
-    { num: "03", name: "ИНН",                                                    type: "Копия",    img: "/docs/inn.jpg",          dark: true  },
-    { num: "04", name: "Документ об образовании",                                type: "Копия",    img: "/docs/diploma.jpg",      dark: false },
-    { num: "05", name: "СНИЛС",                                                  type: "Копия",    img: "/docs/snils.jpg",        dark: true  },
-    { num: "06", name: "Свидетельство о браке и о рождении детей (при наличии)", type: "Копия",    img: "/docs/certificates.jpg", dark: false },
+    { num: "01", name: "Паспорт",                                                type: "Оригинал", img: "/docs/passport.png",     dark: true,  imgH: "72%", imgW: "55%" },
+    { num: "02", name: "Военный билет",                                          type: "Оригинал", img: "/docs/military-id.png",  dark: false, imgH: "72%", imgW: "55%" },
+    { num: "03", name: "ИНН",                                                    type: "Копия",    img: "/docs/inn.png",          dark: true,  imgH: "70%", imgW: "60%" },
+    { num: "04", name: "Документ об образовании",                                type: "Копия",    img: "/docs/diploma.png",      dark: false, imgH: "78%", imgW: "65%" },
+    { num: "05", name: "СНИЛС",                                                  type: "Копия",    img: "/docs/snils.png",        dark: true,  imgH: "50%", imgW: "65%" },
+    { num: "06", name: "Свидетельство о браке и о рождении детей (при наличии)", type: "Копия",    img: "/docs/certificates.png", dark: false, imgH: "80%", imgW: "52%" },
   ]
 
   return (
@@ -91,11 +91,14 @@ export function DocumentsBlock() {
                 {doc.num}
               </div>
 
-              <div className="absolute bottom-2 right-2 flex items-end justify-end" style={{ width: "42%", height: "65%" }}>
+              <div
+                className="absolute bottom-2 right-2 flex items-end justify-end"
+                style={{ width: doc.imgW, height: doc.imgH }}
+              >
                 <img
                   src={doc.img}
                   alt={doc.name}
-                  className="object-contain drop-shadow-lg"
+                  className="object-contain drop-shadow-md"
                   style={{ maxHeight: "100%", maxWidth: "100%" }}
                 />
               </div>
