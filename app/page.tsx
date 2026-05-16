@@ -11,23 +11,27 @@ import { StepsBlock } from "@/components/steps-block"
 import { AboutBlock } from "@/components/about-block"
 import { DocumentsBlock } from "@/components/documents-block"
 import { RegionsBlock } from "@/components/regions-block"
+import { SiteFooter } from "@/components/site-footer"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background py-8">
-      <HeroBlock />
-      <PaymentsBlock />
-      <BonusesBlock />
-      <ExtraRewardsBlock />
-      <BenefitsBlock />
-      <VacanciesBlock />
-      <QuizBlock />
-      <EquipmentBlock />
-      <RequirementsBlock />
-      <StepsBlock />
-      <AboutBlock />
-      <DocumentsBlock />
-      <RegionsBlock />
-    </main>
+    <>
+      <main className="min-h-screen bg-background py-8">
+        <HeroBlock />
+        <PaymentsBlock />
+        <BonusesBlock />
+        <ExtraRewardsBlock />
+        <BenefitsBlock />
+        <VacanciesBlock />
+        <QuizBlock />
+        <EquipmentBlock />
+        <RequirementsBlock />
+        <StepsBlock />
+        <AboutBlock />
+        <DocumentsBlock />
+        <RegionsBlock />
+      </main>
+      <SiteFooter />
+    </>
   )
 }
