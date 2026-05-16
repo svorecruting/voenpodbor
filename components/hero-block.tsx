@@ -2,27 +2,19 @@
 
 import Image from "next/image"
 import { FileText, Plane, Shirt, Coins } from "lucide-react"
+import { useSiteContent } from "@/lib/content-context"
 
 const features = [
-  {
-    icon: FileText,
-    title: "Предоставляем\nиндивидуальное отношение",
-  },
-  {
-    icon: Plane,
-    title: "Оплатим проезд\nи проживание",
-  },
-  {
-    icon: Shirt,
-    title: "Современная экипировка\nи вооружение",
-  },
-  {
-    icon: Coins,
-    title: "Подберем регион с\nвыгодными условиями",
-  },
+  { icon: FileText, title: "Предоставляем\nиндивидуальное отношение" },
+  { icon: Plane,    title: "Оплатим проезд\nи проживание" },
+  { icon: Shirt,    title: "Современная экипировка\nи вооружение" },
+  { icon: Coins,    title: "Подберем регион с\nвыгодными условиями" },
 ]
 
 export function HeroBlock() {
+  const { content } = useSiteContent()
+  const hero = content.hero
+
   return (
     <section className="w-full px-4 py-8 md:px-8 lg:px-12 font-sans">
       {/* Hero card */}
@@ -51,20 +43,13 @@ export function HeroBlock() {
           aria-hidden="true"
         >
           {[
-            { cx: 220, cy: 80, r: 2 },
-            { cx: 350, cy: 60, r: 1.5 },
-            { cx: 410, cy: 130, r: 2.5 },
-            { cx: 160, cy: 160, r: 1.5 },
-            { cx: 470, cy: 200, r: 2 },
-            { cx: 190, cy: 340, r: 1.5 },
-            { cx: 430, cy: 380, r: 2 },
-            { cx: 300, cy: 420, r: 1.5 },
-            { cx: 250, cy: 50, r: 1 },
-            { cx: 480, cy: 310, r: 1.5 },
-            { cx: 140, cy: 250, r: 2 },
-            { cx: 370, cy: 460, r: 1 },
-            { cx: 100, cy: 400, r: 1.5 },
-            { cx: 460, cy: 90, r: 1 },
+            { cx: 220, cy: 80, r: 2 }, { cx: 350, cy: 60, r: 1.5 },
+            { cx: 410, cy: 130, r: 2.5 }, { cx: 160, cy: 160, r: 1.5 },
+            { cx: 470, cy: 200, r: 2 }, { cx: 190, cy: 340, r: 1.5 },
+            { cx: 430, cy: 380, r: 2 }, { cx: 300, cy: 420, r: 1.5 },
+            { cx: 250, cy: 50, r: 1 }, { cx: 480, cy: 310, r: 1.5 },
+            { cx: 140, cy: 250, r: 2 }, { cx: 370, cy: 460, r: 1 },
+            { cx: 100, cy: 400, r: 1.5 }, { cx: 460, cy: 90, r: 1 },
             { cx: 320, cy: 150, r: 1 },
           ].map((s, i) => (
             <circle key={i} cx={s.cx} cy={s.cy} r={s.r} fill="#f5a623" />
@@ -79,20 +64,17 @@ export function HeroBlock() {
               className="text-white font-bold leading-tight text-balance mb-6"
               style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)" }}
             >
-              Контракт на СВО в 2026
+              {hero.heading}
               <span
                 className="block font-normal mt-1"
                 style={{ fontSize: "clamp(1.5rem, 2.8vw, 2.25rem)" }}
               >
-                подпиши и заработай до 7 000 000 руб. за год службы
+                {hero.subheading}
               </span>
             </h1>
 
             <p className="text-gray-300 leading-relaxed mb-10" style={{ fontSize: "clamp(0.9rem, 1.2vw, 1rem)" }}>
-              Заключи официальный контракт с Министерством обороны и получи
-              единовременную выплату до{" "}
-              <strong className="text-white">4 000 000 руб.</strong> и ежемесячно
-              от <strong className="text-white">210 000 руб.</strong>
+              {hero.bodyText}
             </p>
 
             <button
@@ -103,15 +85,13 @@ export function HeroBlock() {
                 width: "fit-content",
               }}
               onMouseEnter={(e) => {
-                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor =
-                  "var(--cta-red-hover)"
+                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--cta-red-hover)"
               }}
               onMouseLeave={(e) => {
-                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor =
-                  "var(--cta-red)"
+                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--cta-red)"
               }}
             >
-              Записаться на службу
+              {hero.ctaLabel}
             </button>
           </div>
 
@@ -119,10 +99,11 @@ export function HeroBlock() {
           <div className="hidden lg:flex items-end justify-center flex-shrink-0" style={{ width: 460 }}>
             <div className="relative w-full h-full" style={{ minHeight: 480 }}>
               <Image
-                src="/soldier.jpg"
+                src={hero.heroImage}
                 alt="Военнослужащий"
                 fill
                 className="object-cover object-top"
+                unoptimized={hero.heroImage.startsWith("data:")}
                 priority
               />
             </div>
@@ -138,18 +119,11 @@ export function HeroBlock() {
             <div key={feat.title} className="flex items-start gap-3">
               <div
                 className="flex-shrink-0 rounded-md flex items-center justify-center"
-                style={{
-                  width: 44,
-                  height: 44,
-                  backgroundColor: "oklch(0.88 0 0)",
-                }}
+                style={{ width: 44, height: 44, backgroundColor: "oklch(0.88 0 0)" }}
               >
                 <Icon size={22} strokeWidth={1.5} className="text-foreground" />
               </div>
-              <p
-                className="text-foreground font-medium leading-snug whitespace-pre-line"
-                style={{ fontSize: "0.9375rem" }}
-              >
+              <p className="text-foreground font-medium leading-snug whitespace-pre-line" style={{ fontSize: "0.9375rem" }}>
                 {feat.title}
               </p>
             </div>

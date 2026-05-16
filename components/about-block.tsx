@@ -1,11 +1,18 @@
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
+
+const stats = [
+  { value: "2022",  label: "начала работы\nорганизации" },
+  { value: "11",    label: "городов, с которыми\nмы сотрудничаем" },
+  { value: "1000+", label: "доверились нам\nв подборе" },
+  { value: "15+",   label: "войск, которые мы\nотправляем" },
+  { value: "99 %",  label: "Кандидатов\nрекомендуют нас" },
+]
+
 export function AboutBlock() {
-  const stats = [
-    { value: "2022", label: "начала работы\nорганизации" },
-    { value: "11", label: "городов, с которыми\nмы сотрудничаем" },
-    { value: "1000+", label: "доверились нам\nв подборе" },
-    { value: "15+", label: "войск, которые мы\nотправляем" },
-    { value: "99 %", label: "Кандидатов\nрекомендуют нас" },
-  ]
+  const { content } = useSiteContent()
+  const about = content.about
 
   return (
     <section className="bg-white py-14">
@@ -19,63 +26,24 @@ export function AboutBlock() {
               <span style={{ color: "#c0392b" }}>организации</span>
             </h2>
 
-            <p className="text-[15px] text-gray-700 leading-relaxed mb-5">
-              Наша организация оказывает помощь в поступлении на контрактную
-              службу, обеспечивая вам <strong>максимальные выплаты</strong> и
-              возможность попасть в нужные войска или выбрать специализацию по
-              вашим навыкам.
-            </p>
+            <p className="text-[15px] text-gray-700 leading-relaxed mb-5">{about.body1}</p>
 
             <ul className="space-y-3 mb-5">
-              <li className="flex items-start gap-2 text-[15px] text-gray-700 leading-relaxed">
-                <span
-                  className="mt-1 shrink-0 text-base"
-                  style={{ color: "#c0392b" }}
-                >
-                  ◆
-                </span>
-                <span>
-                  <strong>Подбор лучшего варианта</strong> – мы подскажем,
-                  где выплаты выше и какие условия наиболее выгодные.
-                </span>
-              </li>
-              <li className="flex items-start gap-2 text-[15px] text-gray-700 leading-relaxed">
-                <span
-                  className="mt-1 shrink-0 text-base"
-                  style={{ color: "#c0392b" }}
-                >
-                  ◆
-                </span>
-                <span>
-                  <strong>Полное сопровождение</strong> – профессиональные
-                  кураторы помогут вам на каждом этапе до подписания контракта.
-                </span>
-              </li>
-              <li className="flex items-start gap-2 text-[15px] text-gray-700 leading-relaxed">
-                <span
-                  className="mt-1 shrink-0 text-base"
-                  style={{ color: "#c0392b" }}
-                >
-                  ◆
-                </span>
-                <span>
-                  <strong>Организация поездки</strong> – мы купим билеты,
-                  обеспечим проживание и всё необходимое для комфортного
-                  прибытия в нужный город.
-                </span>
-              </li>
+              {[about.bullet1, about.bullet2, about.bullet3].map((b, i) => (
+                <li key={i} className="flex items-start gap-2 text-[15px] text-gray-700 leading-relaxed">
+                  <span className="mt-1 shrink-0 text-base" style={{ color: "#c0392b" }}>◆</span>
+                  <span>{b}</span>
+                </li>
+              ))}
             </ul>
 
-            <p className="text-[15px] text-gray-700 leading-relaxed">
-              С нами вы получите <strong>лучшие условия</strong> и полную
-              поддержку на пути к контракту!
-            </p>
+            <p className="text-[15px] text-gray-700 leading-relaxed">{about.body2}</p>
           </div>
 
           {/* Right photo */}
           <div className="lg:w-[480px] shrink-0">
             <img
-              src="/soldiers-apc.jpg"
+              src={about.photoSrc}
               alt="Военнослужащие на бронетехнике"
               className="w-full h-[360px] object-cover rounded-2xl"
             />
@@ -89,19 +57,9 @@ export function AboutBlock() {
         >
           <div className="flex flex-col sm:flex-row items-stretch divide-y sm:divide-y-0 sm:divide-x divide-gray-300">
             {stats.map((stat, i) => (
-              <div
-                key={i}
-                className="flex-1 flex flex-col items-center justify-center text-center py-4 sm:py-0 px-4"
-              >
-                <span
-                  className="text-3xl font-bold mb-1"
-                  style={{ color: "#c0392b" }}
-                >
-                  {stat.value}
-                </span>
-                <span className="text-sm text-gray-500 leading-snug whitespace-pre-line">
-                  {stat.label}
-                </span>
+              <div key={i} className="flex-1 flex flex-col items-center justify-center text-center py-4 sm:py-0 px-4">
+                <span className="text-3xl font-bold mb-1" style={{ color: "#c0392b" }}>{stat.value}</span>
+                <span className="text-sm text-gray-500 leading-snug whitespace-pre-line">{stat.label}</span>
               </div>
             ))}
           </div>
