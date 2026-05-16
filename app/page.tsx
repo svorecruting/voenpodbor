@@ -11,6 +11,7 @@ import { StepsBlock } from "@/components/steps-block"
 import { AboutBlock } from "@/components/about-block"
 import { DocumentsBlock } from "@/components/documents-block"
 import { RegionsBlock } from "@/components/regions-block"
+import { FaqBlock } from "@/components/faq-block"
 import { SiteFooter } from "@/components/site-footer"
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
         <DocumentsBlock />
         <RegionsBlock />
       </main>
+      <FaqBlock />
       <SiteFooter />
     </>
   )
