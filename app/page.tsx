@@ -7,6 +7,7 @@ import { VacanciesBlock } from "@/components/vacancies-block"
 import { QuizBlock } from "@/components/quiz-block"
 import { EquipmentBlock } from "@/components/equipment-block"
 import { RequirementsBlock } from "@/components/requirements-block"
+import { StepsBlock } from "@/components/steps-block"
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <QuizBlock />
       <EquipmentBlock />
       <RequirementsBlock />
+      <StepsBlock />
     </main>
   )
 }
