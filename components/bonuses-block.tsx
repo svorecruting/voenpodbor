@@ -25,7 +25,8 @@ const items = [
 
 export function BonusesBlock() {
   return (
-    <section className="w-full max-w-[1200px] mx-auto px-6 py-12">
+    <section className="w-full bg-white py-12">
+      <div className="max-w-[1200px] mx-auto px-6">
       {/* Heading */}
       <h2 className="text-4xl font-bold text-foreground mb-10">
         <span className="text-[#c0392b]">Премии</span>{" "}
@@ -56,6 +57,7 @@ export function BonusesBlock() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </section>
   )
