@@ -4,35 +4,33 @@ export function BonusesBlock() {
       amount: "300 000 ₽",
       description: "за ликвидацию HIMARS",
       icon: (
-        // HIMARS multiple rocket launcher
-        <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-          {/* Truck body */}
-          <rect x="10" y="68" width="140" height="32" rx="4" fill="#3a3a3a"/>
+        /* HIMARS — flat silhouette icon, same dark charcoal palette */
+        <svg viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
           {/* Cab */}
-          <rect x="110" y="52" width="40" height="48" rx="3" fill="#3a3a3a"/>
-          {/* Cab window */}
-          <rect x="116" y="56" width="28" height="18" rx="2" fill="#6a6a6a"/>
-          {/* Rocket launcher bed */}
-          <rect x="8" y="56" width="105" height="18" rx="3" fill="#4a4a4a"/>
-          {/* Rockets */}
-          {[0,1,2,3,4,5].map((i) => (
-            <g key={i} transform={`translate(${14 + i * 16}, 18)`}>
-              <rect x="0" y="0" width="10" height="40" rx="2" fill="#3a3a3a"/>
-              <polygon points="5,0 0,10 10,10" fill="#555"/>
-              <rect x="0" y="34" width="10" height="8" rx="1" fill="#555"/>
+          <rect x="104" y="36" width="38" height="38" rx="3" fill="#3d3d3d"/>
+          <rect x="109" y="40" width="26" height="16" rx="2" fill="#5c5c5c"/>
+          {/* Chassis */}
+          <rect x="8" y="52" width="134" height="22" rx="3" fill="#3d3d3d"/>
+          {/* Launcher rail */}
+          <rect x="6" y="40" width="100" height="14" rx="2" fill="#4a4a4a"/>
+          {/* Rocket tubes — 6 tubes in 2 rows of 3 */}
+          {[0,1,2].map(i => (
+            <g key={i}>
+              <rect x={12 + i * 29} y={12} width={18} height={30} rx={3} fill="#3d3d3d"/>
+              <rect x={12 + i * 29} y={10} width={18} height={6} rx={2} fill="#555"/>
+              <line x1={12 + i * 29 + 9} y1={10} x2={12 + i * 29 + 9} y2={6} stroke="#666" strokeWidth={2}/>
             </g>
           ))}
           {/* Wheels */}
-          <circle cx="35" cy="100" r="12" fill="#2a2a2a"/>
-          <circle cx="35" cy="100" r="6" fill="#555"/>
-          <circle cx="75" cy="100" r="12" fill="#2a2a2a"/>
-          <circle cx="75" cy="100" r="6" fill="#555"/>
-          <circle cx="115" cy="100" r="12" fill="#2a2a2a"/>
-          <circle cx="115" cy="100" r="6" fill="#555"/>
-          <circle cx="145" cy="100" r="12" fill="#2a2a2a"/>
-          <circle cx="145" cy="100" r="6" fill="#555"/>
-          {/* Exhaust pipe */}
-          <rect x="148" y="56" width="5" height="20" rx="2" fill="#3a3a3a"/>
+          {[26, 60, 96, 126].map((x, i) => (
+            <g key={i}>
+              <circle cx={x} cy={74} r={10} fill="#2a2a2a"/>
+              <circle cx={x} cy={74} r={5} fill="#4a4a4a"/>
+              <circle cx={x} cy={74} r={2} fill="#2a2a2a"/>
+            </g>
+          ))}
+          {/* Exhaust */}
+          <rect x={140} y={38} width={4} height={16} rx={2} fill="#555"/>
         </svg>
       ),
     },
@@ -40,32 +38,33 @@ export function BonusesBlock() {
       amount: "500 000 ₽",
       description: "за уничтожение вражеского вертолета",
       icon: (
-        // Attack helicopter
-        <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-          {/* Main rotor blade */}
-          <rect x="10" y="28" width="200" height="6" rx="3" fill="#3a3a3a"/>
-          <rect x="105" y="22" width="10" height="18" rx="2" fill="#3a3a3a"/>
-          {/* Fuselage */}
-          <ellipse cx="105" cy="70" rx="60" ry="22" fill="#3a3a3a"/>
-          {/* Nose */}
-          <ellipse cx="50" cy="72" rx="18" ry="12" fill="#4a4a4a"/>
+        /* Attack helicopter — clean flat silhouette */
+        <svg viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+          {/* Main rotor shaft */}
+          <rect x="74" y="14" width="8" height="14" rx="2" fill="#3d3d3d"/>
+          {/* Main rotor blades */}
+          <rect x="4" y="18" width="148" height="6" rx="3" fill="#3d3d3d"/>
+          {/* Fuselage body */}
+          <path d="M28 44 Q36 30 78 28 Q108 28 128 36 L132 52 Q108 62 78 64 Q50 64 36 56 Z" fill="#3d3d3d"/>
           {/* Cockpit glass */}
-          <ellipse cx="52" cy="68" rx="14" ry="10" fill="#6a6a6a"/>
+          <path d="M28 44 Q36 30 62 30 L68 52 Q50 56 36 56 Z" fill="#5c5c5c"/>
+          {/* Nose tip */}
+          <path d="M28 44 L14 50 Q22 56 36 56 Z" fill="#4a4a4a"/>
           {/* Tail boom */}
-          <rect x="155" y="66" width="55" height="10" rx="5" fill="#3a3a3a"/>
-          {/* Tail fin */}
-          <polygon points="205,50 218,66 205,76" fill="#3a3a3a"/>
+          <rect x="128" y="46" width="26" height="8" rx="4" fill="#3d3d3d"/>
+          {/* Tail fin vertical */}
+          <polygon points="148,30 156,46 148,54" fill="#3d3d3d"/>
           {/* Tail rotor */}
-          <rect x="210" y="40" width="4" height="30" rx="2" fill="#3a3a3a"/>
-          {/* Skids */}
-          <rect x="60" y="90" width="90" height="5" rx="2" fill="#3a3a3a"/>
-          <rect x="60" y="88" width="5" height="12" rx="1" fill="#3a3a3a"/>
-          <rect x="145" y="88" width="5" height="12" rx="1" fill="#3a3a3a"/>
+          <rect x="152" y="22" width="5" height="26" rx="2" fill="#3d3d3d"/>
           {/* Weapon pods */}
-          <rect x="68" y="82" width="30" height="8" rx="2" fill="#4a4a4a"/>
-          <rect x="110" y="82" width="30" height="8" rx="2" fill="#4a4a4a"/>
-          {/* Gun barrel */}
-          <rect x="30" y="75" width="22" height="4" rx="2" fill="#3a3a3a"/>
+          <rect x="52" y="60" width="26" height="7" rx="2" fill="#4a4a4a"/>
+          <rect x="90" y="60" width="26" height="7" rx="2" fill="#4a4a4a"/>
+          {/* Skids */}
+          <rect x="44" y="68" width="78" height="4" rx="2" fill="#3d3d3d"/>
+          <line x1="54" y1="64" x2="54" y2="72" stroke="#3d3d3d" strokeWidth="3"/>
+          <line x1="112" y1="64" x2="112" y2="72" stroke="#3d3d3d" strokeWidth="3"/>
+          {/* Gun */}
+          <rect x="6" y="50" width="24" height="4" rx="2" fill="#4a4a4a"/>
         </svg>
       ),
     },
@@ -73,30 +72,37 @@ export function BonusesBlock() {
       amount: "200 000 ₽",
       description: "за уничтожение танка",
       icon: (
-        // Tank
-        <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-          {/* Track base */}
-          <rect x="10" y="72" width="180" height="30" rx="6" fill="#2a2a2a"/>
-          {/* Track segments */}
-          {[0,1,2,3,4,5,6,7,8].map((i) => (
-            <rect key={i} x={12 + i * 20} y="72" width="16" height="30" rx="3" fill="#3a3a3a"/>
+        /* MBT Tank — clean flat silhouette */
+        <svg viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+          {/* Track left */}
+          <rect x="6" y="54" width="148" height="28" rx="7" fill="#2a2a2a"/>
+          {/* Track pads */}
+          {[0,1,2,3,4,5,6].map(i => (
+            <rect key={i} x={8 + i*20} y={54} width={16} height={28} rx={4} fill="#353535"/>
           ))}
-          {/* Wheels */}
-          {[25, 55, 85, 115, 145, 170].map((x, i) => (
-            <circle key={i} cx={x} cy="88" r="10" fill="#222"/>
+          {/* Road wheels */}
+          {[18, 42, 66, 90, 114, 136].map((x, i) => (
+            <g key={i}>
+              <circle cx={x} cy={68} r={9} fill="#222"/>
+              <circle cx={x} cy={68} r={4} fill="#444"/>
+            </g>
           ))}
           {/* Hull */}
-          <rect x="20" y="48" width="160" height="30" rx="4" fill="#3a3a3a"/>
-          {/* Turret */}
-          <ellipse cx="100" cy="50" rx="52" ry="22" fill="#4a4a4a"/>
-          {/* Hatch */}
-          <ellipse cx="100" cy="48" rx="14" ry="9" fill="#555"/>
-          {/* Gun barrel */}
-          <rect x="100" y="44" width="90" height="8" rx="3" fill="#3a3a3a"/>
-          {/* Muzzle brake */}
-          <rect x="186" y="42" width="10" height="12" rx="2" fill="#3a3a3a"/>
+          <path d="M18 36 L142 36 L148 54 L12 54 Z" fill="#3d3d3d"/>
           {/* Side skirt */}
-          <rect x="12" y="65" width="176" height="10" rx="2" fill="#444"/>
+          <rect x="10" y="48" width="140" height="8" rx="2" fill="#4a4a4a"/>
+          {/* Turret */}
+          <ellipse cx="80" cy="36" rx="46" ry="18" fill="#4a4a4a"/>
+          {/* Turret hatch */}
+          <ellipse cx="80" cy="34" rx="12" ry="8" fill="#555"/>
+          {/* Gun barrel */}
+          <rect x="80" y="30" width="74" height="8" rx="3" fill="#3d3d3d"/>
+          {/* Muzzle brake */}
+          <rect x="150" y="28" width="8" height="12" rx="2" fill="#4a4a4a"/>
+          {/* ERA blocks on turret */}
+          {[0,1,2].map(i => (
+            <rect key={i} x={40 + i*14} y={24} width={10} height={6} rx={1} fill="#555"/>
+          ))}
         </svg>
       ),
     },
@@ -104,28 +110,28 @@ export function BonusesBlock() {
       amount: "100 000 ₽",
       description: "за уничтожение катера",
       icon: (
-        // Patrol boat
-        <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-          {/* Hull */}
-          <path d="M10 75 Q30 95 110 95 Q180 95 210 75 L190 65 Q160 72 110 72 Q55 72 30 65 Z" fill="#3a3a3a"/>
+        /* Patrol boat — clean flat silhouette */
+        <svg viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+          {/* Hull bottom */}
+          <path d="M8 64 Q14 76 80 78 Q146 76 152 64 L144 56 Q120 62 80 62 Q40 62 16 56 Z" fill="#3d3d3d"/>
           {/* Deck */}
-          <rect x="35" y="50" width="148" height="22" rx="4" fill="#4a4a4a"/>
-          {/* Cabin */}
-          <rect x="70" y="30" width="80" height="24" rx="4" fill="#3a3a3a"/>
-          {/* Cabin windows */}
-          <rect x="78" y="35" width="20" height="12" rx="2" fill="#6a6a6a"/>
-          <rect x="110" y="35" width="20" height="12" rx="2" fill="#6a6a6a"/>
-          {/* Windshield */}
-          <rect x="140" y="33" width="8" height="14" rx="1" fill="#5a5a5a" transform="skewX(-8)"/>
-          {/* Antenna */}
-          <rect x="108" y="10" width="3" height="22" rx="1" fill="#3a3a3a"/>
-          <rect x="96" y="18" width="26" height="2" rx="1" fill="#3a3a3a"/>
-          {/* Prow */}
-          <path d="M35 72 Q20 80 10 75 L22 68 Z" fill="#3a3a3a"/>
-          {/* Stern */}
-          <path d="M183 72 Q200 80 210 75 L198 68 Z" fill="#3a3a3a"/>
-          {/* Water line */}
-          <path d="M8 82 Q60 88 110 86 Q160 88 212 82" stroke="#555" strokeWidth="2" fill="none"/>
+          <rect x="22" y="42" width="118" height="20" rx="3" fill="#4a4a4a"/>
+          {/* Superstructure */}
+          <rect x="50" y="22" width="70" height="22" rx="3" fill="#3d3d3d"/>
+          {/* Bridge windows */}
+          <rect x="57" y="27" width="18" height="11" rx="2" fill="#5c5c5c"/>
+          <rect x="83" y="27" width="18" height="11" rx="2" fill="#5c5c5c"/>
+          {/* Slanted bridge front */}
+          <polygon points="50,22 57,22 57,44 46,44" fill="#3a3a3a"/>
+          {/* Mast */}
+          <rect x="78" y="6" width="3" height="18" rx="1" fill="#3d3d3d"/>
+          {/* Mast crossbar */}
+          <rect x="68" y="12" width="22" height="2" rx="1" fill="#3d3d3d"/>
+          {/* Bow */}
+          <path d="M22 62 L8 64 L14 56 Z" fill="#3d3d3d"/>
+          {/* Water ripples */}
+          <path d="M4 76 Q40 72 80 74 Q120 72 156 76" stroke="#555" strokeWidth="1.5" fill="none" strokeDasharray="4 3"/>
+          <path d="M10 82 Q50 78 80 80 Q110 78 150 82" stroke="#444" strokeWidth="1.5" fill="none" strokeDasharray="4 3"/>
         </svg>
       ),
     },
