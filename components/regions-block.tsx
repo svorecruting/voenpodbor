@@ -35,15 +35,26 @@ export function RegionsBlock() {
 
   return (
     <section className="bg-white py-14 px-6">
-      <div className="max-w-6xl mx-auto pr-16">
+      <div className="max-w-6xl mx-auto">
         {/* Heading */}
         <h2 className="text-3xl font-bold mb-10">
           <span className="text-[#c0392b]">Регионы</span>{" "}
           <span className="text-[#1a1a1a]">для отправки</span>
         </h2>
 
-        {/* Slider row — relative so arrow can be anchored to image center */}
+        {/* Slider row — relative container so arrows can be anchored to image vertical center */}
         <div className="relative">
+          {/* Left arrow — centered on the image area (aspect-[4/3]) */}
+          <button
+            onClick={prev}
+            disabled={!canPrev}
+            className="absolute left-[-56px] w-12 h-12 rounded-full bg-[#3a3a3a] hover:bg-[#555] disabled:opacity-0 disabled:pointer-events-none flex items-center justify-center text-white transition-colors z-10"
+            style={{ top: "calc(50% * 4/3 / 2 - 24px)" }}
+            aria-label="Назад"
+          >
+            <ChevronLeft size={22} />
+          </button>
+
           {/* Cards */}
           <div className="flex gap-6">
             {visible.map((city) => (
@@ -73,35 +84,16 @@ export function RegionsBlock() {
               ))}
           </div>
 
-          {/* Arrow — absolutely positioned at the right edge, vertically centered
-              within the image area. The image uses aspect-[4/3], so its center
-              sits at 50% of (width/3 * 3/4) = 37.5% of the container width from top,
-              which we approximate with top-[calc(75%/2)] relative to the card row.
-              Using a simple "top-[37.5%]" works because the image takes 75% of
-              each card's total height when accounting for the text below.           */}
-          <div
-            className="absolute right-[-56px] flex flex-col gap-2"
-            style={{ top: "calc(75% / 2 - 24px)" }}
+          {/* Right arrow */}
+          <button
+            onClick={next}
+            disabled={!canNext}
+            className="absolute right-[-56px] w-12 h-12 rounded-full bg-[#3a3a3a] hover:bg-[#555] disabled:opacity-0 disabled:pointer-events-none flex items-center justify-center text-white transition-colors z-10"
+            style={{ top: "calc(50% * 4/3 / 2 - 24px)" }}
+            aria-label="Вперёд"
           >
-            {canPrev && (
-              <button
-                onClick={prev}
-                className="w-12 h-12 rounded-full bg-[#3a3a3a] hover:bg-[#555] flex items-center justify-center text-white transition-colors"
-                aria-label="Назад"
-              >
-                <ChevronLeft size={22} />
-              </button>
-            )}
-            {canNext && (
-              <button
-                onClick={next}
-                className="w-12 h-12 rounded-full bg-[#3a3a3a] hover:bg-[#555] flex items-center justify-center text-white transition-colors"
-                aria-label="Вперёд"
-              >
-                <ChevronRight size={22} />
-              </button>
-            )}
-          </div>
+            <ChevronRight size={22} />
+          </button>
         </div>
 
         {/* Все регионы */}
