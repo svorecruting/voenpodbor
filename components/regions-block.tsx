@@ -7,98 +7,139 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 const cities = [
   { name: "Санкт-Петербург", image: "/cities/spb.jpg" },
   { name: "Нижний Новгород", image: "/cities/nn.jpg" },
-  { name: "Краснодар", image: "/cities/krasnodar.jpg" },
-  { name: "Казань", image: "/cities/kazan.jpg" },
-  { name: "Уфа", image: "/cities/ufa.jpg" },
-  { name: "Тюмень", image: "/cities/tyumen.jpg" },
-  { name: "Челябинск", image: "/cities/chelyabinsk.jpg" },
-  { name: "Самара", image: "/cities/samara.jpg" },
+  { name: "Краснодар",       image: "/cities/krasnodar.jpg" },
+  { name: "Казань",          image: "/cities/kazan.jpg" },
+  { name: "Уфа",             image: "/cities/ufa.jpg" },
+  { name: "Тюмень",          image: "/cities/tyumen.jpg" },
+  { name: "Челябинск",       image: "/cities/chelyabinsk.jpg" },
+  { name: "Самара",          image: "/cities/samara.jpg" },
 ]
 
-const VISIBLE = 3
-
 export function RegionsBlock() {
+  // Show 3 cards on wide, 2 on medium, 1 on narrow — tracked by JS via container width
   const [startIndex, setStartIndex] = useState(0)
+  const [visible, setVisible] = useState(3)
+
+  // Compute visible count based on grid auto-fit behaviour
+  // We mirror it manually: minCard = 200px
+  const getVisible = () => {
+    if (typeof window === "undefined") return 3
+    const w = window.innerWidth
+    if (w < 540) return 1
+    if (w < 800) return 2
+    return 3
+  }
 
   const canPrev = startIndex > 0
-  const canNext = startIndex + VISIBLE < cities.length
+  const canNext = startIndex + visible < cities.length
 
-  const prev = () => {
-    if (canPrev) setStartIndex((i) => i - 1)
-  }
+  const prev = () => { if (canPrev) setStartIndex((i) => i - 1) }
+  const next = () => { if (canNext) setStartIndex((i) => i + 1) }
 
-  const next = () => {
-    if (canNext) setStartIndex((i) => i + 1)
-  }
-
-  const visible = cities.slice(startIndex, startIndex + VISIBLE)
+  const shown = cities.slice(startIndex, startIndex + visible)
 
   return (
-    <section className="bg-white py-14 px-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Heading */}
-        <h2 className="text-3xl font-bold mb-10">
-          <span className="text-[#c0392b]">Регионы</span>{" "}
-          <span className="text-[#1a1a1a]">для отправки</span>
+    <section
+      className="bg-white"
+      style={{
+        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
+        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
+        paddingTop: "clamp(2rem, 4vw, 4rem)",
+        paddingBottom: "clamp(2rem, 4vw, 4rem)",
+      }}
+    >
+      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+        <h2
+          className="font-bold text-balance"
+          style={{
+            fontSize: "clamp(1.3rem, 3vw, 2rem)",
+            marginBottom: "clamp(1.5rem, 3vw, 2.5rem)",
+          }}
+        >
+          <span style={{ color: "#c0392b" }}>Регионы</span>{" "}
+          <span style={{ color: "#1a1a1a" }}>для отправки</span>
         </h2>
 
-        {/* Slider row — relative container so arrows can be anchored to image vertical center */}
         <div className="relative">
-          {/* Left arrow — centered on the image area (aspect-[4/3]) */}
+          {/* Arrows — positioned outside if space allows */}
           <button
             onClick={prev}
             disabled={!canPrev}
-            className="absolute left-[-56px] w-12 h-12 rounded-full bg-[#3a3a3a] hover:bg-[#555] disabled:opacity-0 disabled:pointer-events-none flex items-center justify-center text-white transition-colors z-10"
-            style={{ top: "calc(50% * 4/3 / 2 - 24px)" }}
+            className="absolute z-10 rounded-full bg-[#3a3a3a] hover:bg-[#555] flex items-center justify-center text-white transition-colors"
             aria-label="Назад"
+            style={{
+              left: "clamp(-40px, -3vw, -52px)",
+              top: "30%",
+              width: "clamp(32px, 4vw, 48px)",
+              height: "clamp(32px, 4vw, 48px)",
+              opacity: canPrev ? 1 : 0,
+              pointerEvents: canPrev ? "auto" : "none",
+            }}
           >
-            <ChevronLeft size={22} />
+            <ChevronLeft size={20} />
           </button>
 
-          {/* Cards */}
-          <div className="flex gap-6">
-            {visible.map((city) => (
-              <div key={city.name} className="flex flex-col gap-3 flex-1 min-w-0">
-                {/* Photo */}
-                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
-                  <Image
-                    src={city.image}
-                    alt={city.name}
-                    fill
-                    className="object-cover"
-                  />
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))",
+              gap: "clamp(0.75rem, 2vw, 1.5rem)",
+            }}
+          >
+            {shown.map((city) => (
+              <div key={city.name} style={{ display: "flex", flexDirection: "column", gap: "0.625rem" }}>
+                <div className="relative w-full rounded-xl overflow-hidden" style={{ aspectRatio: "4/3" }}>
+                  <Image src={city.image} alt={city.name} fill className="object-cover" />
                 </div>
-                {/* Name */}
-                <p className="text-[#1a1a1a] text-lg font-normal">{city.name}</p>
-                {/* Button */}
-                <button className="self-start bg-[#c0392b] hover:bg-[#a93226] text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                <p style={{ color: "#1a1a1a", fontSize: "clamp(0.875rem, 1.3vw, 1.125rem)", fontWeight: 400 }}>
+                  {city.name}
+                </p>
+                <button
+                  className="self-start bg-[#c0392b] hover:bg-[#a93226] text-white font-medium rounded-md transition-colors"
+                  style={{
+                    padding: "clamp(0.35rem, 0.8vw, 0.5rem) clamp(0.75rem, 1.5vw, 1rem)",
+                    fontSize: "clamp(0.72rem, 1vw, 0.875rem)",
+                    minHeight: 44,
+                  }}
+                >
                   Подробнее
                 </button>
               </div>
             ))}
-
-            {/* Phantom cards to keep layout stable when fewer than 3 */}
-            {visible.length < VISIBLE &&
-              Array.from({ length: VISIBLE - visible.length }).map((_, i) => (
-                <div key={`ph-${i}`} className="flex-1 min-w-0" />
-              ))}
+            {/* Phantom cells to keep grid stable */}
+            {shown.length < visible && Array.from({ length: visible - shown.length }).map((_, i) => (
+              <div key={`ph-${i}`} />
+            ))}
           </div>
 
-          {/* Right arrow */}
           <button
             onClick={next}
             disabled={!canNext}
-            className="absolute right-[-56px] w-12 h-12 rounded-full bg-[#3a3a3a] hover:bg-[#555] disabled:opacity-0 disabled:pointer-events-none flex items-center justify-center text-white transition-colors z-10"
-            style={{ top: "calc(50% * 4/3 / 2 - 24px)" }}
+            className="absolute z-10 rounded-full bg-[#3a3a3a] hover:bg-[#555] flex items-center justify-center text-white transition-colors"
             aria-label="Вперёд"
+            style={{
+              right: "clamp(-40px, -3vw, -52px)",
+              top: "30%",
+              width: "clamp(32px, 4vw, 48px)",
+              height: "clamp(32px, 4vw, 48px)",
+              opacity: canNext ? 1 : 0,
+              pointerEvents: canNext ? "auto" : "none",
+            }}
           >
-            <ChevronRight size={22} />
+            <ChevronRight size={20} />
           </button>
         </div>
 
-        {/* Все регионы */}
-        <div className="flex justify-center mt-12">
-          <button className="bg-[#c0392b] hover:bg-[#a93226] text-white font-bold text-base px-20 py-4 rounded-xl transition-colors">
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "clamp(1.5rem, 3vw, 3rem)" }}>
+          <button
+            className="bg-[#c0392b] hover:bg-[#a93226] text-white font-bold rounded-xl transition-colors"
+            style={{
+              padding: "clamp(0.65rem, 1.5vw, 1rem) clamp(2rem, 6vw, 5rem)",
+              fontSize: "clamp(0.8rem, 1.2vw, 1rem)",
+              minHeight: 44,
+              width: "clamp(200px, 50%, 400px)",
+            }}
+          >
             Все регионы
           </button>
         </div>

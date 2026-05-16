@@ -16,25 +16,36 @@ export function HeroBlock() {
   const hero = content.hero
 
   return (
-    <section className="w-full px-4 py-6 md:px-8 lg:px-12 font-sans">
+    <section
+      className="w-full font-sans"
+      style={{
+        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
+        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
+        paddingTop: "clamp(1rem, 2.5vw, 2.5rem)",
+        paddingBottom: "clamp(1rem, 2.5vw, 2.5rem)",
+      }}
+    >
       {/* Hero card */}
       <div
         className="relative w-full rounded-2xl overflow-hidden"
-        style={{ backgroundColor: "var(--hero-bg)", minHeight: "clamp(320px, 60vw, 480px)" }}
+        style={{
+          backgroundColor: "var(--hero-bg)",
+          minHeight: "clamp(260px, 45vw, 500px)",
+        }}
       >
-        {/* Glow circle behind soldier */}
+        {/* Glow */}
         <div
           className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none"
           style={{
-            width: 520,
-            height: 520,
+            width: "clamp(200px, 40vw, 520px)",
+            height: "clamp(200px, 40vw, 520px)",
             borderRadius: "50%",
             background:
               "radial-gradient(circle, rgba(80,60,40,0.55) 0%, rgba(30,20,10,0.25) 55%, transparent 75%)",
           }}
         />
 
-        {/* Spark particles (SVG overlay) */}
+        {/* Spark particles */}
         <svg
           className="absolute right-0 top-0 h-full w-1/2 pointer-events-none opacity-60"
           viewBox="0 0 500 500"
@@ -56,80 +67,131 @@ export function HeroBlock() {
           ))}
         </svg>
 
-        {/* Content grid */}
-        <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-stretch w-full h-full">
+        {/* Content */}
+        <div className="relative z-10 flex w-full h-full" style={{ alignItems: "stretch" }}>
           {/* Left: text + CTA */}
-          <div className="flex-1 flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-12 lg:py-16 lg:px-12 max-w-xl">
+          <div
+            style={{
+              flex: "1 1 0",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              padding: "clamp(1.25rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem)",
+              maxWidth: "min(100%, 560px)",
+            }}
+          >
             <h1
-              className="text-white font-bold leading-tight text-balance mb-6"
-              style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)" }}
+              className="text-white font-bold leading-tight text-balance"
+              style={{
+                fontSize: "clamp(1.35rem, 3.5vw, 2.75rem)",
+                marginBottom: "clamp(0.75rem, 2vw, 1.5rem)",
+              }}
             >
               {hero.heading}
               <span
-                className="block font-normal mt-1"
-                style={{ fontSize: "clamp(1.5rem, 2.8vw, 2.25rem)" }}
+                className="block font-normal"
+                style={{
+                  fontSize: "clamp(1.1rem, 2.8vw, 2.2rem)",
+                  marginTop: "clamp(0.2rem, 0.5vw, 0.4rem)",
+                }}
               >
                 {hero.subheading}
               </span>
             </h1>
 
-            <p className="text-gray-300 leading-relaxed mb-10" style={{ fontSize: "clamp(0.9rem, 1.2vw, 1rem)" }}>
+            <p
+              className="text-gray-300 leading-relaxed"
+              style={{
+                fontSize: "clamp(0.8rem, 1.2vw, 1rem)",
+                marginBottom: "clamp(1rem, 3vw, 2.5rem)",
+              }}
+            >
               {hero.bodyText}
             </p>
 
             <button
-              className="inline-flex items-center justify-center font-semibold text-white rounded-lg px-10 py-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white w-full sm:w-auto"
+              className="inline-flex items-center justify-center font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               style={{
                 backgroundColor: "var(--cta-red)",
-                fontSize: "1.0625rem",
+                fontSize: "clamp(0.85rem, 1.3vw, 1.0625rem)",
+                padding: "clamp(0.65rem, 1.5vw, 1rem) clamp(1.25rem, 3vw, 2.5rem)",
+                borderRadius: "clamp(0.4rem, 0.8vw, 0.6rem)",
+                width: "fit-content",
                 minHeight: 44,
               }}
               onMouseEnter={(e) => {
-                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--cta-red-hover)"
+                (e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--cta-red-hover)"
               }}
               onMouseLeave={(e) => {
-                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--cta-red)"
+                (e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--cta-red)"
               }}
             >
               {hero.ctaLabel}
             </button>
           </div>
 
-          {/* Right: soldier image */}
-          <div className="hidden lg:flex items-end justify-center flex-shrink-0" style={{ width: 460 }}>
-            <div className="relative w-full h-full" style={{ minHeight: 480 }}>
-              <Image
-                src={hero.heroImage}
-                alt="Военнослужащий"
-                fill
-                className="object-cover object-top"
-                unoptimized={hero.heroImage.startsWith("data:")}
-                priority
-              />
-            </div>
+          {/* Right: soldier — hides below ~520px via flex shrink */}
+          <div
+            className="hero-soldier-col"
+            style={{
+              flexShrink: 0,
+              width: "clamp(160px, 35vw, 460px)",
+              position: "relative",
+              alignSelf: "stretch",
+            }}
+          >
+            <Image
+              src={hero.heroImage}
+              alt="Военнослужащий"
+              fill
+              className="object-cover object-top"
+              unoptimized={hero.heroImage.startsWith("data:")}
+              priority
+            />
           </div>
         </div>
       </div>
 
-      {/* Features row */}
-      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 px-2">
+      {/* Features row — auto-fit, min 180px */}
+      <div
+        style={{
+          marginTop: "clamp(1.25rem, 3vw, 2.5rem)",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))",
+          gap: "clamp(0.75rem, 2vw, 1.5rem)",
+        }}
+      >
         {features.map((feat) => {
           const Icon = feat.icon
           return (
-            <div key={feat.title} className="flex items-start gap-3">
+            <div key={feat.title} className="flex items-start" style={{ gap: "clamp(0.5rem, 1.5vw, 0.75rem)" }}>
               <div
                 className="flex-shrink-0 rounded-md flex items-center justify-center"
-                style={{ width: 44, height: 44, backgroundColor: "oklch(0.88 0 0)" }}
+                style={{
+                  width: "clamp(36px, 5vw, 44px)",
+                  height: "clamp(36px, 5vw, 44px)",
+                  backgroundColor: "oklch(0.88 0 0)",
+                }}
               >
-                <Icon size={22} strokeWidth={1.5} className="text-foreground" />
+                <Icon size={20} strokeWidth={1.5} className="text-foreground" />
               </div>
-              <p className="text-foreground font-medium leading-snug whitespace-pre-line" style={{ fontSize: "0.9375rem" }}>
+              <p
+                className="text-foreground font-medium leading-snug whitespace-pre-line"
+                style={{ fontSize: "clamp(0.8rem, 1.1vw, 0.9375rem)" }}
+              >
                 {feat.title}
               </p>
             </div>
           )
         })}
       </div>
+
+      <style>{`
+        /* Hide soldier image column below 500px to prevent text overflow */
+        @media (max-width: 500px) {
+          .hero-soldier-col { display: none; }
+        }
+      `}</style>
     </section>
   )
 }

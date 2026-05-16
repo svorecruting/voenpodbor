@@ -1,140 +1,88 @@
 export function SiteFooter() {
-  const menu = [
-    "Главная",
-    "Вакансии",
-    "Выплаты",
-    "Регионы",
-    "Полезные статьи",
-    "О компании",
-    "Часто задаваемые вопросы",
-    "Что делать",
-    "Условия",
-  ]
+  const menu = ["Главная", "Вакансии", "Выплаты", "Регионы", "Полезные статьи", "О компании", "Часто задаваемые вопросы", "Что делать", "Условия"]
+  const specializations = ["Оператор БПЛА", "РЭБ", "Водитель", "Артиллерия", "Штурмовик", "Врач", "Разведчик"]
+  const cities = ["Москва", "Санкт-Петербург", "Казань", "Самара", "Нижний-Новгород", "Ульяновск", "Уфа"]
+  const troops = ["Африканский корпус", "ВДВ", "Морская пехота", "Мотострелковый полк"]
 
-  const specializations = [
-    "Оператор БПЛА",
-    "РЭБ",
-    "Водитель",
-    "Артиллерия",
-    "Штурмовик",
-    "Врач",
-    "Разведчик",
-  ]
+  const ColHeading = ({ label }: { label: string }) => (
+    <p className="font-semibold" style={{ color: "#c0392b", fontSize: "clamp(0.8rem, 1.2vw, 1rem)", marginBottom: "0.75rem" }}>
+      {label}
+    </p>
+  )
 
-  const cities = [
-    "Москва",
-    "Санкт-Петербург",
-    "Казань",
-    "Самара",
-    "Нижний-Новгород",
-    "Ульяновск",
-    "Уфа",
-  ]
-
-  const troops = [
-    "Африканский корпус",
-    "ВДВ",
-    "Морская пехота",
-    "Мотострелковый полк",
-  ]
+  const NavLink = ({ label }: { label: string }) => (
+    <a href="#" className="text-[#1a1a1a] hover:text-[#c0392b] transition-colors leading-snug" style={{ fontSize: "clamp(0.72rem, 1vw, 0.875rem)" }}>
+      {label}
+    </a>
+  )
 
   return (
-    <footer className="bg-[#f0f2f5] py-16 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-[260px_1fr_1fr_1fr_1fr] gap-x-10 gap-y-8 items-start">
-
-          {/* Left: logo + legal */}
-          <div className="flex flex-col gap-5">
-            {/* Logo */}
-            <div className="flex items-center gap-2">
-              {/* Z icon */}
-              <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <footer
+      style={{
+        backgroundColor: "#f0f2f5",
+        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
+        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
+        paddingTop: "clamp(2rem, 4vw, 4rem)",
+        paddingBottom: "clamp(2rem, 4vw, 4rem)",
+      }}
+    >
+      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+        {/* Fluid grid: logo col + 4 nav cols */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "minmax(min(200px, 100%), 1fr) repeat(auto-fit, minmax(min(120px, 100%), 1fr))",
+            gap: "clamp(1.5rem, 3vw, 2.5rem)",
+            alignItems: "start",
+          }}
+        >
+          {/* Logo + legal */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "clamp(0.75rem, 1.5vw, 1.25rem)" }}>
+            <div className="flex items-center" style={{ gap: "clamp(0.4rem, 0.8vw, 0.6rem)" }}>
+              <svg width="36" height="36" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect width="38" height="38" rx="4" fill="#1a1a1a" />
                 <text x="50%" y="54%" dominantBaseline="middle" textAnchor="middle" fill="white" fontSize="22" fontWeight="bold" fontFamily="Arial">Z</text>
               </svg>
-              <span className="font-bold text-base leading-tight tracking-wide uppercase text-[#1a1a1a]">
-                КОНТРАКТ НА <span className="text-[#c0392b]">СВО</span>
+              <span className="font-bold uppercase tracking-wide text-[#1a1a1a]" style={{ fontSize: "clamp(0.65rem, 1vw, 0.875rem)", lineHeight: 1.3 }}>
+                КОНТРАКТ НА <span style={{ color: "#c0392b" }}>СВО</span>
               </span>
             </div>
 
-            {/* Legal links */}
-            <nav className="flex flex-col gap-2">
-              {[
-                "Политика конфиденциальности",
-                "Пользовательское соглашение",
-                "Политика в отношении обработки персональных данных оператора сайта",
-                "Отказ от ответственности",
-              ].map((link) => (
-                <a
-                  key={link}
-                  href="#"
-                  className="text-[#1a1a1a] text-sm underline underline-offset-2 hover:text-[#c0392b] transition-colors leading-snug"
-                >
+            <nav style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              {["Политика конфиденциальности", "Пользовательское соглашение", "Политика в отношении обработки персональных данных оператора сайта", "Отказ от ответственности"].map((link) => (
+                <a key={link} href="#" className="text-[#1a1a1a] underline underline-offset-2 hover:text-[#c0392b] transition-colors leading-snug" style={{ fontSize: "clamp(0.65rem, 0.9vw, 0.8125rem)" }}>
                   {link}
                 </a>
               ))}
             </nav>
 
-            <p className="text-[#1a1a1a] text-sm">ООО &quot;ЦПК&quot;</p>
-            <p className="text-[#1a1a1a] text-sm">© 2022 – 2026 г.</p>
+            <p className="text-[#1a1a1a]" style={{ fontSize: "clamp(0.7rem, 1vw, 0.875rem)" }}>ООО &quot;ЦПК&quot;</p>
+            <p className="text-[#1a1a1a]" style={{ fontSize: "clamp(0.7rem, 1vw, 0.875rem)" }}>© 2022 – 2026 г.</p>
           </div>
 
           {/* Меню */}
-          <div className="flex flex-col gap-3">
-            <p className="text-[#c0392b] font-semibold text-base mb-1">Меню</p>
-            {menu.map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="text-[#1a1a1a] text-sm hover:text-[#c0392b] transition-colors leading-snug"
-              >
-                {item}
-              </a>
-            ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+            <ColHeading label="Меню" />
+            {menu.map((item) => <NavLink key={item} label={item} />)}
           </div>
 
           {/* Специализации */}
-          <div className="flex flex-col gap-3">
-            <p className="text-[#c0392b] font-semibold text-base mb-1">Специализации</p>
-            {specializations.map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="text-[#1a1a1a] text-sm hover:text-[#c0392b] transition-colors leading-snug"
-              >
-                {item}
-              </a>
-            ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+            <ColHeading label="Специализации" />
+            {specializations.map((item) => <NavLink key={item} label={item} />)}
           </div>
 
           {/* Города */}
-          <div className="flex flex-col gap-3">
-            <p className="text-[#c0392b] font-semibold text-base mb-1">Города</p>
-            {cities.map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="text-[#1a1a1a] text-sm hover:text-[#c0392b] transition-colors leading-snug"
-              >
-                {item}
-              </a>
-            ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+            <ColHeading label="Города" />
+            {cities.map((item) => <NavLink key={item} label={item} />)}
           </div>
 
           {/* Войска */}
-          <div className="flex flex-col gap-3">
-            <p className="text-[#c0392b] font-semibold text-base mb-1">Войска</p>
-            {troops.map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="text-[#1a1a1a] text-sm hover:text-[#c0392b] transition-colors leading-snug"
-              >
-                {item}
-              </a>
-            ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+            <ColHeading label="Войска" />
+            {troops.map((item) => <NavLink key={item} label={item} />)}
           </div>
-
         </div>
       </div>
     </footer>

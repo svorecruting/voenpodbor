@@ -1,119 +1,116 @@
 export function VacanciesBlock() {
   const vacancies = [
-    { name: "Артиллерия", label: "выдаем отношение" },
-    { name: "Подразделение РЭБ", label: "выдаем отношение" },
-    { name: "Африканский корпус", label: "гарантировано" },
-    { name: "ВДВ", label: "гарантировано" },
-    { name: "Ракетные войска", label: "гарантировано" },
-    { name: "Водитель категории С, D, E", label: null },
-    { name: "Оператор БПЛА", label: "обучение и отношение" },
-    { name: "Морская пехота (810 бригада)", label: "гарантировано" },
-    { name: "Мотострелковый полк", label: "гарантировано" },
+    { name: "Артиллерия",                     label: "выдаем отношение" },
+    { name: "Подразделение РЭБ",              label: "выдаем отношение" },
+    { name: "Африканский корпус",             label: "гарантировано" },
+    { name: "ВДВ",                            label: "гарантировано" },
+    { name: "Ракетные войска",                label: "гарантировано" },
+    { name: "Водитель категории С, D, E",     label: null },
+    { name: "Оператор БПЛА",                  label: "обучение и отношение" },
+    { name: "Морская пехота (810 бригада)",   label: "гарантировано" },
+    { name: "Мотострелковый полк",            label: "гарантировано" },
   ]
 
   return (
     <section
-      style={{ backgroundColor: "#1e1e1e" }}
-      className="w-full py-16 px-4"
+      style={{
+        backgroundColor: "#1e1e1e",
+        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
+        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
+        paddingTop: "clamp(2rem, 4vw, 4rem)",
+        paddingBottom: "clamp(2rem, 4vw, 4rem)",
+      }}
     >
-      <div className="max-w-6xl mx-auto">
-        {/* Heading */}
-        <h2 className="text-white text-2xl sm:text-3xl font-bold mb-8 leading-tight">
+      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+        <h2
+          className="text-white font-bold leading-tight text-balance"
+          style={{
+            fontSize: "clamp(1.3rem, 3vw, 2rem)",
+            marginBottom: "clamp(1.25rem, 3vw, 2.5rem)",
+          }}
+        >
           <span style={{ color: "#c0392b" }}>Гарантированное</span>{" "}
           поступление в желаемые войска
         </h2>
 
         {/* Two-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
+            gap: "clamp(1rem, 2.5vw, 1.5rem)",
+            alignItems: "start",
+          }}
+        >
           {/* Left card */}
           <div className="bg-white rounded-2xl overflow-hidden">
-            {/* Soldier image */}
-            <div className="w-full h-48 sm:h-64 overflow-hidden">
+            <div className="w-full overflow-hidden" style={{ height: "clamp(140px, 25vw, 280px)" }}>
               <img
                 src="/soldier-tank.jpg"
                 alt="Военнослужащий"
-                className="w-full h-full object-cover object-top"
-                style={{ maxWidth: "100%", height: "auto" }}
+                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
               />
             </div>
-            {/* Text content */}
-            <div className="p-6">
-              <h3 className="text-[#1e1e1e] text-xl font-bold mb-3 leading-snug">
+            <div style={{ padding: "clamp(1rem, 2vw, 1.5rem)" }}>
+              <h3
+                className="text-[#1e1e1e] font-bold leading-snug"
+                style={{ fontSize: "clamp(0.9rem, 1.5vw, 1.25rem)", marginBottom: "0.75rem" }}
+              >
                 Помогаем с поступлением<br />по специализации
               </h3>
-              <p className="text-gray-600 text-sm leading-relaxed mb-3">
+              <p className="text-gray-600 leading-relaxed" style={{ fontSize: "clamp(0.72rem, 1vw, 0.875rem)", marginBottom: "0.75rem" }}>
                 Выдаем отношение по части из специализаций и войск, где-то предоставляем гарантию поступления при соблюдении всех необходимых требований, а именно:
               </p>
-              <ul className="text-gray-600 text-sm leading-relaxed space-y-1 list-none">
-                <li className="flex items-start gap-2">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500 shrink-0" />
-                  Наличие здоровья и отсутствия серьезных заболеваний
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500 shrink-0" />
-                  Физическое развитие (в зависимости от войск)
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500 shrink-0" />
-                  Опыт не обязателен, имеется обучение
-                </li>
+              <ul style={{ display: "flex", flexDirection: "column", gap: "0.25rem", listStyle: "none", margin: 0, padding: 0 }}>
+                {[
+                  "Наличие здоровья и отсутствия серьезных заболеваний",
+                  "Физическое развитие (в зависимости от войск)",
+                  "Опыт не обязателен, имеется обучение",
+                ].map((b) => (
+                  <li key={b} className="flex items-start gap-2 text-gray-600" style={{ fontSize: "clamp(0.72rem, 1vw, 0.875rem)" }}>
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500 shrink-0" />
+                    {b}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
 
           {/* Right side */}
-          <div className="flex flex-col gap-4">
-            {/* Vacancies card */}
-            <div className="bg-white rounded-2xl p-6">
-              <p className="text-[#1e1e1e] font-bold text-base mb-4">
+          <div style={{ display: "flex", flexDirection: "column", gap: "clamp(0.75rem, 1.5vw, 1rem)" }}>
+            <div className="bg-white rounded-2xl" style={{ padding: "clamp(1rem, 2vw, 1.5rem)" }}>
+              <p className="text-[#1e1e1e] font-bold" style={{ fontSize: "clamp(0.8rem, 1.1vw, 1rem)", marginBottom: "clamp(0.75rem, 1.5vw, 1rem)" }}>
                 Активные вакансии:
               </p>
               <div className="divide-y divide-gray-100">
                 {vacancies.map((v, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center justify-between py-3"
-                  >
-                    <span className="text-[#1e1e1e] text-sm">
+                  <div key={i} className="flex items-center justify-between" style={{ padding: "clamp(0.5rem, 1vw, 0.75rem) 0" }}>
+                    <span className="text-[#1e1e1e]" style={{ fontSize: "clamp(0.72rem, 1vw, 0.875rem)" }}>
                       {v.name}
                       {v.label && (
-                        <>
-                          {" "}
-                          <span style={{ color: "#c0392b" }} className="font-medium">
-                            ({v.label})
-                          </span>
-                        </>
+                        <> <span style={{ color: "#c0392b" }} className="font-medium">({v.label})</span></>
                       )}
                     </span>
-                    <div className="flex items-center gap-1.5 shrink-0 ml-4">
-                      {/* Red diagonal arrow */}
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 14 14"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M2 12L12 2M12 2H4M12 2V10"
-                          stroke="#c0392b"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
+                    <div className="flex items-center gap-1.5 shrink-0 ml-3">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M2 12L12 2M12 2H4M12 2V10" stroke="#c0392b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
-                      <span className="text-gray-400 text-sm">подробнее</span>
+                      <span className="text-gray-400" style={{ fontSize: "clamp(0.7rem, 1vw, 0.875rem)" }}>подробнее</span>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* CTA button aligned to the right */}
             <div className="flex justify-end">
               <button
-                style={{ backgroundColor: "#c0392b" }}
-                className="text-white font-semibold text-sm px-8 py-4 rounded-xl hover:opacity-90 transition-opacity w-full sm:w-auto min-h-[44px]"
+                className="text-white font-semibold rounded-xl hover:opacity-90 transition-opacity w-full"
+                style={{
+                  backgroundColor: "#c0392b",
+                  fontSize: "clamp(0.78rem, 1.1vw, 0.875rem)",
+                  padding: "clamp(0.65rem, 1.5vw, 1rem) clamp(1rem, 3vw, 2rem)",
+                  minHeight: 44,
+                }}
               >
                 Все вакансии на СВО
               </button>

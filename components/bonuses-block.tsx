@@ -8,18 +8,42 @@ export function BonusesBlock() {
   const items = content.bonuses
 
   return (
-    <section className="w-full bg-white py-12">
-      <div className="max-w-[1200px] mx-auto px-6">
-        <h2 className="text-2xl sm:text-4xl font-bold text-foreground mb-8">
-          <span className="text-[#c0392b]">Премии</span>{" "}
-          <span>за выполненные задачи</span>
+    <section className="w-full bg-white">
+      <div
+        className="container-fluid"
+        style={{
+          paddingTop: "clamp(2rem, 4vw, 4rem)",
+          paddingBottom: "clamp(2rem, 4vw, 4rem)",
+        }}
+      >
+        <h2
+          className="font-bold text-foreground text-balance"
+          style={{
+            fontSize: "clamp(1.3rem, 3vw, 2.5rem)",
+            marginBottom: "clamp(1.25rem, 3vw, 2.5rem)",
+          }}
+        >
+          <span style={{ color: "#c0392b" }}>Премии</span>{" "}
+          за выполненные задачи
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",
+            gap: "clamp(1rem, 2.5vw, 2rem)",
+          }}
+        >
           {items.map((item, index) => (
-            <div key={index} className="flex items-center gap-6">
+            <div key={index} className="flex items-center" style={{ gap: "clamp(0.75rem, 2vw, 1.5rem)" }}>
               {/* Icon */}
-              <div className="flex-shrink-0 w-[100px] h-[60px] sm:w-[140px] sm:h-[80px] relative">
+              <div
+                className="flex-shrink-0 relative"
+                style={{
+                  width: "clamp(70px, 10vw, 140px)",
+                  height: "clamp(40px, 6vw, 80px)",
+                }}
+              >
                 <Image
                   src={item.iconSrc}
                   alt={item.iconAlt}
@@ -29,11 +53,17 @@ export function BonusesBlock() {
                 />
               </div>
               {/* Text */}
-              <div className="flex flex-col gap-1">
-                <span className="text-xl sm:text-[28px] font-bold text-foreground leading-tight">
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
+                <span
+                  className="font-bold text-foreground leading-tight"
+                  style={{ fontSize: "clamp(1rem, 2vw, 1.75rem)" }}
+                >
                   {item.amount}
                 </span>
-                <span className="text-[15px] text-muted-foreground leading-snug">
+                <span
+                  className="text-muted-foreground leading-snug"
+                  style={{ fontSize: "clamp(0.75rem, 1.1vw, 0.9375rem)" }}
+                >
                   {item.description}
                 </span>
               </div>

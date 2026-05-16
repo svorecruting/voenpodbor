@@ -8,18 +8,44 @@ export function ExtraRewardsBlock() {
   const items = content.extraRewards
 
   return (
-    <section className="w-full bg-white py-12 px-4">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">
+    <section
+      className="w-full bg-white"
+      style={{
+        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
+        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
+        paddingTop: "clamp(2rem, 4vw, 4rem)",
+        paddingBottom: "clamp(2rem, 4vw, 4rem)",
+      }}
+    >
+      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+        <h2
+          className="font-bold text-foreground text-balance"
+          style={{
+            fontSize: "clamp(1.3rem, 3vw, 2rem)",
+            marginBottom: "clamp(1.25rem, 3vw, 2.5rem)",
+          }}
+        >
           Дополнительные{" "}
           <span style={{ color: "#c0392b" }}>вознаграждения</span>
         </h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))",
+            gap: "clamp(1rem, 2.5vw, 1.75rem)",
+          }}
+        >
           {items.map((item, i) => (
-            <div key={i} className="flex flex-col gap-2">
-              <div className="flex items-center gap-3">
-                <div className="relative shrink-0 w-14 h-14">
+            <div key={i} style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              <div className="flex items-center" style={{ gap: "clamp(0.5rem, 1.5vw, 0.75rem)" }}>
+                <div
+                  className="relative shrink-0"
+                  style={{
+                    width: "clamp(36px, 5vw, 56px)",
+                    height: "clamp(36px, 5vw, 56px)",
+                  }}
+                >
                   <Image
                     src={item.iconSrc}
                     alt={item.iconAlt}
@@ -28,11 +54,17 @@ export function ExtraRewardsBlock() {
                     unoptimized={item.iconSrc.startsWith("data:")}
                   />
                 </div>
-                <span className="text-xl font-bold text-gray-900 leading-tight">
+                <span
+                  className="font-bold text-gray-900 leading-tight"
+                  style={{ fontSize: "clamp(0.95rem, 1.8vw, 1.25rem)" }}
+                >
                   {item.amount}
                 </span>
               </div>
-              <p className="text-sm text-gray-500 leading-snug">
+              <p
+                className="text-gray-500 leading-snug"
+                style={{ fontSize: "clamp(0.72rem, 1vw, 0.875rem)" }}
+              >
                 {item.description}
               </p>
             </div>

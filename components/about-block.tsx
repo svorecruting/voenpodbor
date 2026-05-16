@@ -15,52 +15,104 @@ export function AboutBlock() {
   const about = content.about
 
   return (
-    <section className="bg-white py-14">
-      <div className="max-w-6xl mx-auto px-6">
+    <section
+      className="bg-white"
+      style={{
+        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
+        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
+        paddingTop: "clamp(2rem, 4vw, 4rem)",
+        paddingBottom: "clamp(2rem, 4vw, 4rem)",
+      }}
+    >
+      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         {/* Top: two columns */}
-        <div className="flex flex-col lg:flex-row gap-10 items-start mb-10">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "clamp(1.5rem, 4vw, 2.5rem)",
+            alignItems: "start",
+            marginBottom: "clamp(1.5rem, 3vw, 2.5rem)",
+          }}
+        >
           {/* Left content */}
-          <div className="flex-1 min-w-0">
-            <h2 className="text-2xl sm:text-4xl font-bold text-foreground mb-5 leading-tight">
+          <div style={{ flex: "1 1 clamp(240px, 50%, 600px)", minWidth: 0 }}>
+            <h2
+              className="font-bold text-foreground leading-tight text-balance"
+              style={{
+                fontSize: "clamp(1.3rem, 3vw, 2.5rem)",
+                marginBottom: "clamp(0.75rem, 1.5vw, 1.25rem)",
+              }}
+            >
               О нашей{" "}
               <span style={{ color: "#c0392b" }}>организации</span>
             </h2>
 
-            <p className="text-[15px] text-gray-700 leading-relaxed mb-5">{about.body1}</p>
+            <p className="text-gray-700 leading-relaxed" style={{ fontSize: "clamp(0.78rem, 1.1vw, 0.9375rem)", marginBottom: "clamp(0.75rem, 1.5vw, 1.25rem)" }}>
+              {about.body1}
+            </p>
 
-            <ul className="space-y-3 mb-5">
+            <ul style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginBottom: "clamp(0.75rem, 1.5vw, 1.25rem)" }}>
               {[about.bullet1, about.bullet2, about.bullet3].map((b, i) => (
-                <li key={i} className="flex items-start gap-2 text-[15px] text-gray-700 leading-relaxed">
-                  <span className="mt-1 shrink-0 text-base" style={{ color: "#c0392b" }}>◆</span>
+                <li key={i} className="flex items-start gap-2 text-gray-700 leading-relaxed" style={{ fontSize: "clamp(0.78rem, 1.1vw, 0.9375rem)" }}>
+                  <span className="mt-1 shrink-0" style={{ color: "#c0392b", fontSize: "0.75rem" }}>◆</span>
                   <span>{b}</span>
                 </li>
               ))}
             </ul>
 
-            <p className="text-[15px] text-gray-700 leading-relaxed">{about.body2}</p>
+            <p className="text-gray-700 leading-relaxed" style={{ fontSize: "clamp(0.78rem, 1.1vw, 0.9375rem)" }}>
+              {about.body2}
+            </p>
           </div>
 
           {/* Right photo */}
-          <div className="w-full lg:w-[480px] shrink-0">
+          <div style={{ flex: "1 1 clamp(220px, 40%, 480px)", minWidth: 0 }}>
             <img
               src={about.photoSrc}
               alt="Военнослужащие на бронетехнике"
-              className="w-full h-48 sm:h-72 lg:h-[360px] object-cover rounded-2xl"
-              style={{ maxWidth: "100%", height: "auto" }}
+              style={{
+                width: "100%",
+                height: "auto",
+                minHeight: "clamp(160px, 25vw, 360px)",
+                objectFit: "cover",
+                borderRadius: "1rem",
+              }}
             />
           </div>
         </div>
 
         {/* Stats bar */}
         <div
-          className="rounded-2xl px-8 py-6"
-          style={{ backgroundColor: "#f0f2f5" }}
+          className="rounded-2xl"
+          style={{
+            backgroundColor: "#f0f2f5",
+            padding: "clamp(1rem, 2vw, 1.5rem) clamp(0.75rem, 2vw, 2rem)",
+          }}
         >
-          <div className="flex flex-col sm:flex-row items-stretch divide-y sm:divide-y-0 sm:divide-x divide-gray-300">
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "clamp(0.5rem, 1.5vw, 0)",
+            }}
+          >
             {stats.map((stat, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center justify-center text-center py-4 sm:py-0 px-4">
-                <span className="text-3xl font-bold mb-1" style={{ color: "#c0392b" }}>{stat.value}</span>
-                <span className="text-sm text-gray-500 leading-snug whitespace-pre-line">{stat.label}</span>
+              <div
+                key={i}
+                className="flex flex-col items-center justify-center text-center"
+                style={{
+                  flex: "1 1 clamp(100px, 20%, 200px)",
+                  padding: "clamp(0.5rem, 1.5vw, 1rem)",
+                  borderRight: i < stats.length - 1 ? "1px solid #d0d0d0" : "none",
+                }}
+              >
+                <span className="font-bold" style={{ color: "#c0392b", fontSize: "clamp(1.25rem, 2.5vw, 2rem)", marginBottom: "0.25rem" }}>
+                  {stat.value}
+                </span>
+                <span className="text-gray-500 leading-snug whitespace-pre-line" style={{ fontSize: "clamp(0.65rem, 0.9vw, 0.875rem)" }}>
+                  {stat.label}
+                </span>
               </div>
             ))}
           </div>

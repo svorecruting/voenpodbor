@@ -3,151 +3,114 @@
 import { useState } from "react"
 
 const tab1Items = [
-  {
-    num: 1,
-    title: "Статус ветерана\nбоевых действий",
-    desc: "Соответствующие льготы, включая ежемесячную доплату к денежному довольствию.",
-  },
-  {
-    num: 2,
-    title: "Отсрочка по платежам\nза аренду имущества",
-    desc: "На срок мобилизации и дополнительно 90 дней (в случае лечения срок может быть продлен).",
-  },
-  {
-    num: 3,
-    title: "Оплачиваемый\nотпуск",
-    desc: "Двухнедельный оплачиваемый отпуск не реже 1 раза в 6 месяцев, а также дополнительный отпуск 15 суток ежегодно.",
-  },
-  {
-    num: 4,
-    title: "Кредитные\nи налоговые каникулы",
-    desc: "Срок кредитных каникул равен сроку службы + 30 дополнительных дней после окончания службы.",
-  },
-  {
-    num: 5,
-    title: "Лечение и санаторий\n— бесплатно",
-    desc: "Бесплатное обследование, реабилитация и санаторно-курортное лечение. Скидка в 50% от стоимости путевки для членов семьи.",
-  },
-  {
-    num: 6,
-    title: "Военная\nпенсия",
-    desc: "Год службы в зоне СВО засчитывается с коэффициентом 1,5. Также боевые выплаты и повышенные компенсации ускоряют и увеличивает пенсионное обеспечение.",
-  },
-  {
-    num: 7,
-    title: "Страхование жизни\nи здоровья",
-    desc: "Бесплатное страхование жизни и здоровья за счет федерального бюджета.",
-  },
-  {
-    num: 8,
-    title: "Накопительно-ипотечная\nсистема",
-    desc: "Возможность приобрести жильё за счет Минобороны России через накопительно-ипотечную систему (через 3 года службы).",
-  },
-  {
-    num: 9,
-    title: "Бесплатная\nпомощь психолога",
-    desc: "Предоставляется для поддержки психоэмоционального состояния и преодоления стресса, обеспечивая необходимую психологическую поддержку во время службы и после нее.",
-  },
+  { num: 1,  title: "Статус ветерана\nбоевых действий",        desc: "Соответствующие льготы, включая ежемесячную доплату к денежному довольствию." },
+  { num: 2,  title: "Отсрочка по платежам\nза аренду имущества", desc: "На срок мобилизации и дополнительно 90 дней (в случае лечения срок может быть продлен)." },
+  { num: 3,  title: "Оплачиваемый\nотпуск",                     desc: "Двухнедельный оплачиваемый отпуск не реже 1 раза в 6 месяцев, а также дополнительный отпуск 15 суток ежегодно." },
+  { num: 4,  title: "Кредитные\nи налоговые каникулы",          desc: "Срок кредитных каникул равен сроку службы + 30 дополнительных дней после окончания службы." },
+  { num: 5,  title: "Лечение и санаторий\n— бесплатно",         desc: "Бесплатное обследование, реабилитация и санаторно-курортное лечение. Скидка в 50% от стоимости путевки для членов семьи." },
+  { num: 6,  title: "Военная\nпенсия",                          desc: "Год службы в зоне СВО засчитывается с коэффициентом 1,5." },
+  { num: 7,  title: "Страхование жизни\nи здоровья",            desc: "Бесплатное страхование жизни и здоровья за счет федерального бюджета." },
+  { num: 8,  title: "Накопительно-ипотечная\nсистема",          desc: "Возможность приобрести жильё за счет Минобороны через накопительно-ипотечную систему (через 3 года службы)." },
+  { num: 9,  title: "Бесплатная\nпомощь психолога",             desc: "Предоставляется для поддержки психоэмоционального состояния и преодоления стресса." },
 ]
 
 const tab2Items = [
-  {
-    num: 10,
-    title: "Льготы\nна образование детей",
-    desc: "Детский сад вне очереди, бесплатное питание в детском саду, школе, бесплатная продленка, бесплатное обучение в колледже и т. д.",
-  },
-  {
-    num: 11,
-    title: "Бюджетные места для обучения\nдетей в вузах",
-    desc: "Дети раненых и погибших могут поступить без вступительных испытаний.",
-  },
-  {
-    num: 12,
-    title: "Бесплатный отдых\nв лагерях для детей",
-    desc: "Для этого необходимо заполнить заявку на сайте центра «Ял». Ребенок отправится в лагерь после проверки данных.",
-  },
-  {
-    num: 13,
-    title: "Бесплатный проезд\nна транспорте",
-    desc: "Льгота предоставляется детям от 8 до 18 лет (включительно) на все виды общественного транспорта (трамвай, троллейбус, автобус, метро).",
-  },
-  {
-    num: 14,
-    title: "Подарки\nноворожденным",
-    desc: "Подарочные комплекты детских принадлежностей всем семьям с новорожденными.",
-  },
-  {
-    num: 15,
-    title: "Путевки в организации\nотдыха",
-    desc: "Один раз в год предоставляются путевки на лечение по себестоимости семьям с детьми от 7 до 17 лет (включительно).",
-  },
+  { num: 10, title: "Льготы\nна образование детей",             desc: "Детский сад вне очереди, бесплатное питание в детском саду, школе, бесплатная продленка, бесплатное обучение в колледже и т. д." },
+  { num: 11, title: "Бюджетные места для обучения\nдетей в вузах", desc: "Дети раненых и погибших могут поступить без вступительных испытаний." },
+  { num: 12, title: "Бесплатный отдых\nв лагерях для детей",   desc: "Для этого необходимо заполнить заявку на сайте центра «Ял»." },
+  { num: 13, title: "Бесплатный проезд\nна транспорте",         desc: "Льгота предоставляется детям от 8 до 18 лет на все виды общественного транспорта." },
+  { num: 14, title: "Подарки\nноворожденным",                   desc: "Подарочные комплекты детских принадлежностей всем семьям с новорожденными." },
+  { num: 15, title: "Путевки в организации\nотдыха",            desc: "Один раз в год предоставляются путевки на лечение по себестоимости семьям с детьми от 7 до 17 лет (включительно)." },
 ]
 
 export function BenefitsBlock() {
   const [activeTab, setActiveTab] = useState(0)
-
   const items = activeTab === 0 ? tab1Items : tab2Items
 
   return (
-    <section className="py-16 px-4 bg-background">
-      <div className="max-w-6xl mx-auto">
-        {/* Heading */}
-        <h2 className="text-2xl sm:text-3xl font-bold mb-8 leading-tight">
+    <section
+      className="bg-background"
+      style={{
+        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
+        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
+        paddingTop: "clamp(2rem, 4vw, 4rem)",
+        paddingBottom: "clamp(2rem, 4vw, 4rem)",
+      }}
+    >
+      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+        <h2
+          className="font-bold leading-tight text-balance"
+          style={{
+            fontSize: "clamp(1.3rem, 3vw, 2rem)",
+            marginBottom: "clamp(1.25rem, 3vw, 2.5rem)",
+          }}
+        >
           <span style={{ color: "#c0392b" }}>Льготы участникам СВО и гарантии</span>{" "}
           <span className="text-foreground">от государства</span>
         </h2>
 
         {/* Tabs */}
-        <div className="mb-10">
-          <div className="flex">
-            <button
-              onClick={() => setActiveTab(0)}
-              className="flex-1 pb-3 text-center text-sm font-normal transition-colors min-h-[44px]"
-              style={{
-                color: activeTab === 0 ? "#c0392b" : "#1a1a1a",
-                borderBottom: activeTab === 0 ? "2px solid #c0392b" : "2px solid #1a1a1a",
-              }}
-            >
-              Льготы военнослужащим СВО
-            </button>
-            <button
-              onClick={() => setActiveTab(1)}
-              className="flex-1 pb-3 text-center text-sm font-normal transition-colors min-h-[44px]"
-              style={{
-                color: activeTab === 1 ? "#c0392b" : "#1a1a1a",
-                borderBottom: activeTab === 1 ? "2px solid #c0392b" : "2px solid #1a1a1a",
-              }}
-            >
-              Льготы семьям СВО
-            </button>
+        <div style={{ marginBottom: "clamp(1.25rem, 2.5vw, 2.5rem)" }}>
+          <div style={{ display: "flex" }}>
+            {["Льготы военнослужащим СВО", "Льготы семьям СВО"].map((label, i) => (
+              <button
+                key={label}
+                onClick={() => setActiveTab(i)}
+                style={{
+                  flex: 1,
+                  paddingBottom: "0.75rem",
+                  paddingTop: "0.5rem",
+                  fontSize: "clamp(0.72rem, 1.1vw, 0.875rem)",
+                  fontWeight: "normal",
+                  color: activeTab === i ? "#c0392b" : "#1a1a1a",
+                  borderBottom: activeTab === i ? "2px solid #c0392b" : "2px solid #1a1a1a",
+                  transition: "color 0.2s",
+                  minHeight: 44,
+                  background: "none",
+                  border: "none",
+                  borderBottom: activeTab === i ? "2px solid #c0392b" : "2px solid #1a1a1a",
+                  cursor: "pointer",
+                  textAlign: "center",
+                }}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Items grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-8">
+        {/* Items — auto-fit, min 200px */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))",
+            gap: "clamp(1rem, 2.5vw, 2rem) clamp(1.5rem, 3vw, 3rem)",
+          }}
+        >
           {items.map((item) => (
             <div key={item.num}>
-              {/* Number badge */}
               <div
-                className="inline-flex items-center justify-center w-9 h-9 mb-4 text-base font-bold"
+                className="inline-flex items-center justify-center font-bold"
                 style={{
                   backgroundColor: "#1e1e1e",
                   color: "#c0392b",
                   borderRadius: "4px",
-                  minWidth: "36px",
-                  minHeight: "36px",
+                  width: "clamp(28px, 3.5vw, 36px)",
+                  height: "clamp(28px, 3.5vw, 36px)",
+                  fontSize: "clamp(0.7rem, 1vw, 0.875rem)",
+                  marginBottom: "clamp(0.5rem, 1vw, 1rem)",
+                  flexShrink: 0,
                 }}
               >
                 {item.num}
               </div>
-
-              {/* Title */}
-              <h3 className="text-base font-bold mb-2 text-foreground leading-snug whitespace-pre-line">
+              <h3
+                className="font-bold text-foreground leading-snug whitespace-pre-line"
+                style={{ fontSize: "clamp(0.8rem, 1.1vw, 0.9375rem)", marginBottom: "0.375rem" }}
+              >
                 {item.title}
               </h3>
-
-              {/* Description */}
-              <p className="text-sm leading-relaxed" style={{ color: "#555555" }}>
+              <p className="leading-relaxed" style={{ color: "#555555", fontSize: "clamp(0.72rem, 1vw, 0.875rem)" }}>
                 {item.desc}
               </p>
             </div>
