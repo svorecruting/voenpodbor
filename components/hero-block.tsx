@@ -35,12 +35,18 @@ export function HeroBlock() {
           backgroundSize: "auto 100%",
         }}
       >
-        {/* Smooth overlay: solid bg on far left, fades fully transparent by ~70% */}
+        {/* Two-layer overlay: base color fill + smooth rgba fade to transparent */}
+        {/* Layer 1: solid base color covers left half */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ backgroundColor: "var(--hero-bg)" }}
+        />
+        {/* Layer 2: gradual rgba fade — all stops in same color space, no seam */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to right, var(--hero-bg) 0%, var(--hero-bg) 25%, rgba(26,18,10,0.85) 45%, rgba(26,18,10,0.4) 60%, transparent 72%)",
+              "linear-gradient(to right, rgba(26,18,10,1) 0%, rgba(26,18,10,1) 20%, rgba(26,18,10,0.95) 35%, rgba(26,18,10,0.7) 50%, rgba(26,18,10,0.3) 65%, rgba(26,18,10,0) 80%)",
           }}
         />
 
