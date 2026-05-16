@@ -31,18 +31,28 @@ export function EquipmentBlock() {
           className="relative rounded-2xl overflow-hidden"
           style={{
             backgroundColor: "#1e1e1e",
-            backgroundImage: "url(/backpack.jpg)",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: "right center",
-            backgroundSize: "auto 100%",
           }}
         >
+          {/* Backpack image — absolutely positioned, blend-mode removes white bg */}
+          <img
+            src="/backpack.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-y-0 right-0 h-full pointer-events-none"
+            style={{
+              width: "auto",
+              objectFit: "cover",
+              objectPosition: "center",
+              mixBlendMode: "multiply",
+              filter: "brightness(0.85) contrast(1.1)",
+            }}
+          />
           {/* Gradient overlay: opaque dark left → transparent right */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(to right, rgba(30,30,30,1) 0%, rgba(30,30,30,1) 35%, rgba(30,30,30,0.85) 50%, rgba(30,30,30,0.4) 68%, rgba(30,30,30,0) 80%)",
+                "linear-gradient(to right, rgba(30,30,30,1) 0%, rgba(30,30,30,1) 30%, rgba(30,30,30,0.85) 48%, rgba(30,30,30,0.4) 65%, rgba(30,30,30,0) 78%)",
             }}
           />
           <div className="equipment-inner" style={{ display: "flex", alignItems: "stretch" }}>
