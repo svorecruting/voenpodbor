@@ -3,6 +3,7 @@ import { PaymentsBlock } from "@/components/payments-block"
 import { BonusesBlock } from "@/components/bonuses-block"
 import { ExtraRewardsBlock } from "@/components/extra-rewards-block"
 import { BenefitsBlock } from "@/components/benefits-block"
+import { VacanciesBlock } from "@/components/vacancies-block"
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <BonusesBlock />
       <ExtraRewardsBlock />
       <BenefitsBlock />
+      <VacanciesBlock />
     </main>
   )
 }
