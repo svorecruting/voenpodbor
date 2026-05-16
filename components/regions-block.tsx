@@ -1,0 +1,108 @@
+"use client"
+
+import { useState } from "react"
+import Image from "next/image"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+
+const cities = [
+  { name: "Санкт-Петербург", image: "/cities/spb.jpg" },
+  { name: "Нижний Новгород", image: "/cities/nn.jpg" },
+  { name: "Краснодар", image: "/cities/krasnodar.jpg" },
+  { name: "Казань", image: "/cities/kazan.jpg" },
+  { name: "Уфа", image: "/cities/ufa.jpg" },
+  { name: "Тюмень", image: "/cities/tyumen.jpg" },
+  { name: "Челябинск", image: "/cities/chelyabinsk.jpg" },
+  { name: "Самара", image: "/cities/samara.jpg" },
+]
+
+const VISIBLE = 3
+
+export function RegionsBlock() {
+  const [startIndex, setStartIndex] = useState(0)
+
+  const canPrev = startIndex > 0
+  const canNext = startIndex + VISIBLE < cities.length
+
+  const prev = () => {
+    if (canPrev) setStartIndex((i) => i - 1)
+  }
+
+  const next = () => {
+    if (canNext) setStartIndex((i) => i + 1)
+  }
+
+  const visible = cities.slice(startIndex, startIndex + VISIBLE)
+
+  return (
+    <section className="bg-white py-14 px-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Heading */}
+        <h2 className="text-3xl font-bold mb-10">
+          <span className="text-[#c0392b]">Регионы</span>{" "}
+          <span className="text-[#1a1a1a]">для отправки</span>
+        </h2>
+
+        {/* Slider row */}
+        <div className="flex items-start gap-6">
+          {/* Cards */}
+          <div className="flex gap-6 flex-1 min-w-0">
+            {visible.map((city) => (
+              <div key={city.name} className="flex flex-col gap-3 flex-1 min-w-0">
+                {/* Photo */}
+                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
+                  <Image
+                    src={city.image}
+                    alt={city.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                {/* Name */}
+                <p className="text-[#1a1a1a] text-lg font-normal">{city.name}</p>
+                {/* Button */}
+                <button className="self-start bg-[#c0392b] hover:bg-[#a93226] text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                  Подробнее
+                </button>
+              </div>
+            ))}
+
+            {/* Phantom cards to keep layout stable when fewer than 3 */}
+            {visible.length < VISIBLE &&
+              Array.from({ length: VISIBLE - visible.length }).map((_, i) => (
+                <div key={`ph-${i}`} className="flex-1 min-w-0" />
+              ))}
+          </div>
+
+          {/* Next / Prev buttons */}
+          <div className="flex flex-col gap-3 pt-[calc(50%-56px)] shrink-0">
+            {canPrev && (
+              <button
+                onClick={prev}
+                className="w-12 h-12 rounded-full bg-[#3a3a3a] hover:bg-[#555] flex items-center justify-center text-white transition-colors"
+                aria-label="Назад"
+              >
+                <ChevronLeft size={22} />
+              </button>
+            )}
+            {canNext && (
+              <button
+                onClick={next}
+                className="w-12 h-12 rounded-full bg-[#3a3a3a] hover:bg-[#555] flex items-center justify-center text-white transition-colors"
+                aria-label="Вперёд"
+              >
+                <ChevronRight size={22} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Все регионы */}
+        <div className="flex justify-center mt-12">
+          <button className="bg-[#c0392b] hover:bg-[#a93226] text-white font-bold text-base px-20 py-4 rounded-xl transition-colors">
+            Все регионы
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
