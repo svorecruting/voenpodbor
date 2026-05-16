@@ -107,7 +107,7 @@
 
 - **Изображения**: `width: 100%; height: auto;` — автоматический расчёт высоты
 - **Фоновые изображения**: `background-size: cover` или `auto 100%` для адаптивного заполнения
-- **Градиентные оверлеи**: использование чистых `rgba(...)` стопов без CSS-переменных для плавного интерполирования без швов
+- **Градиентные ов��рлеи**: использование чистых `rgba(...)` стопов без CSS-переменных для плавного интерполирования без швов
 - **Картинки в фоне**: абсолютное позиционирование с прозрачными градиентами вместо наложения
 
 ## Структура проекта
@@ -193,6 +193,188 @@ pnpm lint
 - Vercel Analytics отслеживает метрики в production
 - CSS и JS минифицированы автоматически при сборке
 - Статические активы кэшируются браузером через заголовки Cache-Control
+
+## Управление контентом
+
+Проект использует **React Context API + localStorage** для управления динамическим контентом без необходимости в backend'е. Это позволяет редактировать текст и данные прямо в браузере без пересборки сайта.
+
+### Структура контента
+
+```
+lib/
+├── content-types.ts      ← TypeScript типы для контента
+├── default-content.ts    ← дефолтные значения всех блоков
+└── content-context.tsx   ← React Context для управления состоянием
+```
+
+### Как работает управление контентом
+
+1. **На загрузке сайта** (`app/page.tsx`):
+   - Компоненты обёрнуты в `<SiteContentProvider>`
+   - При первом заходе загружаются `DEFAULT_CONTENT` из `lib/default-content.ts`
+
+2. **При редактировании** (через конфиг или админ-код):
+   - Новые значения сохраняются в **localStorage** браузера
+   - При следующем заходе загружаются сохранённые значения вместо дефолтных
+   - Сайт не требует пересборки — изменения видны сразу
+
+3. **Типизация**:
+   - Все данные типизированы через `SiteContent` из `lib/content-types.ts`
+   - При изменении контента нужно обновить соответствующий тип
+
+### Редактирование контента
+
+#### Способ 1: Прямое редактирование файлов (перед сборкой)
+
+Отредактируй `lib/default-content.ts`:
+
+```typescript
+export const DEFAULT_CONTENT: SiteContent = {
+  hero: {
+    heading: "Новый заголовок", // ← Изменить
+    subheading: "Новый подзаголовок",
+    bodyText: "Новый текст...",
+    ctaLabel: "Новая кнопка",
+    heroImage: "/new-soldier.jpg", // ← Путь к новому изображению
+  },
+  // ... остальные блоки
+}
+```
+
+После редактирования пересобери сайт:
+
+```bash
+pnpm build
+```
+
+#### Способ 2: Программное обновление через Context (для админ-интерфейса)
+
+Используй хук `useSiteContent()` в любом компоненте:
+
+```typescript
+import { useSiteContent } from "@/lib/content-context"
+
+export function MyComponent() {
+  const { content, updateSection, resetContent } = useSiteContent()
+
+  return (
+    <div>
+      <h1>{content.hero.heading}</h1>
+      
+      <button onClick={() => updateSection("hero", {
+        heading: "Новый заголовок",
+        subheading: content.hero.subheading,
+        bodyText: content.hero.bodyText,
+        ctaLabel: content.hero.ctaLabel,
+        heroImage: content.hero.heroImage,
+      })}>
+        Обновить
+      </button>
+
+      <button onClick={resetContent}>
+        Вернуть дефолты
+      </button>
+    </div>
+  )
+}
+```
+
+### Основные секции контента
+
+| Секция | Файл | Описание |
+|---|---|---|
+| `hero` | `default-content.ts:3` | Герой-блок, текст и CTA |
+| `payments` | `:11` | Таблица выплат (массив) |
+| `bonuses` | `:20` | Бонусы за уничтожение техники |
+| `extraRewards` | `:26` | Дополнительные награды |
+| `reviews` | `:35` | Отзывы пользователей |
+| `faqs` | `:43` | Часто задаваемые вопросы |
+| `about` | `:58` | Информация об организации |
+
+### Пример: Изменение текста в FAQ
+
+```typescript
+// lib/default-content.ts
+faqs: [
+  {
+    question: "Какие правовые гарантии?",
+    answer: "Ваш новый ответ здесь..."
+  },
+  // ...
+]
+```
+
+Пересобери: `pnpm build` → изменения будут в `out/`
+
+### Пример: Изменение выплат
+
+```typescript
+payments: [
+  { num: "01", label: "Единовременная выплата", amount: "до 5 000 000 руб." }, // ← Новая сумма
+  // ...
+]
+```
+
+### localStorage и браузер
+
+При разработке (`pnpm dev`) все изменения через Context сохраняются в localStorage браузера:
+
+```javascript
+// Посмотреть текущий контент в консоли:
+console.log(JSON.parse(localStorage.getItem('svo_site_content')))
+
+// Очистить сохранённый контент и вернуться к дефолтам:
+localStorage.removeItem('svo_site_content')
+location.reload()
+```
+
+### Создание админ-панели (расширение)
+
+Для полноценной админ-панели со слайдерами и полями ввода создай компонент:
+
+```typescript
+// app/admin/page.tsx (новый файл)
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
+import { useState } from "react"
+
+export default function AdminPage() {
+  const { content, updateSection } = useSiteContent()
+  const [heading, setHeading] = useState(content.hero.heading)
+
+  const handleSave = () => {
+    updateSection("hero", {
+      ...content.hero,
+      heading: heading,
+    })
+    alert("Сохранено!")
+  }
+
+  return (
+    <div style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}>
+      <h1>Админ-панель</h1>
+      
+      <fieldset>
+        <label>
+          Заголовок хероя:
+          <input
+            type="text"
+            value={heading}
+            onChange={(e) => setHeading(e.target.value)}
+            style={{ display: "block", marginTop: "0.5rem", padding: "0.5rem", width: "100%" }}
+          />
+        </label>
+        <button onClick={handleSave} style={{ marginTop: "1rem", padding: "0.75rem 1.5rem" }}>
+          Сохранить
+        </button>
+      </fieldset>
+    </div>
+  )
+}
+```
+
+Открыть: `http://localhost:3000/admin` при разработке.
 
 ## Цветовая схема
 
