@@ -159,15 +159,18 @@ export function HeroBlock() {
         /* ── Mobile: soldier fills full card, text floats above via top→bottom gradient ── */
         @media (max-width: 480px) {
           .hero-card {
-            min-height: 400px;
+            min-height: unset;
             background-position: center top;
             background-size: cover;
           }
+          .hero-text-col {
+            padding-bottom: clamp(2.5rem, 10vw, 4rem) !important;
+          }
           .hero-overlay {
             background: linear-gradient(to bottom,
-              rgba(26,18,10,0.85) 0%,
-              rgba(26,18,10,0.7) 35%,
-              rgba(26,18,10,0.3) 65%,
+              rgba(26,18,10,0.9) 0%,
+              rgba(26,18,10,0.75) 50%,
+              rgba(26,18,10,0.3) 80%,
               rgba(26,18,10,0) 100%
             );
           }
