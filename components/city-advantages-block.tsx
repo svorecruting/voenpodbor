@@ -128,7 +128,7 @@ export function CityAdvantagesBlock({ city, slug }: CityAdvantagesBlockProps) {
             }}
           >
             <span style={{ color: "#c0392b" }}>Преимущества</span>{" "}
-            подписания контракта через {cityPrep}:
+            подписания контракта в {cityPrep}:
           </h2>
 
           <div
