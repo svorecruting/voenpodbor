@@ -1,8 +1,21 @@
 export function SiteFooter() {
   const menu = ["Главная", "Вакансии", "Выплаты", "Регионы", "Полезные статьи", "О компании", "Часто задаваемые вопросы", "Что делать", "Условия"]
-  const specializations = ["Оператор БПЛА", "РЭБ", "Водитель", "Артиллерия", "Штурмовик", "Врач", "Разведчик"]
+  const specializations = [
+    { label: "Оператор БПЛА",  href: "/vakansii#vacancy-оператор-бпла" },
+    { label: "РЭБ",            href: "/vakansii#vacancy-рэб" },
+    { label: "Водитель",       href: "/vakansii#vacancy-водитель-категории-c/d/e" },
+    { label: "Артиллерия",     href: "/vakansii#vacancy-артиллерия" },
+    { label: "Штурмовик",      href: "/vakansii#vacancy-штурмовики" },
+    { label: "Медик",          href: "/vakansii#vacancy-медик" },
+    { label: "Разведчик",      href: "/vakansii#vacancy-разведчик" },
+  ]
   const citiesList = ["Москва", "Санкт-Петербург", "Казань", "Самара", "Нижний-Новгород", "Ульяновск", "Уфа"]
-  const troops = ["Африканский корпус", "ВДВ", "Морская пехота", "Мотострелковый полк"]
+  const troops = [
+    { label: "Африканский корпус",  href: "/vakansii#vacancy-африканский-корпус-мо-рф" },
+    { label: "ВДВ",                 href: "/vakansii#vacancy-вдв" },
+    { label: "Морская пехота",      href: "/vakansii#vacancy-морская-пехота" },
+    { label: "Мотострелковый полк", href: "/vakansii#vacancy-мотострелковые-войска" },
+  ]
 
   const ColHeading = ({ label }: { label: string }) => (
     <p className="font-semibold" style={{ color: "#c0392b", fontSize: "clamp(0.8rem, 2.5vw, 1rem)", marginBottom: "0.5rem" }}>
@@ -10,8 +23,8 @@ export function SiteFooter() {
     </p>
   )
 
-  const NavLink = ({ label }: { label: string }) => (
-    <a href="#" className="text-[#1a1a1a] hover:text-[#c0392b] transition-colors leading-snug" style={{ fontSize: "clamp(0.72rem, 2vw, 0.875rem)" }}>
+  const NavLink = ({ label, href = "#" }: { label: string; href?: string }) => (
+    <a href={href} className="text-[#1a1a1a] hover:text-[#c0392b] transition-colors leading-snug" style={{ fontSize: "clamp(0.72rem, 2vw, 0.875rem)", textDecoration: "none" }}>
       {label}
     </a>
   )
@@ -67,7 +80,7 @@ export function SiteFooter() {
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
             <ColHeading label="Специализации" />
-            {specializations.map((item) => <NavLink key={item} label={item} />)}
+            {specializations.map((item) => <NavLink key={item.label} label={item.label} href={item.href} />)}
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
@@ -77,7 +90,7 @@ export function SiteFooter() {
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
             <ColHeading label="Войска" />
-            {troops.map((item) => <NavLink key={item} label={item} />)}
+            {troops.map((item) => <NavLink key={item.label} label={item.label} href={item.href} />)}
           </div>
         </div>
       </div>
