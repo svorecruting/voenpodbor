@@ -2,6 +2,7 @@
 
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { RegionsBlock } from "@/components/regions-block"
 import { SiteContentProvider } from "@/lib/content-context"
 
 const VACANCIES = [
@@ -248,7 +249,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
       "умение работать в условиях ограниченных ресурсов.",
     ],
     closing: "Обучение проводится. Опыт в кулинарии будет преимуществом. ",
-    closingBold: "Достаточно основного обще��о образования (9 классов).",
+    closingBold: "Достаточно основного обще����о образования (9 классов).",
   },
   {
     id: "vacancy-механик-водитель",
@@ -520,6 +521,7 @@ export default function VakansiiPage() {
         </div>
       </main>
 
+      <RegionsBlock />
       <SiteFooter />
     </SiteContentProvider>
   )
