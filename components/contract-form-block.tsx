@@ -123,27 +123,6 @@ export function ContractFormBlock() {
             </div>
           </div>
 
-          {/* Right: coat of arms */}
-          <div
-            style={{
-              flex: "0 1 320px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <img
-              src="/images/gerb-rf.png"
-              alt="Герб Российской Федерации"
-              style={{
-                width: "clamp(180px, 22vw, 300px)",
-                height: "auto",
-                objectFit: "contain",
-                display: "block",
-              }}
-            />
-          </div>
-
         </div>
 
         {/* Form row */}
