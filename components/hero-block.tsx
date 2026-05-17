@@ -35,14 +35,8 @@ export function HeroBlock() {
           backgroundSize: "auto 100%",
         }}
       >
-        {/* Single gradient overlay: opaque dark left → transparent right, all rgba stops */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(to right, rgba(26,18,10,1) 0%, rgba(26,18,10,1) 30%, rgba(26,18,10,0.85) 45%, rgba(26,18,10,0.5) 60%, rgba(26,18,10,0.1) 75%, rgba(26,18,10,0) 85%)",
-          }}
-        />
+          {/* Desktop: left→right gradient. Mobile: top→bottom via CSS class override */}
+        <div className="absolute inset-0 pointer-events-none hero-overlay" />
 
         {/* Content — text only, left-aligned, z above overlay */}
         <div className="relative z-10 flex w-full" style={{ alignItems: "stretch" }}>
@@ -145,13 +139,40 @@ export function HeroBlock() {
       </div>
 
       <style>{`
-        .hero-card { min-height: clamp(220px, 45vw, 500px); }
+        /* ── Desktop ── */
+        .hero-card {
+          min-height: clamp(220px, 45vw, 500px);
+          background-position: right bottom;
+          background-size: auto 100%;
+        }
+        .hero-overlay {
+          background: linear-gradient(to right,
+            rgba(26,18,10,1) 0%,
+            rgba(26,18,10,1) 30%,
+            rgba(26,18,10,0.85) 45%,
+            rgba(26,18,10,0.5) 60%,
+            rgba(26,18,10,0.1) 75%,
+            rgba(26,18,10,0) 85%
+          );
+        }
+
+        /* ── Mobile: soldier fills full card, text floats above via top→bottom gradient ── */
         @media (max-width: 480px) {
           .hero-card {
-            background-position: right -60px bottom !important;
-            background-size: auto 80% !important;
+            min-height: 400px;
+            background-position: center top;
+            background-size: cover;
+          }
+          .hero-overlay {
+            background: linear-gradient(to bottom,
+              rgba(26,18,10,0.85) 0%,
+              rgba(26,18,10,0.7) 35%,
+              rgba(26,18,10,0.3) 65%,
+              rgba(26,18,10,0) 100%
+            );
           }
         }
+
         @media (min-width: 600px) {
           .hero-features { grid-template-columns: repeat(4, 1fr) !important; }
         }
