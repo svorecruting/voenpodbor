@@ -4,8 +4,17 @@ import { Analytics } from '@vercel/analytics/next'
 import { SiteContentProvider } from '@/lib/content-context'
 import './globals.css'
 
-const _manrope = Manrope({ subsets: ["latin", "cyrillic"] });
-const _inter = Inter({ subsets: ["latin", "cyrillic"] });
+const manrope = Manrope({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-manrope",
+  display: "swap",
+})
+
+const inter = Inter({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-inter",
+  display: "swap",
+})
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -43,7 +52,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className="bg-background">
-      <body className="font-sans antialiased">
+      <body className={`${manrope.variable} ${inter.variable} font-sans antialiased`}>
         <SiteContentProvider>
           {children}
         </SiteContentProvider>
