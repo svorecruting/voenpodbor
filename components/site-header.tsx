@@ -207,8 +207,8 @@ export function SiteHeader() {
                           key={link.href}
                           href={link.href}
                           onClick={() => setAboutOpen(false)}
-                          className="block px-4 py-2.5 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
-                          style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          style={{ textDecoration: "none", whiteSpace: "nowrap", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                         >
                           {link.label}
                         </a>
@@ -250,8 +250,8 @@ export function SiteHeader() {
                           key={link.href}
                           href={link.href}
                           onClick={() => setInfoOpen(false)}
-                          className="block px-4 py-2.5 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
-                          style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          style={{ textDecoration: "none", whiteSpace: "nowrap", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                         >
                           {link.label}
                         </a>
@@ -293,8 +293,8 @@ export function SiteHeader() {
                           key={link.href}
                           href={link.href}
                           onClick={() => setRegionsOpen(false)}
-                          className="block px-4 py-2.5 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
-                          style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          style={{ textDecoration: "none", whiteSpace: "nowrap", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                         >
                           {link.label}
                         </a>
@@ -336,8 +336,8 @@ export function SiteHeader() {
                           key={link.href}
                           href={link.href}
                           onClick={() => setVacanciesOpen(false)}
-                          className="block px-4 py-2.5 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
-                          style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          style={{ textDecoration: "none", whiteSpace: "nowrap", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                         >
                           {link.label}
                         </a>
@@ -525,8 +525,8 @@ export function SiteHeader() {
                             key={link.href}
                             href={link.href}
                             onClick={() => { setMobileOpen(false); setMobileAboutOpen(false) }}
-                            className="block px-3 py-2.5 text-sm text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
-                            style={{ textDecoration: "none" }}
+                            className="block px-3 py-2.5 text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            style={{ textDecoration: "none", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                           >
                             {link.label}
                           </a>
@@ -558,8 +558,8 @@ export function SiteHeader() {
                             key={link.href}
                             href={link.href}
                             onClick={() => { setMobileOpen(false); setMobileInfoOpen(false) }}
-                            className="block px-3 py-2.5 text-sm text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
-                            style={{ textDecoration: "none" }}
+                            className="block px-3 py-2.5 text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            style={{ textDecoration: "none", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                           >
                             {link.label}
                           </a>
@@ -591,8 +591,8 @@ export function SiteHeader() {
                             key={link.href}
                             href={link.href}
                             onClick={() => { setMobileOpen(false); setMobileRegionsOpen(false) }}
-                            className="block px-3 py-2.5 text-sm text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
-                            style={{ textDecoration: "none" }}
+                            className="block px-3 py-2.5 text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            style={{ textDecoration: "none", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                           >
                             {link.label}
                           </a>
@@ -624,8 +624,8 @@ export function SiteHeader() {
                             key={link.href}
                             href={link.href}
                             onClick={() => { setMobileOpen(false); setMobileVacanciesOpen(false) }}
-                            className="block px-3 py-2.5 text-sm text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
-                            style={{ textDecoration: "none" }}
+                            className="block px-3 py-2.5 text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            style={{ textDecoration: "none", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                           >
                             {link.label}
                           </a>
