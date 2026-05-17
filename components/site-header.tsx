@@ -1,20 +1,21 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { ChevronDown, Menu, X } from "lucide-react"
 import { useSiteContent } from "@/lib/content-context"
 
 const VACANCIES_LINKS = [
-  { label: "Все вакансии",          href: "#vacancies" },
-  { label: "Артиллерия",            href: "#vacancy-artillery" },
-  { label: "Подразделения РЭБ",     href: "#vacancy-reb" },
-  { label: "Африканский корпус",    href: "#vacancy-africa" },
-  { label: "ВДВ",                   href: "#vacancy-vdv" },
-  { label: "Сапёр",                 href: "#vacancy-sapper" },
-  { label: "Водитель категории C,D,E", href: "#vacancy-driver" },
-  { label: "Оператор БПЛА",         href: "#vacancy-bpla" },
-  { label: "Морская пехота",        href: "#vacancy-marines" },
-  { label: "Мотострелковый полк",   href: "#vacancy-infantry" },
+  { label: "Все вакансии",             href: "/vakansii" },
+  { label: "Артиллерия",               href: "/vakansii#vacancy-артиллерия" },
+  { label: "Подразделения РЭБ",        href: "/vakansii#vacancy-рэб" },
+  { label: "Африканский корпус",       href: "/vakansii#vacancy-африканский-корпус-мо-рф" },
+  { label: "ВДВ",                      href: "/vakansii#vacancy-вдв" },
+  { label: "Сапёр",                    href: "/vakansii#vacancy-сапёр" },
+  { label: "Водитель категории C,D,E", href: "/vakansii#vacancy-водитель-категории-c/d/e" },
+  { label: "Оператор БПЛА",            href: "/vakansii#vacancy-оператор-бпла" },
+  { label: "Морская пехота",           href: "/vakansii#vacancy-морская-пехота" },
+  { label: "Мотострелковый полк",      href: "/vakansii#vacancy-мотострелковые-войска" },
 ]
 
 const REGIONS_LINKS = [
@@ -50,6 +51,7 @@ const telegramSvg = (
 )
 
 export function SiteHeader() {
+  const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [vacanciesOpen, setVacanciesOpen] = useState(false)
   const [mobileVacanciesOpen, setMobileVacanciesOpen] = useState(false)
@@ -308,7 +310,7 @@ export function SiteHeader() {
               return (
                 <div key={item.label} className="relative" ref={dropdownRef}>
                   <button
-                    onClick={() => setVacanciesOpen((v) => !v)}
+                    onClick={() => { router.push("/vakansii"); setVacanciesOpen((v) => !v) }}
                     className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                     style={{
                       gap: "2px",
@@ -606,7 +608,7 @@ export function SiteHeader() {
                 return (
                   <div key={item.label}>
                     <button
-                      onClick={() => setMobileVacanciesOpen((v) => !v)}
+                      onClick={() => { router.push("/vakansii"); setMobileVacanciesOpen((v) => !v) }}
                       className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
                       style={{ minHeight: 44 }}
                     >
