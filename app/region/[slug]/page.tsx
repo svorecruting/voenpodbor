@@ -5,7 +5,7 @@ import { PaymentsBlock } from "@/components/payments-block"
 import { BonusesBlock } from "@/components/bonuses-block"
 import { ExtraRewardsBlock } from "@/components/extra-rewards-block"
 import { BenefitsBlock } from "@/components/benefits-block"
-import { VacanciesBlock } from "@/components/vacancies-block"
+import { CityAdvantagesBlock } from "@/components/city-advantages-block"
 import { QuizBlock } from "@/components/quiz-block"
 import { EquipmentBlock } from "@/components/equipment-block"
 import { RequirementsBlock } from "@/components/requirements-block"
@@ -126,7 +126,7 @@ export default async function RegionCityPage({ params }: { params: Promise<{ slu
         <BonusesBlock />
         <ExtraRewardsBlock />
         <BenefitsBlock />
-        <VacanciesBlock />
+        <CityAdvantagesBlock city={city} slug={slug} />
         <QuizBlock />
         <EquipmentBlock />
         <RequirementsBlock />
