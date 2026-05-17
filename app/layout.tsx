@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Manrope, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SiteContentProvider } from '@/lib/content-context'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const _manrope = Manrope({ subsets: ["latin", "cyrillic"] });
+const _inter = Inter({ subsets: ["latin", "cyrillic"] });
 
 export const viewport: Viewport = {
   width: 'device-width',
