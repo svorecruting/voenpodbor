@@ -1,8 +1,21 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import { ChevronDown, Menu, X } from "lucide-react"
 import { useSiteContent } from "@/lib/content-context"
+
+const VACANCIES_LINKS = [
+  { label: "Все вакансии",          href: "#vacancies" },
+  { label: "Артиллерия",            href: "#vacancy-artillery" },
+  { label: "Подразделения РЭБ",     href: "#vacancy-reb" },
+  { label: "Африканский корпус",    href: "#vacancy-africa" },
+  { label: "ВДВ",                   href: "#vacancy-vdv" },
+  { label: "Сапёр",                 href: "#vacancy-sapper" },
+  { label: "Водитель категории C,D,E", href: "#vacancy-driver" },
+  { label: "Оператор БПЛА",         href: "#vacancy-bpla" },
+  { label: "Морская пехота",        href: "#vacancy-marines" },
+  { label: "Мотострелковый полк",   href: "#vacancy-infantry" },
+]
 
 const telegramSvg = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -12,8 +25,22 @@ const telegramSvg = (
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [vacanciesOpen, setVacanciesOpen] = useState(false)
+  const [mobileVacanciesOpen, setMobileVacanciesOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
   const { content } = useSiteContent()
   const hdr = content.header
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setVacanciesOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", handleClick)
+    return () => document.removeEventListener("mousedown", handleClick)
+  }, [])
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white shadow-sm">
@@ -99,21 +126,67 @@ export function SiteHeader() {
             gap: "clamp(0.1rem, 0.5vw, 0.5rem)",
           }}
         >
-          {hdr.navItems.map((item) => (
-            <button
-              key={item.label}
-              className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
-              style={{
-                gap: "2px",
-                padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
-                fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)",
-                minHeight: 44,
-              }}
-            >
-              {item.label}
-              {item.hasDropdown && <ChevronDown size={12} className="mt-px opacity-60" />}
-            </button>
-          ))}
+          {hdr.navItems.map((item) => {
+            const isVacancies = item.label === "Вакансии"
+            if (isVacancies) {
+              return (
+                <div key={item.label} className="relative" ref={dropdownRef}>
+                  <button
+                    onClick={() => setVacanciesOpen((v) => !v)}
+                    className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                    style={{
+                      gap: "2px",
+                      padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
+                      fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)",
+                      minHeight: 44,
+                    }}
+                    aria-haspopup="true"
+                    aria-expanded={vacanciesOpen}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      size={12}
+                      className="mt-px opacity-60 transition-transform"
+                      style={{ transform: vacanciesOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+                    />
+                  </button>
+                  {vacanciesOpen && (
+                    <div
+                      className="absolute top-full left-0 z-50 bg-white rounded-xl shadow-lg border border-gray-100 py-1"
+                      style={{ minWidth: 220, marginTop: 4 }}
+                    >
+                      {VACANCIES_LINKS.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setVacanciesOpen(false)}
+                          className="block px-4 py-2.5 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            }
+            return (
+              <button
+                key={item.label}
+                className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                style={{
+                  gap: "2px",
+                  padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
+                  fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)",
+                  minHeight: 44,
+                }}
+              >
+                {item.label}
+                {item.hasDropdown && <ChevronDown size={12} className="mt-px opacity-60" />}
+              </button>
+            )
+          })}
         </nav>
 
         {/* Desktop right — messenger buttons */}
@@ -249,16 +322,52 @@ export function SiteHeader() {
       {mobileOpen && (
         <div className="nav-mobile-drawer bg-white border-t border-gray-100 pb-4" style={{ paddingLeft: "1rem", paddingRight: "1rem" }}>
           <nav className="flex flex-col gap-1 pt-2">
-            {hdr.navItems.map((item) => (
-              <button
-                key={item.label}
-                className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
-                style={{ minHeight: 44 }}
-              >
-                {item.label}
-                {item.hasDropdown && <ChevronDown size={14} className="opacity-60" />}
-              </button>
-            ))}
+            {hdr.navItems.map((item) => {
+              const isVacancies = item.label === "Вакансии"
+              if (isVacancies) {
+                return (
+                  <div key={item.label}>
+                    <button
+                      onClick={() => setMobileVacanciesOpen((v) => !v)}
+                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
+                      style={{ minHeight: 44 }}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        size={14}
+                        className="opacity-60 transition-transform"
+                        style={{ transform: mobileVacanciesOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+                      />
+                    </button>
+                    {mobileVacanciesOpen && (
+                      <div className="flex flex-col pl-4 mb-1">
+                        {VACANCIES_LINKS.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => { setMobileOpen(false); setMobileVacanciesOpen(false) }}
+                            className="block px-3 py-2.5 text-sm text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            style={{ textDecoration: "none" }}
+                          >
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              }
+              return (
+                <button
+                  key={item.label}
+                  className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
+                  style={{ minHeight: 44 }}
+                >
+                  {item.label}
+                  {item.hasDropdown && <ChevronDown size={14} className="opacity-60" />}
+                </button>
+              )
+            })}
           </nav>
         </div>
       )}
