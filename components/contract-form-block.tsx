@@ -270,9 +270,10 @@ export function ContractFormBlock() {
             <div
               style={{
                 display: "flex",
-                flexWrap: "wrap",
-                gap: "clamp(0.5rem, 1.5vw, 1rem)",
+                flexDirection: "row",
+                gap: "clamp(0.5rem, 1vw, 0.75rem)",
                 marginBottom: "clamp(0.75rem, 1.5vw, 1rem)",
+                flexWrap: "wrap",
               }}
             >
               {/* Name */}
@@ -282,34 +283,34 @@ export function ContractFormBlock() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 style={{
-                  flex: "1 1 200px",
-                  padding: "clamp(0.75rem, 1.5vw, 1rem) clamp(1rem, 2vw, 1.25rem)",
+                  flex: "1 1 150px",
+                  padding: "0 clamp(1rem, 2vw, 1.25rem)",
                   borderRadius: "0.75rem",
                   border: "none",
                   backgroundColor: "#fff",
                   color: "#1a1a1a",
                   fontFamily: "var(--font-inter), Inter, sans-serif",
-                  fontSize: "clamp(0.875rem, 1.3vw, 1rem)",
+                  fontSize: "clamp(0.875rem, 1.1vw, 1rem)",
                   outline: "none",
-                  minHeight: 56,
+                  height: 56,
                 }}
               />
 
               {/* Phone */}
               <div
                 style={{
-                  flex: "1 1 200px",
+                  flex: "1 1 180px",
                   display: "flex",
                   alignItems: "center",
-                  gap: "0.5rem",
-                  padding: "clamp(0.75rem, 1.5vw, 1rem) clamp(1rem, 2vw, 1.25rem)",
+                  gap: "0.375rem",
+                  padding: "0 clamp(1rem, 2vw, 1.25rem)",
                   borderRadius: "0.75rem",
                   backgroundColor: "#fff",
-                  minHeight: 56,
+                  height: 56,
                 }}
               >
-                <span style={{ fontSize: "1.125rem" }}>&#127479;&#127482;</span>
-                <span style={{ color: "#888", fontSize: "0.75rem" }}>&#9662;</span>
+                <span style={{ fontSize: "1.125rem", lineHeight: 1 }}>&#127479;&#127482;</span>
+                <span style={{ color: "#888", fontSize: "0.7rem" }}>&#9662;</span>
                 <input
                   type="tel"
                   placeholder="+7 (000) 000-00-00"
@@ -322,7 +323,8 @@ export function ContractFormBlock() {
                     backgroundColor: "transparent",
                     color: "#1a1a1a",
                     fontFamily: "var(--font-inter), Inter, sans-serif",
-                    fontSize: "clamp(0.875rem, 1.3vw, 1rem)",
+                    fontSize: "clamp(0.875rem, 1.1vw, 1rem)",
+                    minWidth: 0,
                   }}
                 />
               </div>
@@ -334,16 +336,16 @@ export function ContractFormBlock() {
                 value={telegram}
                 onChange={(e) => setTelegram(e.target.value)}
                 style={{
-                  flex: "1 1 200px",
-                  padding: "clamp(0.75rem, 1.5vw, 1rem) clamp(1rem, 2vw, 1.25rem)",
+                  flex: "1 1 180px",
+                  padding: "0 clamp(1rem, 2vw, 1.25rem)",
                   borderRadius: "0.75rem",
                   border: "none",
                   backgroundColor: "#fff",
                   color: "#1a1a1a",
                   fontFamily: "var(--font-inter), Inter, sans-serif",
-                  fontSize: "clamp(0.875rem, 1.3vw, 1rem)",
+                  fontSize: "clamp(0.875rem, 1.1vw, 1rem)",
                   outline: "none",
-                  minHeight: 56,
+                  height: 56,
                 }}
               />
 
@@ -351,19 +353,20 @@ export function ContractFormBlock() {
               <button
                 onClick={handleSubmit}
                 style={{
-                  flex: "1 1 220px",
-                  padding: "clamp(0.75rem, 1.5vw, 1rem) clamp(1.5rem, 3vw, 2rem)",
+                  flex: "0 0 auto",
+                  padding: "0 clamp(1.5rem, 2.5vw, 2.5rem)",
                   borderRadius: "0.75rem",
                   border: "none",
                   backgroundColor: "#c0392b",
                   color: "#fff",
                   fontFamily: "var(--font-manrope), Manrope, sans-serif",
-                  fontSize: "clamp(0.8rem, 1.2vw, 0.9375rem)",
+                  fontSize: "clamp(0.75rem, 1vw, 0.875rem)",
                   fontWeight: 700,
-                  letterSpacing: "0.06em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   cursor: "pointer",
-                  minHeight: 56,
+                  height: 56,
+                  whiteSpace: "nowrap",
                   transition: "background 0.15s",
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#a93226")}
