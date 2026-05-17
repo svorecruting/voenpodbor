@@ -123,27 +123,19 @@ export function ContractFormBlock() {
             </div>
           </div>
 
-          {/* Right: emblem */}
+          {/* Right: emblem as background */}
           <div
+            role="img"
+            aria-label="Герб Российской Федерации"
             style={{
               flex: "0 1 360px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              minHeight: "clamp(200px, 28vw, 340px)",
+              backgroundImage: "url('/images/coat-of-arms-rf.jpg')",
+              backgroundSize: "contain",
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "center",
             }}
-          >
-            {/* Russian Federation Coat of Arms */}
-            <img
-              src="/images/coat-of-arms-rf.jpg"
-              alt="Герб Российской Федерации"
-              style={{
-                width: "clamp(200px, 28vw, 340px)",
-                height: "auto",
-                objectFit: "contain",
-                mixBlendMode: "screen",
-              }}
-            />
-          </div>
+          />
         </div>
 
         {/* Form row */}
