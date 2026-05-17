@@ -38,6 +38,11 @@ const INFO_LINKS = [
   { label: "Полезные статьи",         href: "#articles" },
 ]
 
+const ABOUT_LINKS = [
+  { label: "О нас",   href: "#about" },
+  { label: "Отзывы", href: "#reviews" },
+]
+
 const telegramSvg = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
     <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
@@ -52,9 +57,12 @@ export function SiteHeader() {
   const [mobileRegionsOpen, setMobileRegionsOpen] = useState(false)
   const [infoOpen, setInfoOpen] = useState(false)
   const [mobileInfoOpen, setMobileInfoOpen] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
   const regionsDropdownRef = useRef<HTMLDivElement>(null)
   const infoDropdownRef = useRef<HTMLDivElement>(null)
+  const aboutDropdownRef = useRef<HTMLDivElement>(null)
   const { content } = useSiteContent()
   const hdr = content.header
 
@@ -69,6 +77,9 @@ export function SiteHeader() {
       }
       if (infoDropdownRef.current && !infoDropdownRef.current.contains(e.target as Node)) {
         setInfoOpen(false)
+      }
+      if (aboutDropdownRef.current && !aboutDropdownRef.current.contains(e.target as Node)) {
+        setAboutOpen(false)
       }
     }
     document.addEventListener("mousedown", handleClick)
@@ -163,6 +174,50 @@ export function SiteHeader() {
             const isVacancies = item.label === "Вакансии"
             const isRegions = item.label === "Регионы"
             const isInfo = item.label === "Информация"
+            const isAbout = item.label === "О компании"
+            if (isAbout) {
+              return (
+                <div key={item.label} className="relative" ref={aboutDropdownRef}>
+                  <button
+                    onClick={() => setAboutOpen((v) => !v)}
+                    className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                    style={{
+                      gap: "2px",
+                      padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
+                      fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)",
+                      minHeight: 44,
+                    }}
+                    aria-haspopup="true"
+                    aria-expanded={aboutOpen}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      size={12}
+                      className="mt-px opacity-60 transition-transform"
+                      style={{ transform: aboutOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+                    />
+                  </button>
+                  {aboutOpen && (
+                    <div
+                      className="absolute top-full left-0 z-50 bg-white rounded-xl shadow-lg border border-gray-100 py-1"
+                      style={{ minWidth: 180, marginTop: 4 }}
+                    >
+                      {ABOUT_LINKS.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setAboutOpen(false)}
+                          className="block px-4 py-2.5 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            }
             if (isInfo) {
               return (
                 <div key={item.label} className="relative" ref={infoDropdownRef}>
@@ -447,6 +502,40 @@ export function SiteHeader() {
               const isVacancies = item.label === "Вакансии"
               const isRegions = item.label === "Регионы"
               const isInfo = item.label === "Информация"
+              const isAbout = item.label === "О компании"
+              if (isAbout) {
+                return (
+                  <div key={item.label}>
+                    <button
+                      onClick={() => setMobileAboutOpen((v) => !v)}
+                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
+                      style={{ minHeight: 44 }}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        size={14}
+                        className="opacity-60 transition-transform"
+                        style={{ transform: mobileAboutOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+                      />
+                    </button>
+                    {mobileAboutOpen && (
+                      <div className="flex flex-col pl-4 mb-1">
+                        {ABOUT_LINKS.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => { setMobileOpen(false); setMobileAboutOpen(false) }}
+                            className="block px-3 py-2.5 text-sm text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            style={{ textDecoration: "none" }}
+                          >
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              }
               if (isInfo) {
                 return (
                   <div key={item.label}>
