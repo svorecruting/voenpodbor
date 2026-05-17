@@ -15,6 +15,7 @@ import { DocumentsBlock } from "@/components/documents-block"
 import { RegionsBlock } from "@/components/regions-block"
 import { FaqBlock } from "@/components/faq-block"
 import { ReviewsBlock } from "@/components/reviews-block"
+import { ContractFormBlock } from "@/components/contract-form-block"
 import { SiteFooter } from "@/components/site-footer"
 
 // Mapping of URL slug → city name
@@ -137,6 +138,7 @@ export default async function RegionCityPage({ params }: { params: Promise<{ slu
       </main>
       <ReviewsBlock />
       <FaqBlock />
+      <ContractFormBlock />
       <SiteFooter />
     </>
   )
