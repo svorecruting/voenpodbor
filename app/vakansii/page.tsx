@@ -1,3 +1,5 @@
+"use client"
+
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteContentProvider } from "@/lib/content-context"
@@ -26,11 +28,6 @@ const VACANCIES = [
   "Штурмовики",
   "Телефонист",
 ]
-
-export const metadata = {
-  title: "Вакансии и работа на СВО",
-  description: "Все доступные вакансии для службы по контракту на СВО.",
-}
 
 export default function VakansiiPage() {
   return (
