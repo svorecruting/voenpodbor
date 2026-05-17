@@ -140,6 +140,7 @@ export function ContractFormBlock() {
                 width: "clamp(200px, 28vw, 340px)",
                 height: "auto",
                 objectFit: "contain",
+                mixBlendMode: "screen",
               }}
             />
           </div>
