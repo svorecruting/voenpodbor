@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { PaymentsBlock } from "@/components/payments-block"
 import { PaymentsTableBlock } from "@/components/payments-table-block"
 import { PaymentsTabsBlock } from "@/components/payments-tabs-block"
+import { EquipmentBlock } from "@/components/equipment-block"
 import Link from "next/link"
 
 export const metadata = {
@@ -43,6 +44,7 @@ export default function ViplatyPage() {
         <PaymentsBlock />
         <PaymentsTableBlock />
         <PaymentsTabsBlock />
+        <EquipmentBlock />
       </main>
       <SiteFooter />
     </>
