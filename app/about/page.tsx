@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { AboutBlock } from "@/components/about-block"
+import { AboutServicesBlock } from "@/components/about-services-block"
 import Link from "next/link"
 
 export const metadata = {
@@ -39,6 +40,7 @@ export default function AboutPage() {
         </div>
 
         <AboutBlock />
+        <AboutServicesBlock />
       </main>
       <SiteFooter />
     </>
