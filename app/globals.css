@@ -171,4 +171,12 @@
     border-color: #c0392b;
     color: #ffffff;
   }
+  .region-card-link:hover {
+    background-color: #c0392b !important;
+    border-color: #c0392b !important;
+    color: #ffffff !important;
+  }
+  .region-card-link:hover span {
+    background-color: #ffffff !important;
+  }
 }
