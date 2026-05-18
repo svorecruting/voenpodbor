@@ -1,5 +1,15 @@
 export function SiteFooter() {
-  const menu = ["Главная", "Вакансии", "Выплаты", "Регионы", "Полезные статьи", "О компании", "Часто задаваемые вопросы", "Что делать", "Условия"]
+  const menu = [
+    { label: "Главная",                       href: "/" },
+    { label: "Вакансии",                      href: "/vakansii" },
+    { label: "Выплаты",                       href: "/viplaty" },
+    { label: "Регионы",                       href: "/#regions" },
+    { label: "Полезные статьи",               href: "#" },
+    { label: "О компании",                    href: "/about" },
+    { label: "Часто задаваемые вопросы",      href: "#" },
+    { label: "Что делать",                    href: "/chto-delat" },
+    { label: "Условия",                       href: "#" },
+  ]
   const specializations = [
     { label: "Оператор БПЛА",  href: "/vakansii#vacancy-оператор-бпла" },
     { label: "РЭБ",            href: "/vakansii#vacancy-рэб" },
@@ -83,7 +93,7 @@ export function SiteFooter() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
             <ColHeading label="Меню" />
-            {menu.map((item) => <NavLink key={item} label={item} />)}
+            {menu.map((item) => <NavLink key={item.label} label={item.label} href={item.href} />)}
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
