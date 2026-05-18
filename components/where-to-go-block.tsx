@@ -1,5 +1,3 @@
-"use client"
-
 import Link from "next/link"
 
 const REGIONS: { label: string; slug: string }[] = [
@@ -130,31 +128,7 @@ export function WhereToGoBlock() {
             <Link
               key={region.slug}
               href={`/region/${region.slug}`}
-              style={{
-                display: "inline-block",
-                padding: "0.5rem 1.125rem",
-                borderRadius: "999px",
-                border: "1.5px solid #d1d5db",
-                backgroundColor: "#f9fafb",
-                color: "var(--color-foreground)",
-                fontSize: "clamp(0.8rem, 1.2vw, 0.9375rem)",
-                fontWeight: 500,
-                textDecoration: "none",
-                transition: "background-color 0.18s, border-color 0.18s, color 0.18s",
-                whiteSpace: "nowrap",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLAnchorElement
-                el.style.backgroundColor = "#c0392b"
-                el.style.borderColor = "#c0392b"
-                el.style.color = "#ffffff"
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLAnchorElement
-                el.style.backgroundColor = "#f9fafb"
-                el.style.borderColor = "#d1d5db"
-                el.style.color = "var(--color-foreground)"
-              }}
+              className="city-chip"
             >
               {region.label}
             </Link>
