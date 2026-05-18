@@ -40,7 +40,7 @@ const INFO_LINKS = [
 ]
 
 const ABOUT_LINKS = [
-  { label: "О нас",   href: "#about" },
+  { label: "О нас",   href: "/about" },
   { label: "Отзывы", href: "#reviews" },
 ]
 
