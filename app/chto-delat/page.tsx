@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { HowToSignBlock } from "@/components/how-to-sign-block"
+import { DocumentsBlock } from "@/components/documents-block"
 import Link from "next/link"
 
 export const metadata = {
@@ -39,6 +40,7 @@ export default function ChtoDelatPage() {
         </div>
 
         <HowToSignBlock />
+        <DocumentsBlock />
       </main>
       <SiteFooter />
     </>
