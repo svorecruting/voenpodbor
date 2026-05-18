@@ -19,17 +19,17 @@ const VACANCIES_LINKS = [
 ]
 
 const REGIONS_LINKS = [
-  { label: "Все регионы",       href: "#regions" },
-  { label: "Москва",            href: "#region-moscow" },
-  { label: "Санкт-Петербург",   href: "#region-spb" },
-  { label: "Казань",            href: "#region-kazan" },
-  { label: "Самара",            href: "#region-samara" },
-  { label: "Нижний Новгород",   href: "#region-nn" },
-  { label: "Ульяновск",         href: "#region-ulyanovsk" },
-  { label: "Уфа",               href: "#region-ufa" },
-  { label: "Волгоград",         href: "#region-volgograd" },
-  { label: "Новосибирск",       href: "#region-novosibirsk" },
-  { label: "Челябинск",         href: "#region-chelyabinsk" },
+  { label: "Все регионы",       href: "/regions" },
+  { label: "Москва",            href: "/region/moskva" },
+  { label: "Санкт-Петербург",   href: "/region/sankt-peterburg" },
+  { label: "Казань",            href: "/region/kazan" },
+  { label: "Самара",            href: "/region/samara" },
+  { label: "Нижний Новгород",   href: "/region/nijniy-novgorod" },
+  { label: "Ульяновск",         href: "/region/ulyanovsk" },
+  { label: "Уфа",               href: "/region/ufa" },
+  { label: "Волгоград",         href: "/region/volgograd" },
+  { label: "Новосибирск",       href: "/region/novosibirsk" },
+  { label: "Челябинск",         href: "/region/chelyabinsk" },
 ]
 
 const INFO_LINKS = [
@@ -267,7 +267,7 @@ export function SiteHeader() {
               return (
                 <div key={item.label} className="relative" ref={regionsDropdownRef}>
                   <button
-                    onClick={() => setRegionsOpen((v) => !v)}
+                    onClick={() => { router.push("/regions"); setRegionsOpen((v) => !v) }}
                     className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                     style={{
                       gap: "2px",
@@ -596,7 +596,7 @@ export function SiteHeader() {
                 return (
                   <div key={item.label}>
                     <button
-                      onClick={() => setMobileRegionsOpen((v) => !v)}
+                      onClick={() => { router.push("/regions"); setMobileRegionsOpen((v) => !v) }}
                       className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
                       style={{ minHeight: 44 }}
                     >
