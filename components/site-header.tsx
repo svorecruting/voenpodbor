@@ -33,7 +33,6 @@ const REGIONS_LINKS = [
 ]
 
 const INFO_LINKS = [
-  { label: "Выплаты",                 href: "/viplaty" },
   { label: "Часто задаваемые вопросы", href: "#faq" },
   { label: "Что делать",              href: "#what-to-do" },
   { label: "Образец контракта",       href: "#contract-sample" },
@@ -350,6 +349,27 @@ export function SiteHeader() {
                 </div>
               )
             }
+            const NAV_HREFS: Record<string, string> = {
+              "Выплаты": "/viplaty",
+            }
+            if (NAV_HREFS[item.label]) {
+              return (
+                <a
+                  key={item.label}
+                  href={NAV_HREFS[item.label]}
+                  className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                  style={{
+                    gap: "2px",
+                    padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
+                    fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)",
+                    minHeight: 44,
+                    textDecoration: "none",
+                  }}
+                >
+                  {item.label}
+                </a>
+              )
+            }
             return (
               <button
                 key={item.label}
@@ -636,6 +656,22 @@ export function SiteHeader() {
                       </div>
                     )}
                   </div>
+                )
+              }
+              const MOBILE_NAV_HREFS: Record<string, string> = {
+                "Выплаты": "/viplaty",
+              }
+              if (MOBILE_NAV_HREFS[item.label]) {
+                return (
+                  <a
+                    key={item.label}
+                    href={MOBILE_NAV_HREFS[item.label]}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                    style={{ minHeight: 44, textDecoration: "none" }}
+                  >
+                    {item.label}
+                  </a>
                 )
               }
               return (
