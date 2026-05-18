@@ -37,6 +37,7 @@ const INFO_LINKS = [
   { label: "Что делать",              href: "/chto-delat" },
   { label: "Образец контракта",       href: "#contract-sample" },
   { label: "Полезные статьи",         href: "#articles" },
+  { label: "Условия",                 href: "/usloviya" },
 ]
 
 const ABOUT_LINKS = [
@@ -351,6 +352,7 @@ export function SiteHeader() {
             }
             const NAV_HREFS: Record<string, string> = {
               "Выплаты": "/viplaty",
+              "Условия": "/usloviya",
             }
             if (NAV_HREFS[item.label]) {
               return (
@@ -660,6 +662,7 @@ export function SiteHeader() {
               }
               const MOBILE_NAV_HREFS: Record<string, string> = {
                 "Выплаты": "/viplaty",
+                "Условия": "/usloviya",
               }
               if (MOBILE_NAV_HREFS[item.label]) {
                 return (
