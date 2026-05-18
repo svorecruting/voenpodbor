@@ -33,6 +33,7 @@ const REGIONS_LINKS = [
 ]
 
 const INFO_LINKS = [
+  { label: "Выплаты",                 href: "/viplaty" },
   { label: "Часто задаваемые вопросы", href: "#faq" },
   { label: "Что делать",              href: "#what-to-do" },
   { label: "Образец контракта",       href: "#contract-sample" },
