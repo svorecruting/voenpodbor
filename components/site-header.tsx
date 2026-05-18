@@ -41,7 +41,7 @@ const INFO_LINKS = [
 
 const ABOUT_LINKS = [
   { label: "О нас",   href: "/about" },
-  { label: "Отзывы", href: "#reviews" },
+  { label: "Отзывы", href: "/otzivy" },
 ]
 
 const telegramSvg = (
