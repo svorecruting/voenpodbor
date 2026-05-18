@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { ContractConditionsBlock } from "@/components/contract-conditions-block"
+import { FederalBenefitsBlock } from "@/components/federal-benefits-block"
 import Link from "next/link"
 
 export const metadata = {
@@ -39,6 +40,7 @@ export default function UsloviyaPage() {
         </div>
 
         <ContractConditionsBlock />
+        <FederalBenefitsBlock />
       </main>
       <SiteFooter />
     </>
