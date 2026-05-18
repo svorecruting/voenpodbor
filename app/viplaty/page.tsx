@@ -5,6 +5,7 @@ import { PaymentsTableBlock } from "@/components/payments-table-block"
 import { PaymentsTabsBlock } from "@/components/payments-tabs-block"
 import { EquipmentBlock } from "@/components/equipment-block"
 import { EquipmentListBlock } from "@/components/equipment-list-block"
+import { ContractFormBlock } from "@/components/contract-form-block"
 import Link from "next/link"
 
 export const metadata = {
@@ -47,6 +48,7 @@ export default function ViplatyPage() {
         <PaymentsTabsBlock />
         <EquipmentBlock />
         <EquipmentListBlock />
+        <ContractFormBlock />
       </main>
       <SiteFooter />
     </>
