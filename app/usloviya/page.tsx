@@ -46,7 +46,7 @@ export default function UsloviyaPage() {
         <FederalBenefitsBlock />
         <VeteranBenefitsBlock />
         <AdditionalBenefitsBlock />
-        <HowToSignBlock />
+        <HowToSignBlock hideTitle />
       </main>
       <SiteFooter />
     </>

@@ -31,7 +31,7 @@ const requirements = [
   },
 ]
 
-export function HowToSignBlock() {
+export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
   return (
     <section style={{ backgroundColor: "#fff" }}>
       <div
@@ -42,21 +42,25 @@ export function HowToSignBlock() {
         }}
       >
         {/* Header */}
-        <h1
-          className="font-bold"
-          style={{
-            fontSize: "clamp(1.6rem, 3.5vw, 2.5rem)",
-            color: "#1a1a1a",
-            marginBottom: "0.4rem",
-            lineHeight: 1.2,
-          }}
-        >
-          Как подписать{" "}
-          <span style={{ color: "#c0392b" }}>контракт</span>
-        </h1>
-        <p style={{ fontSize: "clamp(0.85rem, 1.5vw, 1rem)", color: "#555", marginBottom: "clamp(2rem, 4vw, 3rem)" }}>
-          пошаговая инструкция
-        </p>
+        {!hideTitle && (
+          <>
+            <h1
+              className="font-bold"
+              style={{
+                fontSize: "clamp(1.6rem, 3.5vw, 2.5rem)",
+                color: "#1a1a1a",
+                marginBottom: "0.4rem",
+                lineHeight: 1.2,
+              }}
+            >
+              Как подписать{" "}
+              <span style={{ color: "#c0392b" }}>контракт</span>
+            </h1>
+            <p style={{ fontSize: "clamp(0.85rem, 1.5vw, 1rem)", color: "#555", marginBottom: "clamp(2rem, 4vw, 3rem)" }}>
+              пошаговая инструкция
+            </p>
+          </>
+        )}
 
         {/* Two columns */}
         <div
