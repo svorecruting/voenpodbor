@@ -1,6 +1,5 @@
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { TopHeaderBar } from "@/components/top-header-bar"
 import { ContractFormBlock } from "@/components/contract-form-block"
 import Link from "next/link"
 
@@ -91,7 +90,6 @@ const REGIONS: { label: string; slug: string }[] = [
 export default function RegionsPage() {
   return (
     <>
-      <TopHeaderBar />
       <SiteHeader />
       <main className="min-h-screen bg-background">
         {/* Breadcrumbs */}
