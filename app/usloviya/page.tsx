@@ -5,6 +5,7 @@ import { FederalBenefitsBlock } from "@/components/federal-benefits-block"
 import { VeteranBenefitsBlock } from "@/components/veteran-benefits-block"
 import { AdditionalBenefitsBlock } from "@/components/additional-benefits-block"
 import { HowToSignBlock } from "@/components/how-to-sign-block"
+import { ContractFormBlock } from "@/components/contract-form-block"
 import Link from "next/link"
 
 export const metadata = {
@@ -47,6 +48,7 @@ export default function UsloviyaPage() {
         <VeteranBenefitsBlock />
         <AdditionalBenefitsBlock />
         <HowToSignBlock hideTitle />
+        <ContractFormBlock />
       </main>
       <SiteFooter />
     </>
