@@ -3,9 +3,33 @@ interface CityAdvantagesBlockProps {
   slug: string
 }
 
-// Per-city image map — extend as needed
+// Per-city image map
 const CITY_IMAGES: Record<string, string> = {
-  moskva:           "/images/cities/moskva.jpg",
+  "moskva":               "/images/cities/moskva.jpg",
+  "nijniy-novgorod":      "/images/cities/nijniy-novgorod.jpg",
+  "krasnodar":            "/images/cities/krasnodar.jpg",
+  "kazan":                "/images/cities/kazan.jpg",
+  "ekaterinburg":         "/images/cities/ekaterinburg.jpg",
+  "tyumen":               "/images/cities/tyumen.jpg",
+  "sankt-peterburg":      "/images/cities/sankt-peterburg.jpg",
+  "samara":               "/images/cities/samara.jpg",
+  "ufa":                  "/images/cities/ufa.jpg",
+  "volgograd":            "/images/cities/volgograd.jpg",
+  "voronezh":             "/images/cities/voronezh.jpg",
+  "chelyabinsk":          "/images/cities/chelyabinsk.jpg",
+  "novosibirsk":          "/images/cities/novosibirsk.jpg",
+  "rostov-na-donu":       "/images/cities/rostov-na-donu.jpg",
+  "yaroslavl":            "/images/cities/yaroslavl.jpg",
+  "saratov":              "/images/cities/saratov.jpg",
+  "tula":                 "/images/cities/tula.jpg",
+  "kaliningrad":          "/images/cities/kaliningrad.jpg",
+  "ulyanovsk":            "/images/cities/ulyanovsk.jpg",
+  "stavropol":            "/images/cities/stavropol.jpg",
+  "murmansk":             "/images/cities/murmansk.jpg",
+  "sochi":                "/images/cities/sochi.jpg",
+  "sevastopol":           "/images/cities/sevastopol.jpg",
+  "surgut":               "/images/cities/surgut.jpg",
+  "perm":                 "/images/cities/perm.jpg",
 }
 
 function getCityImage(slug: string): string {
