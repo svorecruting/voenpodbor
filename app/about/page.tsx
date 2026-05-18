@@ -4,6 +4,7 @@ import { AboutBlock } from "@/components/about-block"
 import { AboutServicesBlock } from "@/components/about-services-block"
 import { AboutOfferBlock } from "@/components/about-offer-block"
 import { ContractFormBlock } from "@/components/contract-form-block"
+import { AboutOrganizationBlock } from "@/components/about-organization-block"
 import Link from "next/link"
 
 export const metadata = {
@@ -44,6 +45,7 @@ export default function AboutPage() {
         <AboutBlock />
         <AboutServicesBlock />
         <AboutOfferBlock />
+        <AboutOrganizationBlock />
         <ContractFormBlock />
       </main>
       <SiteFooter />
