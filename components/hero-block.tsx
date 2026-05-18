@@ -10,7 +10,11 @@ const features = [
   { icon: Coins,    title: "Подберем регион с\nвыгодными условиями" },
 ]
 
-export function HeroBlock() {
+interface HeroBlockProps {
+  headingOverride?: string
+}
+
+export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
   const { content } = useSiteContent()
   const hero = content.hero
 
@@ -58,7 +62,7 @@ export function HeroBlock() {
                 marginBottom: "clamp(0.5rem, 2vw, 1.5rem)",
               }}
             >
-              {hero.heading}
+              {headingOverride ?? hero.heading}
               <span
                 className="block font-normal"
                 style={{

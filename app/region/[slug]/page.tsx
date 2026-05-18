@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import { getCityPrep } from "@/lib/city-prep"
 import { SiteHeader } from "@/components/site-header"
 import { HeroBlock } from "@/components/hero-block"
 import { PaymentsBlock } from "@/components/payments-block"
@@ -119,11 +120,13 @@ export default async function RegionCityPage({ params }: { params: Promise<{ slu
 
   if (!city) notFound()
 
+  const cityPrep = getCityPrep(city)
+
   return (
     <>
       <SiteHeader />
       <main className="min-h-screen bg-background py-8">
-        <HeroBlock />
+        <HeroBlock headingOverride={`Контракт на СВО в 2026 в ${cityPrep}`} />
         <PaymentsBlock />
         <BonusesBlock />
         <ExtraRewardsBlock />
