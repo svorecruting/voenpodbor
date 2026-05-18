@@ -33,7 +33,7 @@ const REGIONS_LINKS = [
 ]
 
 const INFO_LINKS = [
-  { label: "Часто задаваемые вопросы", href: "#faq" },
+  { label: "Часто задаваемые вопросы", href: "/faq" },
   { label: "Что делать",              href: "/chto-delat" },
   { label: "Образец контракта",       href: "#contract-sample" },
   { label: "Полезные статьи",         href: "#articles" },

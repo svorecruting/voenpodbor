@@ -6,9 +6,9 @@ export function SiteFooter() {
     { label: "Регионы",                       href: "/#regions" },
     { label: "Полезные статьи",               href: "#" },
     { label: "О компании",                    href: "/about" },
-    { label: "Часто задаваемые вопросы",      href: "#" },
+    { label: "Часто задаваемые вопросы",      href: "/faq" },
     { label: "Что делать",                    href: "/chto-delat" },
-    { label: "Условия",                       href: "#" },
+    { label: "Условия",                       href: "/usloviya" },
   ]
   const specializations = [
     { label: "Оператор БПЛА",  href: "/vakansii#vacancy-оператор-бпла" },
