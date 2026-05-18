@@ -34,7 +34,8 @@ const icons = [
 
 export function EquipmentListBlock() {
   return (
-    <section
+    <section style={{ backgroundColor: "#ffffff" }}>
+    <div
       style={{
         maxWidth: 1200,
         margin: "0 auto",
@@ -158,6 +159,7 @@ export function EquipmentListBlock() {
           .equipment-categories { grid-template-columns: 1fr !important; }
         }
       `}</style>
+    </div>
     </section>
   )
 }
