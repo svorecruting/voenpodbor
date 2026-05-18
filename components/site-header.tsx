@@ -267,7 +267,7 @@ export function SiteHeader() {
               return (
                 <div key={item.label} className="relative" ref={regionsDropdownRef}>
                   <button
-                    onClick={() => { router.push("/regions"); setRegionsOpen((v) => !v) }}
+                    onClick={() => setRegionsOpen((v) => !v)}
                     className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                     style={{
                       gap: "2px",
@@ -596,7 +596,7 @@ export function SiteHeader() {
                 return (
                   <div key={item.label}>
                     <button
-                      onClick={() => { router.push("/regions"); setMobileRegionsOpen((v) => !v) }}
+                      onClick={() => setMobileRegionsOpen((v) => !v)}
                       className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
                       style={{ minHeight: 44 }}
                     >
