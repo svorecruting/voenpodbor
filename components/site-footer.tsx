@@ -9,7 +9,15 @@ export function SiteFooter() {
     { label: "Медик",          href: "/vakansii#vacancy-медик" },
     { label: "Разведчик",      href: "/vakansii#vacancy-разведчик" },
   ]
-  const citiesList = ["Москва", "Санкт-Петербург", "Казань", "Самара", "Нижний-Новгород", "Ульяновск", "Уфа"]
+  const citiesList = [
+    { label: "Москва",           href: "/region/moskva" },
+    { label: "Санкт-Петербург",  href: "/region/sankt-peterburg" },
+    { label: "Казань",           href: "/region/kazan" },
+    { label: "Самара",           href: "/region/samara" },
+    { label: "Нижний Новгород",  href: "/region/nijniy-novgorod" },
+    { label: "Ульяновск",        href: "/region/ulyanovsk" },
+    { label: "Уфа",              href: "/region/ufa" },
+  ]
   const troops = [
     { label: "Африканский корпус",  href: "/vakansii#vacancy-африканский-корпус-мо-рф" },
     { label: "ВДВ",                 href: "/vakansii#vacancy-вдв" },
@@ -85,7 +93,7 @@ export function SiteFooter() {
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
             <ColHeading label="Города" />
-            {citiesList.map((item) => <NavLink key={item} label={item} />)}
+            {citiesList.map((item) => <NavLink key={item.label} label={item.label} href={item.href} />)}
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
