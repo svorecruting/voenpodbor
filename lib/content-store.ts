@@ -45,6 +45,7 @@ export async function writeContent(content: SiteContent): Promise<void> {
   await put(BLOB_PATHNAME, json, {
     access: "private",
     addRandomSuffix: false,
+    allowOverwrite: true,
     contentType: "application/json",
   })
 }
