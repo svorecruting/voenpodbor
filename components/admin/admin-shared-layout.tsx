@@ -15,7 +15,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LogOut, RotateCcw, Eye } from "lucide-react"
+import { LogOut, RotateCcw, Eye, Save, CheckCircle, AlertCircle, Loader2 } from "lucide-react"
 
 import { SiteContentProvider, useSiteContent } from "@/lib/content-context"
 import { useAdminAuth } from "@/lib/use-admin-auth"
@@ -92,13 +92,37 @@ function PasswordGate({ onLogin }: { onLogin: (pw: string) => boolean }) {
 // ---------------------------------------------------------------------------
 // Toolbar
 // ---------------------------------------------------------------------------
-function AdminToolbar({ onLogout, onReset }: { onLogout: () => void; onReset: () => void }) {
+function AdminToolbar({
+  onLogout,
+  onReset,
+  onSave,
+}: {
+  onLogout: () => void
+  onReset: () => void
+  onSave: () => void
+}) {
+  const { saveStatus } = useSiteContent()
   const [resetConfirm, setResetConfirm] = useState(false)
 
   function handleReset() {
     if (resetConfirm) { onReset(); setResetConfirm(false) }
     else { setResetConfirm(true); setTimeout(() => setResetConfirm(false), 3000) }
   }
+
+  const saveLabel =
+    saveStatus === "saving" ? "Сохранение..." :
+    saveStatus === "saved"  ? "Сохранено"     :
+    saveStatus === "error"  ? "Ошибка"        : "Сохранить"
+
+  const SaveIcon =
+    saveStatus === "saving" ? Loader2       :
+    saveStatus === "saved"  ? CheckCircle   :
+    saveStatus === "error"  ? AlertCircle   : Save
+
+  const saveColor =
+    saveStatus === "saving" ? "text-yellow-400" :
+    saveStatus === "saved"  ? "text-green-400"  :
+    saveStatus === "error"  ? "text-[#c0392b]"  : "text-gray-300 hover:text-white"
 
   return (
     <div className="fixed top-0 left-0 right-0 z-[100] bg-[#1e1e1e] text-white flex items-center gap-3 px-6 py-2.5 shadow-lg">
@@ -110,6 +134,17 @@ function AdminToolbar({ onLogout, onReset }: { onLogout: () => void; onReset: ()
         Наведите на блок и нажмите{" "}
         <span className="text-white font-semibold">Редактировать</span>, чтобы изменить контент
       </p>
+
+      {/* Save button */}
+      <button
+        onClick={onSave}
+        disabled={saveStatus === "saving"}
+        className={`flex items-center gap-1.5 text-xs font-semibold transition-colors ${saveColor}`}
+      >
+        <SaveIcon size={13} className={saveStatus === "saving" ? "animate-spin" : ""} />
+        {saveLabel}
+      </button>
+
       <a href="/" target="_blank" rel="noopener noreferrer"
         className="flex items-center gap-1.5 text-xs text-gray-300 hover:text-white transition-colors">
         <Eye size={13} /> Открыть сайт
@@ -117,7 +152,7 @@ function AdminToolbar({ onLogout, onReset }: { onLogout: () => void; onReset: ()
       <button onClick={handleReset}
         className={`flex items-center gap-1.5 text-xs transition-colors ${resetConfirm ? "text-[#c0392b] font-semibold" : "text-gray-300 hover:text-white"}`}>
         <RotateCcw size={13} />
-        {resetConfirm ? "Нажмите ещё раз" : "Сбросить контент"}
+        {resetConfirm ? "Нажмите ещё раз" : "Сбросить"}
       </button>
       <button onClick={onLogout}
         className="flex items-center gap-1.5 text-xs text-gray-300 hover:text-white transition-colors">
@@ -158,12 +193,21 @@ function AdminInner({ children }: { children: React.ReactNode }) {
   const { authed, checked, login, logout } = useAdminAuth()
   const { resetContent } = useSiteContent()
 
+  // Manual save: flush current content to the server immediately.
+  // We call the same /api/content PUT the debounce uses, but right away.
+  function handleSave() {
+    // Trigger persist via a no-op updateSection if nothing is dirty,
+    // or just expose persist directly. Since persist is internal to the
+    // provider we trigger it by dispatching a custom event the provider listens to.
+    window.dispatchEvent(new Event("admin:save"))
+  }
+
   if (!checked) return null
   if (!authed) return <PasswordGate onLogin={login} />
 
   return (
     <>
-      <AdminToolbar onLogout={logout} onReset={resetContent} />
+      <AdminToolbar onLogout={logout} onReset={resetContent} onSave={handleSave} />
       <AdminPageNav />
       <div className="pt-[72px]">{children}</div>
     </>

@@ -30,6 +30,8 @@ interface ContentContextValue {
   updateSection: <K extends keyof SiteContent>(key: K, value: SiteContent[K]) => void
   /** Reset everything back to defaults (server-side). */
   resetContent: () => Promise<void>
+  /** Immediately flush current content to the server (manual save). */
+  persistNow: () => void
   /** True until the initial server fetch resolves. */
   loaded: boolean
   /** Current persistence status, for admin UI feedback. */
@@ -108,9 +110,16 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  // Listen for the admin:save event fired by the toolbar Save button.
+  useEffect(() => {
+    const handler = () => persist()
+    window.addEventListener("admin:save", handler)
+    return () => window.removeEventListener("admin:save", handler)
+  }, [persist])
+
   return (
     <ContentContext.Provider
-      value={{ content, updateSection, resetContent, loaded, saveStatus }}
+      value={{ content, updateSection, resetContent, persistNow: persist, loaded, saveStatus }}
     >
       {children}
     </ContentContext.Provider>
