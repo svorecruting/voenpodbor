@@ -10,7 +10,7 @@
  */
 
 import "server-only"
-import { put, list, del } from "@vercel/blob"
+import { put, list, del, get } from "@vercel/blob"
 import { DEFAULT_CONTENT } from "./default-content"
 import type { SiteContent } from "./content-types"
 
@@ -28,14 +28,11 @@ function mergeWithDefaults(stored: Partial<SiteContent> | null): SiteContent {
 /** Read the live content from Blob. Falls back to defaults if absent. */
 export async function readContent(): Promise<SiteContent> {
   try {
-    // List blobs with the fixed prefix to find our content file.
-    const { blobs } = await list({ prefix: BLOB_PATHNAME })
-    if (blobs.length === 0) return DEFAULT_CONTENT
+    const result = await get(BLOB_PATHNAME, { access: "private" })
+    if (!result) return DEFAULT_CONTENT
 
-    const response = await fetch(blobs[0].url, { cache: "no-store" })
-    if (!response.ok) return DEFAULT_CONTENT
-
-    const stored = await response.json()
+    const text = await new Response(result.stream).text()
+    const stored = JSON.parse(text)
     return mergeWithDefaults(stored)
   } catch {
     return DEFAULT_CONTENT
@@ -46,7 +43,7 @@ export async function readContent(): Promise<SiteContent> {
 export async function writeContent(content: SiteContent): Promise<void> {
   const json = JSON.stringify(content)
   await put(BLOB_PATHNAME, json, {
-    access: "public",
+    access: "private",
     addRandomSuffix: false,
     contentType: "application/json",
   })
@@ -55,7 +52,7 @@ export async function writeContent(content: SiteContent): Promise<void> {
 /** Reset stored content back to defaults by deleting the blob. */
 export async function resetContent(): Promise<void> {
   try {
-    const { blobs } = await list({ prefix: BLOB_PATHNAME })
+    const { blobs } = await list({ prefix: BLOB_PATHNAME, mode: "folded" })
     if (blobs.length > 0) {
       await del(blobs.map((b) => b.url))
     }
