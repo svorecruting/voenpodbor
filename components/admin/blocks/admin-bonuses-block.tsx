@@ -1,0 +1,38 @@
+"use client"
+
+import Image from "next/image"
+import { useSiteContent } from "@/lib/content-context"
+
+export function AdminBonusesBlock() {
+  const { content } = useSiteContent()
+  const items = content.bonuses
+
+  return (
+    <section className="w-full bg-white py-12">
+      <div className="max-w-[1200px] mx-auto px-6">
+        <h2 className="text-4xl font-bold text-foreground mb-10">
+          <span className="text-[#c0392b]">Премии</span> за выполненные задачи
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+          {items.map((item, index) => (
+            <div key={index} className="flex items-center gap-6">
+              <div className="flex-shrink-0 w-[160px] h-[90px] relative">
+                <Image
+                  src={item.iconSrc}
+                  alt={item.iconAlt}
+                  fill
+                  className="object-contain"
+                  unoptimized={item.iconSrc.startsWith("data:")}
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-[28px] font-bold text-foreground leading-tight">{item.amount}</span>
+                <span className="text-[15px] text-muted-foreground leading-snug">{item.description}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,35 +1,405 @@
-# v0-contract-for-svo-1
+# Контракт на СВО — Landing Page
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+Современный, полностью адаптивный лендинг-сайт для привлечения контрактников на военную службу. Сайт разработан с использованием последних технологий и лучших практик веб-разработки, включая полностью резиновую верстку без медиа-запросов.
 
-## Built with v0
+## О проекте
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+Этот проект — информационный портал, который предоставляет потенциальным контрактникам подробную информацию о:
 
-[Continue working on v0 →](https://v0.app/chat/projects/prj_lmxD2pwblAepPItJ0l12oi7eedKV)
+- **Условиях контракта** — размер зарплаты, бонусы, выплаты
+- **Процессе заключения контракта** — пошаговая инструкция с временными фреймами
+- **Необходимой документации** — полный чек-лист требуемых документов
+- **Требованиях и критериях отбора** — медицинские, возрастные, образовательные требования
+- **Географии** — информация по регионам России
+- **Тестировании знаний** — интерактивный квиз для самопроверки
+- **Отзывах** — реальные истории контрактников
+- **Часто задаваемых вопросах** — развёрнутые ответы на популярные вопросы
 
-## Getting Started
+Сайт оптимизирован для конверсии с ясными Call-to-Action и удобной навигацией.
 
-First, run the development server:
+## Технический стек
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+### Frontend
+- **Next.js 16** — React-фреймворк с поддержкой SSR, App Router, и статического экспорта
+- **React 19.2** — современная версия с улучшенной обработкой эффектов и доступностью
+- **TypeScript 5.7** — типизированный JavaScript для надёжности кода
+- **Tailwind CSS 4** — утилитарный CSS-фреймворк с динамической генерацией классов
+- **Radix UI** — набор примитивов для доступных компонентов (аккордеоны, диалоги, вкладки и т.д.)
+- **Lucide React** — библиотека SVG-иконок с единообразным стилем
+- **Recharts** — библиотека для визуализации данных и графиков
+- **React Hook Form** — эффективное управление состоянием форм
+- **Zod** — валидация схем TypeScript
+- **Next.js Fonts (Geist)** — оптимизированные веб-шрифты от Vercel
+- **Vercel Analytics** — аналитика посещений (production-only)
+
+### Сборка и деплой
+- **Next.js Static Export** — `output: 'export'` для полностью статической генерации без Node.js-сервера
+- **Tailwind CSS 4 PostCSS** — компиляция CSS с поддержкой современных функций
+- **Autoprefixer** — автоматическая генерация вендорных префиксов
+
+## Адаптивность и Respons­ивность
+
+### Принцип: Fluid Layout (Резиновая вёрстка)
+
+Сайт построен на **полностью резиновой вёрстке**, что означает плавное масштабирование всех элементов без "ломаний" на фиксированных брейкпоинтах.
+
+#### Ключевые техники:
+
+1. **`clamp()` для всех размеров**
+   ```css
+   font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+   padding: clamp(1rem, 4vw, 2.5rem);
+   border-radius: clamp(0.4rem, 1vw, 0.75rem);
+   ```
+   - **min** — минимальный размер на узких экранах (например, 320px)
+   - **preferred** — процент от ширины viewport (vw) для плавного масштабирования
+   - **max** — максимальный размер на широких экранах (например, 2560px)
+   - Результат: полностью непрерывное масштабирование без скачков
+
+2. **CSS Grid с `repeat(auto-fit, minmax())`**
+   ```css
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+   gap: clamp(1rem, 2vw, 1.5rem);
+   ```
+   - Колонки автоматически сворачиваются при недостатке места
+   - На 320px — 1 колонка, 480px — 2 колонки, 900px+ — 3 колонки
+   - Без явных медиа-запросов на каждый брейкпоинт
+
+3. **Flexbox с `flex-wrap`**
+   ```css
+   display: flex;
+   flex-wrap: wrap;
+   gap: clamp(0.5rem, 1.5vw, 1.5rem);
+   ```
+   - Элементы переносятся в новую строку естественным образом
+   - Промежутки между элементами масштабируются вместе с экраном
+
+4. **Относительные единицы вместо пикселей**
+   - `%` для ширины контейнеров
+   - `vw` для динамического масштабирования (например, `clamp(0.75rem, 2vw, 1.5rem)`)
+   - `fr` (fraction units) в CSS Grid для пропорционального распределения пространства
+
+5. **`max-width` контейнер**
+   ```css
+   width: 100%;
+   max-width: 1280px;
+   margin: 0 auto;
+   ```
+   - Контейнер растёт до 1280px, затем останавливается
+   - На больших экранах остаётся равномерный отступ слева и справа
+
+### Минимальный брейк-поинт
+
+Единственный жёсткий медиа-запрос используется при `max-width: 500px` для качественного переключения мобильного меню:
+- **Мобиль (≤ 500px)**: бургер-меню, одноколончные макеты, оптимизированные размеры шрифтов и иконок
+- **Десктоп (> 500px)**: полная навигация, многоколончные сетки, увеличенные размеры, верхняя информационная полоса
+
+### Минимальные размеры элементов
+
+- **Высоты**: используется `min-height` вместо фиксированных значений
+- **Ширины**: контролируются через `minmax()` в Grid или `min-width` во Flexbox
+- **Шрифты**: от 0.875rem (≈14px на 320px) до 1.125rem (≈18px на 1400px+)
+- **Отступы**: от 1rem (20px) до 2.5rem (40px)
+- **Иконки**: от 16px до 32px в зависимости от контекста
+
+### Специальные элементы
+
+- **Изображения**: `width: 100%; height: auto;` — автоматический расчёт высоты
+- **Фоновые изображения**: `background-size: cover` или `auto 100%` для адаптивного заполнения
+- **Градиентные ов��рлеи**: использование чистых `rgba(...)` стопов без CSS-переменных для плавного интерполирования без швов
+- **Картинки в фоне**: абсолютное позиционирование с прозрачными градиентами вместо наложения
+
+## Структура проекта
+
+```
+.
+├── app/
+│   ├── page.tsx               ← главная страница (рендеры всех блоков)
+│   ├── layout.tsx             ← корневой layout с метаданными
+│   └── globals.css            ← глобальные стили, дизайн-токены
+├── components/
+│   ├── site-header.tsx        ← хедер с информацией и навигацией
+│   ├── hero-block.tsx         ← герой-секция с солдатом в фоне
+│   ├── payments-block.tsx     ← информация о зарплате
+│   ├── bonuses-block.tsx      ← бонусы и выплаты
+│   ├── extra-rewards-block.tsx ← дополнительные награды
+│   ├── benefits-block.tsx     ← преимущества контракта
+│   ├── equipment-block.tsx    ← информация о снаряжении и рюкзаке
+│   ├── documents-block.tsx    ← необходимые документы (с PNG-иконками)
+│   ├── requirements-block.tsx ← требования к кандидатам
+│   ├── steps-block.tsx        ← этапы заключения контракта
+│   ├── vacancies-block.tsx    ← доступные вакансии
+│   ├── regions-block.tsx      ← информация по регионам
+│   ├── quiz-block.tsx         ← интерактивный квиз
+│   ├── reviews-block.tsx      ← отзывы контрактников
+│   ├── faq-block.tsx          ← часто задаваемые вопросы
+│   ├── about-block.tsx        ← информация "о нас"
+│   └── site-footer.tsx        ← подвал сайта
+├── lib/
+│   └── content-context.tsx    ← React Context для управления контентом
+├── public/
+│   ├── docs/                  ← документы (PNG с прозрачным фоном)
+│   │   ├── passport.png
+│   │   ├── military-id.png
+│   │   ├── diploma.png
+│   │   ├── inn.png
+│   │   ├── snils.png
+│   │   └── certificates.png
+│   ├── icons/                 ← иконки (MAX мессенджер и т.д.)
+│   ├── backpack.jpg           ← рюкзак на тёмном фоне
+│   ├── soldier.jpg            ← портрет солдата
+│   └── (другие статические файлы)
+├── next.config.mjs            ← конфиг Next.js с `output: 'export'` и `distDir: 'out'`
+├── tailwind.config.ts         ← конфиг Tailwind CSS
+├── tsconfig.json              ← конфиг TypeScript
+├── package.json               ← зависимости и скрипты
+└── README.md                  ← этот файл
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Сборка и деплой
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Команды
 
-## Learn More
+```bash
+# Установка зависимостей
+pnpm install
 
-To learn more, take a look at the following resources:
+# Локальная разработка
+pnpm dev
+# Открить http://localhost:3000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+# Сборка для статического хостинга
+pnpm build
+# Все файлы → папка `out/`
 
-<a href="https://v0.app/chat/api/kiro/clone/undeadnsdr-source/v0-contract-for-svo-1" alt="Open in Kiro"><img src="https://pdgvvgmkdvyeydso.public.blob.vercel-storage.com/open%20in%20kiro.svg?sanitize=true" /></a>
+# Лinting
+pnpm lint
+```
+
+### Деплой
+
+После `pnpm build` папка `out/` содержит полностью статический сайт, готовый к загрузке на любой хостинг:
+
+- **Nginx / Apache** — скопировать `out/` в `www/` или `public_html/`
+- **Vercel** — `vercel deploy` (автоматически определяет `out/`)
+- **Netlify** — выбрать папку `out` в настройках
+- **GitHub Pages** — загрузить `out/` в `gh-pages`
+
+### Важно для SEO и скорости
+
+- Метаданные (title, description) оптимизированы в `app/layout.tsx`
+- Favicons поддерживают светлую и тёмную схемы
+- Vercel Analytics отслеживает метрики в production
+- CSS и JS минифицированы автоматически при сборке
+- Статические активы кэшируются браузером через заголовки Cache-Control
+
+## Управление контентом
+
+Проект использует **React Context API + localStorage** для управления динамическим контентом без необходимости в backend'е. Это позволяет редактировать текст и данные прямо в браузере без пересборки сайта.
+
+### Структура контента
+
+```
+lib/
+├── content-types.ts      ← TypeScript типы для контента
+├── default-content.ts    ← дефолтные значения всех блоков
+└── content-context.tsx   ← React Context для управления состоянием
+```
+
+### Как работает управление контентом
+
+1. **На загрузке сайта** (`app/page.tsx`):
+   - Компоненты обёрнуты в `<SiteContentProvider>`
+   - При первом заходе загружаются `DEFAULT_CONTENT` из `lib/default-content.ts`
+
+2. **При редактировании** (через конфиг или админ-код):
+   - Новые значения сохраняются в **localStorage** браузера
+   - При следующем заходе загружаются сохранённые значения вместо дефолтных
+   - Сайт не требует пересборки — изменения видны сразу
+
+3. **Типизация**:
+   - Все данные типизированы через `SiteContent` из `lib/content-types.ts`
+   - При изменении контента нужно обновить соответствующий тип
+
+### Редактирование контента
+
+#### Способ 1: Прямое редактирование файлов (перед сборкой)
+
+Отредактируй `lib/default-content.ts`:
+
+```typescript
+export const DEFAULT_CONTENT: SiteContent = {
+  hero: {
+    heading: "Новый заголовок", // ← Изменить
+    subheading: "Новый подзаголовок",
+    bodyText: "Новый текст...",
+    ctaLabel: "Новая кнопка",
+    heroImage: "/new-soldier.jpg", // ← Путь к новому изображению
+  },
+  // ... остальные блоки
+}
+```
+
+После редактирования пересобери сайт:
+
+```bash
+pnpm build
+```
+
+#### Способ 2: Программное обновление через Context (для админ-интерфейса)
+
+Используй хук `useSiteContent()` в любом компоненте:
+
+```typescript
+import { useSiteContent } from "@/lib/content-context"
+
+export function MyComponent() {
+  const { content, updateSection, resetContent } = useSiteContent()
+
+  return (
+    <div>
+      <h1>{content.hero.heading}</h1>
+      
+      <button onClick={() => updateSection("hero", {
+        heading: "Новый заголовок",
+        subheading: content.hero.subheading,
+        bodyText: content.hero.bodyText,
+        ctaLabel: content.hero.ctaLabel,
+        heroImage: content.hero.heroImage,
+      })}>
+        Обновить
+      </button>
+
+      <button onClick={resetContent}>
+        Вернуть дефолты
+      </button>
+    </div>
+  )
+}
+```
+
+### Основные секции контента
+
+| Секция | Файл | Описание |
+|---|---|---|
+| `hero` | `default-content.ts:3` | Герой-блок, текст и CTA |
+| `payments` | `:11` | Таблица выплат (массив) |
+| `bonuses` | `:20` | Бонусы за уничтожение техники |
+| `extraRewards` | `:26` | Дополнительные награды |
+| `reviews` | `:35` | Отзывы пользователей |
+| `faqs` | `:43` | Часто задаваемые вопросы |
+| `about` | `:58` | Информация об организации |
+
+### Пример: Изменение текста в FAQ
+
+```typescript
+// lib/default-content.ts
+faqs: [
+  {
+    question: "Какие правовые гарантии?",
+    answer: "Ваш новый ответ здесь..."
+  },
+  // ...
+]
+```
+
+Пересобери: `pnpm build` → изменения будут в `out/`
+
+### Пример: Изменение выплат
+
+```typescript
+payments: [
+  { num: "01", label: "Единовременная выплата", amount: "до 5 000 000 руб." }, // ← Новая сумма
+  // ...
+]
+```
+
+### localStorage и браузер
+
+При разработке (`pnpm dev`) все изменения через Context сохраняются в localStorage браузера:
+
+```javascript
+// Посмотреть текущий контент в консоли:
+console.log(JSON.parse(localStorage.getItem('svo_site_content')))
+
+// Очистить сохранённый контент и вернуться к дефолтам:
+localStorage.removeItem('svo_site_content')
+location.reload()
+```
+
+### Создание админ-панели (расширение)
+
+Для полноценной админ-панели со слайдерами и полями ввода создай компонент:
+
+```typescript
+// app/admin/page.tsx (новый файл)
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
+import { useState } from "react"
+
+export default function AdminPage() {
+  const { content, updateSection } = useSiteContent()
+  const [heading, setHeading] = useState(content.hero.heading)
+
+  const handleSave = () => {
+    updateSection("hero", {
+      ...content.hero,
+      heading: heading,
+    })
+    alert("Сохранено!")
+  }
+
+  return (
+    <div style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}>
+      <h1>Админ-панель</h1>
+      
+      <fieldset>
+        <label>
+          Заголовок хероя:
+          <input
+            type="text"
+            value={heading}
+            onChange={(e) => setHeading(e.target.value)}
+            style={{ display: "block", marginTop: "0.5rem", padding: "0.5rem", width: "100%" }}
+          />
+        </label>
+        <button onClick={handleSave} style={{ marginTop: "1rem", padding: "0.75rem 1.5rem" }}>
+          Сохранить
+        </button>
+      </fieldset>
+    </div>
+  )
+}
+```
+
+Открыть: `http://localhost:3000/admin` при разработке.
+
+## Цветовая схема
+
+Проект использует минимальную, но эффективную палитру из 3–4 цветов:
+
+- **Primary Red** `#c0392b` — основной цвет CTA, кнопок, обводок мессенджеров
+- **Dark Background** `#1e1e1e` — тёмные карточки, контрастные блоки, фон рюкзака
+- **Light Text** `#ffffff`, `#cccccc` — текст на тёмном фоне, полупрозрачный текст
+- **Neutrals** — оттенки серого для границ и разделителей
+
+## Производительность
+
+- ✅ Полная статическая генерация (no runtime JS needed for rendering)
+- ✅ Оптимизированные изображения через `next/image` с поддержкой современных форматов
+- ✅ Lazy-loading для off-screen контента
+- ✅ CSS-in-JS (Tailwind) для динамических классов без избыточности
+- ✅ Минифицированный выход (HTML, CSS, JS)
+
+## Лицензия
+
+Приватный проект. Разработан на Vercel v0.
+
+---
+
+**Последнее обновление**: май 2026  
+**Версия**: 1.0.0  
+**Автор**: v0 (Vercel AI)
+

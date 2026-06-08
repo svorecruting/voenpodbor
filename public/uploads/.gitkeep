@@ -1,0 +1,3 @@
+# Admin-uploaded images are saved here as plain files and served from /uploads/*.
+# Keep this folder in the repo so it exists on the server. On Beget, ensure
+# this directory remains writable and is preserved across redeploys.
