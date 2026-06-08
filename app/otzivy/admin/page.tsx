@@ -1,10 +1,5 @@
 "use client"
 
-/**
- * /admin/otzivy — edit the "Отзывы" (reviews) page content.
- */
-
-import { AdminPageShell } from "@/components/admin/admin-page-shell"
 import { EditableBlock } from "@/components/admin/editable-block"
 
 import { SiteHeader } from "@/components/site-header"
@@ -15,9 +10,9 @@ import { ContractFormBlock } from "@/components/contract-form-block"
 import { HeaderEditor, ReviewsEditor } from "@/components/admin/block-editors"
 import { ContractFormEditor } from "@/components/admin/block-editors-secondary"
 
-export default function AdminOtziviPage() {
+export default function OtziviAdminPage() {
   return (
-    <AdminPageShell>
+    <>
       <EditableBlock label="Хедер" editor={<HeaderEditor />}>
         <SiteHeader />
       </EditableBlock>
@@ -33,6 +28,6 @@ export default function AdminOtziviPage() {
       </main>
 
       <SiteFooter />
-    </AdminPageShell>
+    </>
   )
 }

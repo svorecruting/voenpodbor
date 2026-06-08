@@ -11,7 +11,6 @@
  *   on their next render (via SiteContentProvider hydration).
  */
 
-import { AdminPageShell } from "@/components/admin/admin-page-shell"
 import { EditableBlock } from "@/components/admin/editable-block"
 import {
   HeroEditor,
@@ -54,7 +53,7 @@ import { SiteFooter } from "@/components/site-footer"
 
 export default function AdminPage() {
   return (
-    <AdminPageShell>
+    <>
       <EditableBlock label="Хедер" editor={<HeaderEditor />}>
         <SiteHeader />
       </EditableBlock>
@@ -125,6 +124,6 @@ export default function AdminPage() {
       </EditableBlock>
 
       <SiteFooter />
-    </AdminPageShell>
+    </>
   )
 }

@@ -1,10 +1,5 @@
 "use client"
 
-/**
- * /admin/vakansii — edit the "Вакансии" (vacancies) page content.
- */
-
-import { AdminPageShell } from "@/components/admin/admin-page-shell"
 import { EditableBlock } from "@/components/admin/editable-block"
 
 import { SiteHeader } from "@/components/site-header"
@@ -15,9 +10,9 @@ import { VacanciesPageBody } from "@/components/vacancies-page-body"
 import { HeaderEditor, RegionsEditor } from "@/components/admin/block-editors"
 import { VacanciesPageEditor } from "@/components/admin/block-editors-secondary"
 
-export default function AdminVakansiiPage() {
+export default function VakansiiAdminPage() {
   return (
-    <AdminPageShell>
+    <>
       <EditableBlock label="Хедер" editor={<HeaderEditor />}>
         <SiteHeader />
       </EditableBlock>
@@ -31,6 +26,6 @@ export default function AdminVakansiiPage() {
       </EditableBlock>
 
       <SiteFooter />
-    </AdminPageShell>
+    </>
   )
 }

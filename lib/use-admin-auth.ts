@@ -18,10 +18,10 @@ export function useAdminAuth() {
 
   useEffect(() => {
     try {
-      const stored = sessionStorage.getItem(SESSION_KEY)
+      const stored = localStorage.getItem(SESSION_KEY)
       if (stored === "1") setAuthed(true)
     } catch {
-      // sessionStorage unavailable
+      // localStorage unavailable (e.g. private mode with strict settings)
     }
     setChecked(true)
   }, [])
@@ -29,7 +29,7 @@ export function useAdminAuth() {
   const login = useCallback((password: string): boolean => {
     if (password === ADMIN_PASSWORD) {
       try {
-        sessionStorage.setItem(SESSION_KEY, "1")
+        localStorage.setItem(SESSION_KEY, "1")
       } catch {
         // ignore
       }
@@ -41,7 +41,7 @@ export function useAdminAuth() {
 
   const logout = useCallback(() => {
     try {
-      sessionStorage.removeItem(SESSION_KEY)
+      localStorage.removeItem(SESSION_KEY)
     } catch {
       // ignore
     }

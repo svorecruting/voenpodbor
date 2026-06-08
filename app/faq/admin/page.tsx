@@ -1,10 +1,5 @@
 "use client"
 
-/**
- * /admin/faq — edit the "Часто задаваемые вопросы" (FAQ) page content.
- */
-
-import { AdminPageShell } from "@/components/admin/admin-page-shell"
 import { EditableBlock } from "@/components/admin/editable-block"
 
 import { SiteHeader } from "@/components/site-header"
@@ -13,9 +8,9 @@ import { FaqBlock } from "@/components/faq-block"
 
 import { HeaderEditor, FaqEditor } from "@/components/admin/block-editors"
 
-export default function AdminFaqPage() {
+export default function FaqAdminPage() {
   return (
-    <AdminPageShell>
+    <>
       <EditableBlock label="Хедер" editor={<HeaderEditor />}>
         <SiteHeader />
       </EditableBlock>
@@ -27,6 +22,6 @@ export default function AdminFaqPage() {
       </main>
 
       <SiteFooter />
-    </AdminPageShell>
+    </>
   )
 }

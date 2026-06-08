@@ -1,10 +1,5 @@
 "use client"
 
-/**
- * /admin/viplaty — edit the "Выплаты" (payments) page content.
- */
-
-import { AdminPageShell } from "@/components/admin/admin-page-shell"
 import { EditableBlock } from "@/components/admin/editable-block"
 
 import { SiteHeader } from "@/components/site-header"
@@ -24,9 +19,9 @@ import {
   ContractFormEditor,
 } from "@/components/admin/block-editors-secondary"
 
-export default function AdminViplatyPage() {
+export default function ViplatyAdminPage() {
   return (
-    <AdminPageShell>
+    <>
       <EditableBlock label="Хедер" editor={<HeaderEditor />}>
         <SiteHeader />
       </EditableBlock>
@@ -58,6 +53,6 @@ export default function AdminViplatyPage() {
       </main>
 
       <SiteFooter />
-    </AdminPageShell>
+    </>
   )
 }

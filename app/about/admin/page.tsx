@@ -1,10 +1,5 @@
 "use client"
 
-/**
- * /admin/about — edit the "О компании" (about) page content.
- */
-
-import { AdminPageShell } from "@/components/admin/admin-page-shell"
 import { EditableBlock } from "@/components/admin/editable-block"
 
 import { SiteHeader } from "@/components/site-header"
@@ -24,9 +19,9 @@ import {
   ContractFormEditor,
 } from "@/components/admin/block-editors-secondary"
 
-export default function AdminAboutPage() {
+export default function AboutAdminPage() {
   return (
-    <AdminPageShell>
+    <>
       <EditableBlock label="Хедер" editor={<HeaderEditor />}>
         <SiteHeader />
       </EditableBlock>
@@ -54,6 +49,6 @@ export default function AdminAboutPage() {
       </main>
 
       <SiteFooter />
-    </AdminPageShell>
+    </>
   )
 }
