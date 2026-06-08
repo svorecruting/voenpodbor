@@ -1,47 +1,11 @@
-const CONDITIONS = [
-  {
-    num: "1",
-    title: "Контракт на СВО",
-    desc: "заключается минимум на 12 месяцев",
-  },
-  {
-    num: "2",
-    title: "Встреча прибывающих",
-    desc: "на вокзалах и аэропортах",
-  },
-  {
-    num: "3",
-    title: "Компенсация",
-    desc: "проезда для иногородних",
-  },
-  {
-    num: "4",
-    title: "Общежитие",
-    desc: "предоставление общежития на период оформления (2–3 дня)",
-  },
-  {
-    num: "5",
-    title: "Медкомиссия",
-    desc: "оплачивается работодателем",
-  },
-  {
-    num: "6",
-    title: "Продовольственное обеспечение",
-    desc: "Продовольственное обеспечение",
-  },
-  {
-    num: "7",
-    title: "Экипировка",
-    desc: "Оснащение современной экипировкой в войсковой части",
-  },
-  {
-    num: "8",
-    title: "Профессиональная подготовка",
-    desc: "Месяц профессиональной подготовки в войсковой части",
-  },
-]
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
 
 export function ContractConditionsBlock() {
+  const { content } = useSiteContent()
+  const { headingHighlight, headingRest, cards: CONDITIONS } = content.contractConditions
+
   return (
     <section style={{ backgroundColor: "#ffffff" }}>
       <div
@@ -61,8 +25,8 @@ export function ContractConditionsBlock() {
             maxWidth: 800,
           }}
         >
-          <span style={{ color: "#c0392b" }}>Условия</span>{" "}
-          предоставляемые добровольцам при заключении контракта на СВО
+          <span style={{ color: "#c0392b" }}>{headingHighlight}</span>{" "}
+          {headingRest}
         </h2>
 
         {/* Grid 4×2 */}

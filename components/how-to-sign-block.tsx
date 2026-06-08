@@ -2,36 +2,18 @@
 
 import { Users, FileText, Scale, Heart } from "lucide-react"
 import Image from "next/image"
+import { useSiteContent } from "@/lib/content-context"
 
-const requirements = [
-  {
-    num: "01",
-    icon: Users,
-    title: "Возраст:",
-    text: "От 18 до 55 лет. Образование не ниже 9 классов. Предпочтение — тем, кто служил или имеет подготовку",
-  },
-  {
-    num: "02",
-    icon: FileText,
-    title: "Гражданство:",
-    text: "Россия, а также иностранные граждане",
-  },
-  {
-    num: "03",
-    icon: Scale,
-    title: "Отсутствие судимости по статьям:",
-    text: "134, ч. 1 ст. 205.2, ч. 1–2 ст. 220, ч. 1 ст. 221, ч. 1 ст. 280, ст. 281–281.3 УК РФ",
-  },
-  {
-    num: "04",
-    icon: Heart,
-    title: "Категория здоровья:",
-    text: "А, Б, В, отсутствие заболеваний ВИЧ и других хронических недугов",
-    link: { label: "смотреть список болезней", href: "#" },
-  },
-]
+const ICONS = [Users, FileText, Scale, Heart]
 
 export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
+  const { content } = useSiteContent()
+  const data = content.howToSign
+  const requirements = data.cards.map((card, i) => ({
+    ...card,
+    icon: ICONS[i] ?? Users,
+  }))
+
   return (
     <section style={{ backgroundColor: "#fff" }}>
       <div
@@ -54,10 +36,10 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
               }}
             >
               Как подписать{" "}
-              <span style={{ color: "#c0392b" }}>контракт</span>
+              <span style={{ color: "#c0392b" }}>{data.title.replace("Как подписать ", "")}</span>
             </h1>
             <p style={{ fontSize: "clamp(0.85rem, 1.5vw, 1rem)", color: "#555", marginBottom: "clamp(2rem, 4vw, 3rem)" }}>
-              пошаговая инструкция
+              {data.subtitle}
             </p>
           </>
         )}
@@ -83,8 +65,8 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
                 marginBottom: "clamp(1.25rem, 2.5vw, 2rem)",
               }}
             >
-              Требования и условия{" "}
-              <span style={{ color: "#1a1a1a" }}>для службы по контракту</span>
+              {data.leftHeadingRed}{" "}
+              <span style={{ color: "#1a1a1a" }}>{data.leftHeadingDark}</span>
             </h2>
 
             {/* Consultant */}
@@ -118,7 +100,7 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
                 />
               </div>
               <p style={{ fontSize: "clamp(0.78rem, 1.4vw, 0.9rem)", color: "#333", lineHeight: 1.5, maxWidth: 220 }}>
-                Оставьте заявку для консультации по состоянию вашей годности к контрактной службе
+                {data.advisorCaption}
               </p>
             </div>
 

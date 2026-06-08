@@ -1,13 +1,11 @@
-const items = [
-  "Увеличенная пенсия",
-  "Ежемесячная денежная выплата",
-  "Компенсация расходов на оплату ЖКУ для ветеранов и членам\nих семей",
-  "Льготное обеспечение жильем",
-  "Внеконкурсное поступление в вузы, колледжи, техникумы и выплата гос. социальной стипендии",
-  "Первоочередное право\nна приобретение садовых земельных участков",
-]
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
 
 export function VeteranBenefitsBlock() {
+  const { content } = useSiteContent()
+  const { headingBefore, headingHighlight, headingAfter, items } = content.veteranBenefits
+
   return (
     <section style={{ backgroundColor: "#ffffff" }}>
       <div
@@ -28,7 +26,7 @@ export function VeteranBenefitsBlock() {
             color: "var(--color-foreground)",
           }}
         >
-          <span style={{ color: "#c0392b" }}>Ветерану</span> боевых действий
+          {headingBefore} <span style={{ color: "#c0392b" }}>{headingHighlight}</span> {headingAfter}
         </h2>
 
         {/* Grid 2×3 */}

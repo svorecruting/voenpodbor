@@ -1,11 +1,11 @@
-const items = [
-  "Компенсация проезда для иногородних",
-  "Бесплатные лекарства\nи медицинские изделия по назначению врача",
-  "Обязательное государственное личное страхование",
-  "Бесплатная медицинская помощь\nв военно-медицинских организациях",
-]
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
 
 export function FederalBenefitsBlock() {
+  const { content } = useSiteContent()
+  const { headingBefore, headingHighlight, headingAfter, items } = content.federalBenefits
+
   return (
     <section style={{ backgroundColor: "#ffffff" }}>
       <div
@@ -25,7 +25,7 @@ export function FederalBenefitsBlock() {
             color: "var(--color-foreground)",
           }}
         >
-          Федеральные <span style={{ color: "#c0392b" }}>льготы</span> для военнослужащих
+          {headingBefore} <span style={{ color: "#c0392b" }}>{headingHighlight}</span> {headingAfter}
         </h2>
 
         {/* Grid 2×2 */}

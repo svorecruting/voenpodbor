@@ -62,7 +62,6 @@ export function BenefitsBlock() {
                 fontSize: "clamp(0.72rem, 2.5vw, 0.875rem)",
                 fontWeight: "normal",
                 color: activeTab === i ? "#c0392b" : "#1a1a1a",
-                borderBottom: activeTab === i ? "2px solid #c0392b" : "2px solid #d0d0d0",
                 transition: "color 0.2s, border-color 0.2s",
                 minHeight: 44,
                 background: "none",
