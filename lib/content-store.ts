@@ -1,61 +1,64 @@
 /**
- * Server-side content store (Вариант А — JSON-файл на сервере).
+ * Server-side content store — Vercel Blob.
  *
- * The live site content lives in `data/content.json`. On first read the file
- * is seeded from DEFAULT_CONTENT. Writes are atomic (write to a temp file then
- * rename) so a crash mid-write can't corrupt the live file.
+ * Content is stored as a single public blob at a fixed pathname
+ * ("svo-content/content.json"). On first read it falls back to
+ * DEFAULT_CONTENT. Writes call put() with addRandomSuffix:false so
+ * the URL is always the same key and we never accumulate stale copies.
  *
- * This module is server-only — it uses the Node `fs` API and must never be
- * imported from a client component.
+ * This module is server-only.
  */
 
 import "server-only"
-import { promises as fs } from "node:fs"
-import path from "node:path"
+import { put, list, del } from "@vercel/blob"
 import { DEFAULT_CONTENT } from "./default-content"
 import type { SiteContent } from "./content-types"
 
-const DATA_DIR = path.join(process.cwd(), "data")
-const CONTENT_FILE = path.join(DATA_DIR, "content.json")
-
-/** Ensure the data directory exists. */
-async function ensureDir() {
-  await fs.mkdir(DATA_DIR, { recursive: true })
-}
+const BLOB_PATHNAME = "svo-content/content.json"
 
 /**
  * Deep-merge persisted content over defaults so newly added keys (after a
- * deploy) always have a value even if the stored file predates them.
+ * deploy) always have a value even if the stored blob predates them.
  */
 function mergeWithDefaults(stored: Partial<SiteContent> | null): SiteContent {
   if (!stored || typeof stored !== "object") return DEFAULT_CONTENT
   return { ...DEFAULT_CONTENT, ...stored } as SiteContent
 }
 
-/** Read the live content. Falls back to defaults if the file is missing. */
+/** Read the live content from Blob. Falls back to defaults if absent. */
 export async function readContent(): Promise<SiteContent> {
   try {
-    const raw = await fs.readFile(CONTENT_FILE, "utf8")
-    return mergeWithDefaults(JSON.parse(raw))
+    // List blobs with the fixed prefix to find our content file.
+    const { blobs } = await list({ prefix: BLOB_PATHNAME })
+    if (blobs.length === 0) return DEFAULT_CONTENT
+
+    const response = await fetch(blobs[0].url, { cache: "no-store" })
+    if (!response.ok) return DEFAULT_CONTENT
+
+    const stored = await response.json()
+    return mergeWithDefaults(stored)
   } catch {
-    // File missing or corrupt — return defaults (do not throw).
     return DEFAULT_CONTENT
   }
 }
 
-/** Atomically persist the full content bag to disk. */
+/** Persist the full content bag to Blob, overwriting any existing copy. */
 export async function writeContent(content: SiteContent): Promise<void> {
-  await ensureDir()
-  const tmp = path.join(DATA_DIR, `content.${Date.now()}.tmp`)
-  const json = JSON.stringify(content, null, 2)
-  await fs.writeFile(tmp, json, "utf8")
-  await fs.rename(tmp, CONTENT_FILE)
+  const json = JSON.stringify(content)
+  await put(BLOB_PATHNAME, json, {
+    access: "public",
+    addRandomSuffix: false,
+    contentType: "application/json",
+  })
 }
 
-/** Reset the stored content back to defaults by removing the file. */
+/** Reset stored content back to defaults by deleting the blob. */
 export async function resetContent(): Promise<void> {
   try {
-    await fs.unlink(CONTENT_FILE)
+    const { blobs } = await list({ prefix: BLOB_PATHNAME })
+    if (blobs.length > 0) {
+      await del(blobs.map((b) => b.url))
+    }
   } catch {
     // Already absent — nothing to do.
   }
