@@ -1,22 +1,17 @@
 /**
- * Image upload API — saves an uploaded image to /public/uploads and returns
- * its public URL (Вариант А: файлы на диске сервера).
+ * Image upload API — saves an uploaded image to Vercel Blob and returns
+ * a signed download URL served through /api/image proxy.
  *
  *   POST /api/upload   (multipart/form-data, field "file")
- *     → { url: "/uploads/<name>" }
- *
- * On Beget make sure /public/uploads stays writable and is preserved across
- * redeploys.
+ *     → { url: "/api/image?pathname=uploads/<name>" }
  */
 
 import { NextResponse } from "next/server"
-import { promises as fs } from "node:fs"
-import path from "node:path"
+import { put } from "@vercel/blob"
 import crypto from "node:crypto"
 
 export const dynamic = "force-dynamic"
 
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads")
 const MAX_BYTES = 8 * 1024 * 1024 // 8 MB
 const ALLOWED: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -48,15 +43,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Файл слишком большой (макс. 8 МБ)" }, { status: 413 })
     }
 
-    const buffer = Buffer.from(await file.arrayBuffer())
-    await fs.mkdir(UPLOAD_DIR, { recursive: true })
+    const name = `uploads/${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${ext}`
+    const blob = await put(name, file, {
+      access: "private",
+      addRandomSuffix: false,
+      contentType: file.type,
+    })
 
-    const name = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${ext}`
-    await fs.writeFile(path.join(UPLOAD_DIR, name), buffer)
-
-    return NextResponse.json({ url: `/uploads/${name}` })
+    // Return a proxy URL so the private blob is accessible in <img> tags.
+    const proxyUrl = `/api/image?pathname=${encodeURIComponent(blob.pathname)}`
+    return NextResponse.json({ url: proxyUrl })
   } catch (err) {
-    console.error("[v0] Upload failed:", err)
+    console.error("[upload] failed:", err)
     return NextResponse.json({ error: "Не удалось загрузить файл" }, { status: 500 })
   }
 }
