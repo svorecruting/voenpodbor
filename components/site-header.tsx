@@ -7,15 +7,15 @@ import { useSiteContent } from "@/lib/content-context"
 
 const VACANCIES_LINKS = [
   { label: "Все вакансии",             href: "/vakansii" },
-  { label: "Артиллерия",               href: "/vakansii#vacancy-артиллерия" },
-  { label: "Подразделения РЭБ",        href: "/vakansii#vacancy-рэб" },
-  { label: "Африканский корпус",       href: "/vakansii#vacancy-африканский-корпус-мо-рф" },
-  { label: "ВДВ",                      href: "/vakansii#vacancy-вдв" },
-  { label: "Сапёр",                    href: "/vakansii#vacancy-сапёр" },
-  { label: "Водитель категории C,D,E", href: "/vakansii#vacancy-водитель-категории-c/d/e" },
-  { label: "Оператор БПЛА",            href: "/vakansii#vacancy-оператор-бпла" },
-  { label: "Морская пехота",           href: "/vakansii#vacancy-морская-пехота" },
-  { label: "Мотострелковый полк",      href: "/vakansii#vacancy-мотострелковые-войска" },
+  { label: "Артиллерия",               href: "/vakansii#vacancy-artilleriya" },
+  { label: "Подразделения РЭБ",        href: "/vakansii#vacancy-reb" },
+  { label: "Африканский корпус",       href: "/vakansii#vacancy-afrikanskiy-korpus" },
+  { label: "ВДВ",                      href: "/vakansii#vacancy-vdv" },
+  { label: "Сапёр",                    href: "/vakansii#vacancy-saper" },
+  { label: "Водитель категории C,D,E", href: "/vakansii#vacancy-voditel" },
+  { label: "Оператор БПЛА",            href: "/vakansii#vacancy-operator-bpla" },
+  { label: "Морская пехота",           href: "/vakansii#vacancy-morskaya-pehota" },
+  { label: "Мотострелковый полк",      href: "/vakansii#vacancy-motostrelki" },
 ]
 
 const REGIONS_LINKS = [

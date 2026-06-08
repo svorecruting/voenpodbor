@@ -11,13 +11,13 @@ export function SiteFooter() {
     { label: "Условия",                       href: "/usloviya" },
   ]
   const specializations = [
-    { label: "Оператор БПЛА",  href: "/vakansii#vacancy-оператор-бпла" },
-    { label: "РЭБ",            href: "/vakansii#vacancy-рэб" },
-    { label: "Водитель",       href: "/vakansii#vacancy-водитель-категории-c/d/e" },
-    { label: "Артиллерия",     href: "/vakansii#vacancy-артиллерия" },
-    { label: "Штурмовик",      href: "/vakansii#vacancy-штурмовики" },
-    { label: "Медик",          href: "/vakansii#vacancy-медик" },
-    { label: "Разведчик",      href: "/vakansii#vacancy-разведчик" },
+    { label: "Оператор БПЛА",  href: "/vakansii#vacancy-operator-bpla" },
+    { label: "РЭБ",            href: "/vakansii#vacancy-reb" },
+    { label: "Водитель",       href: "/vakansii#vacancy-voditel" },
+    { label: "Артиллерия",     href: "/vakansii#vacancy-artilleriya" },
+    { label: "Штурмовик",      href: "/vakansii#vacancy-shturmoviki" },
+    { label: "Медик",          href: "/vakansii#vacancy-medik" },
+    { label: "Разведчик",      href: "/vakansii#vacancy-razvedchik" },
   ]
   const citiesList = [
     { label: "Москва",           href: "/region/moskva" },
@@ -29,10 +29,10 @@ export function SiteFooter() {
     { label: "Уфа",              href: "/region/ufa" },
   ]
   const troops = [
-    { label: "Африканский корпус",  href: "/vakansii#vacancy-африканский-корпус-мо-рф" },
-    { label: "ВДВ",                 href: "/vakansii#vacancy-вдв" },
-    { label: "Морская пехота",      href: "/vakansii#vacancy-морская-пехота" },
-    { label: "Мотострелковый полк", href: "/vakansii#vacancy-мотострелковые-войска" },
+    { label: "Африканский корпус",  href: "/vakansii#vacancy-afrikanskiy-korpus" },
+    { label: "ВДВ",                 href: "/vakansii#vacancy-vdv" },
+    { label: "Морская пехота",      href: "/vakansii#vacancy-morskaya-pehota" },
+    { label: "Мотострелковый полк", href: "/vakansii#vacancy-motostrelki" },
   ]
 
   const ColHeading = ({ label }: { label: string }) => (

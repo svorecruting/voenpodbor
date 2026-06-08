@@ -5,29 +5,28 @@ import { SiteFooter } from "@/components/site-footer"
 import { RegionsBlock } from "@/components/regions-block"
 import { SiteContentProvider } from "@/lib/content-context"
 
-const VACANCIES = [
-  "Артиллерия",
-  "Оператор БПЛА",
-  "Мотострелковые войска",
-  "ВДВ",
-  "Морская пехота",
-  "РЭБ",
-  "Водитель категории C/D/E",
-  "Снайпер",
-  "Разведчик",
-  "Связист",
-  "Сапёр",
-  "Водитель",
-  "Гранатометчик",
-  "Пулеметчик",
-  "Медик",
-  "Повар",
-  "Механик-водитель",
-  "Африканский Корпус МО РФ",
-  "Начальник радиостанции",
-  "Наводчики",
-  "Штурмовики",
-  "Телефонист",
+const VACANCIES: { label: string; id: string }[] = [
+  { label: "Артиллерия",               id: "vacancy-artilleriya" },
+  { label: "Оператор БПЛА",            id: "vacancy-operator-bpla" },
+  { label: "Мотострелковые войска",    id: "vacancy-motostrelki" },
+  { label: "ВДВ",                      id: "vacancy-vdv" },
+  { label: "Морская пехота",           id: "vacancy-morskaya-pehota" },
+  { label: "РЭБ",                      id: "vacancy-reb" },
+  { label: "Водитель категории C/D/E", id: "vacancy-voditel" },
+  { label: "Снайпер",                  id: "vacancy-snayper" },
+  { label: "Разведчик",                id: "vacancy-razvedchik" },
+  { label: "Связист",                  id: "vacancy-svyazist" },
+  { label: "Сапёр",                    id: "vacancy-saper" },
+  { label: "Гранатометчик",            id: "vacancy-granatometchik" },
+  { label: "Пулеметчик",               id: "vacancy-pulemetchik" },
+  { label: "Медик",                    id: "vacancy-medik" },
+  { label: "Повар",                    id: "vacancy-povar" },
+  { label: "Механик-водитель",         id: "vacancy-mekhanik-voditel" },
+  { label: "Африканский Корпус МО РФ", id: "vacancy-afrikanskiy-korpus" },
+  { label: "Начальник радиостанции",   id: "vacancy-nachalnik-radiostancii" },
+  { label: "Наводчики",                id: "vacancy-navodchiki" },
+  { label: "Штурмовики",               id: "vacancy-shturmoviki" },
+  { label: "Телефонист",               id: "vacancy-telefonist" },
 ]
 
 interface VacancyDetail {
@@ -42,7 +41,7 @@ interface VacancyDetail {
 
 const VACANCY_DETAILS: VacancyDetail[] = [
   {
-    id: "vacancy-артиллерия",
+    id: "vacancy-artilleriya",
     title: "Артиллеристы",
     subtitle: "самоходная, буксируемая, минометная, реактивная",
     intro: "Артиллерия — мощь на поле боя. Здесь важны внимание к деталям. Слаженная работа в расчете. Умение быстро реагировать на изменения ситуации.",
@@ -56,7 +55,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-водитель-категории-c/d/e",
+    id: "vacancy-voditel",
     title: "Водители",
     subtitle: "Категории B, C, D, E",
     intro: "Военные водители помогают подразделениям быстро передвигаться. Они доставляют все нужное. Для работы нужна собранность, быстрая реакция и умение управлять техникой.",
@@ -70,7 +69,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-оператор-бпла",
+    id: "vacancy-operator-bpla",
     title: "Операторы БПЛА",
     subtitle: "разведывательные и ударные беспилотники",
     intro: "Операторы беспилотников — глаза армии. Вы управляете дронами, ведёте разведку и корректируете огонь. Точность и хладнокровие — ключевые качества.",
@@ -84,7 +83,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-мотострелковые-войска",
+    id: "vacancy-motostrelki",
     title: "Мотострелковые войска",
     subtitle: "пехота, штурм, оборона",
     intro: "Мотострелки — основа сухопутных войск. Выполнение боевых задач в любых условиях, взаимодействие с другими подразделениями, умение действовать самостоятельно.",
@@ -98,7 +97,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-вдв",
+    id: "vacancy-vdv",
     title: "ВДВ",
     subtitle: "воздушно-десантные войска",
     intro: "Воздушно-десантные войска — элита армии. Высокая физическая подготовка, способность выполнять задачи в тылу противника, десантирование.",
@@ -112,7 +111,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Требуется среднее образование.",
   },
   {
-    id: "vacancy-морская-пехота",
+    id: "vacancy-morskaya-pehota",
     title: "Морская пехота",
     subtitle: "810 отдельная гвардейская бригада",
     intro: "Морские пехотинцы — универсальные бойцы, действующие на суше, море и в десанте. Высокие требования к физической подготовке и выносливости.",
@@ -126,7 +125,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-рэб",
+    id: "vacancy-reb",
     title: "Подразделения РЭБ",
     subtitle: "радиоэлектронная борьба",
     intro: "Специалисты РЭБ подавляют связь и управление противника. Техническое мышление, работа со специализированным оборудованием, анализ сигналов.",
@@ -140,7 +139,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Желательно техническое образование.",
   },
   {
-    id: "vacancy-снайпер",
+    id: "vacancy-snayper",
     title: "Снайперы",
     subtitle: "точная стрельба, разведка",
     intro: "Снайпер — терпение и точность. Работа в паре, маскировка, длительное нахождение на позиции, поражение целей на дальних дистанциях.",
@@ -154,7 +153,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-разведчик",
+    id: "vacancy-razvedchik",
     title: "Разведчики",
     subtitle: "войсковая разведка, спецназ",
     intro: "Разведчики добывают информацию о противнике, действуют в тылу, обеспечивают данными другие подразделения. Инициативность и смекалка.",
@@ -168,7 +167,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-связист",
+    id: "vacancy-svyazist",
     title: "Связисты",
     subtitle: "полевая связь, радиосвязь",
     intro: "Связисты обеспечивают передачу информации между подразделениями. Работа с радиостанциями, полевыми линиями связи, цифровыми системами.",
@@ -182,7 +181,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-сапёр",
+    id: "vacancy-saper",
     title: "Сапёры",
     subtitle: "разминирование, инженерное обеспечение",
     intro: "Сапёры обезвреживают мины и взрывные устройства, прокладывают пути для техники, устанавливают заграждения. Высочайшая концентрация и точность.",
@@ -196,7 +195,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-гранатометчик",
+    id: "vacancy-granatometchik",
     title: "Гранатометчики",
     subtitle: "противотанковые и штурмовые подразделения",
     intro: "Гранатометчики поражают бронетехнику и укреплённые позиции противника. Работа в составе пехотного подразделения.",
@@ -210,7 +209,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-пулеметчик",
+    id: "vacancy-pulemetchik",
     title: "Пулемётчики",
     subtitle: "огневая поддержка пехоты",
     intro: "Пулемётчик обеспечивает огневую поддержку своего подразделения, подавляет огневые точки противника, прикрывает передвижение товарищей.",
@@ -224,7 +223,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-медик",
+    id: "vacancy-medik",
     title: "Медики",
     subtitle: "санитары, фельдшеры, медицинские специалисты",
     intro: "Военные медики оказывают первую помощь прямо на поле боя, эвакуируют раненых, работают в медицинских пунктах. Спасают жизни каждый день.",
@@ -238,7 +237,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-повар",
+    id: "vacancy-povar",
     title: "Повара",
     subtitle: "полевая кухня, обеспечение питания",
     intro: "Военные повара обеспечивают питание личного состава в полевых условиях. Организация и работа полевой кухни, заготовка продуктов, соблюдение норм.",
@@ -252,7 +251,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного обще����о образования (9 классов).",
   },
   {
-    id: "vacancy-механик-водитель",
+    id: "vacancy-mekhanik-voditel",
     title: "Механики-водители",
     subtitle: "бронетехника, БТР, БМП, танки",
     intro: "Механики-водители управляют бронетехникой и обслуживают её. Работа с БТР, БМП, танками. Техническое обслуживание в полевых условиях.",
@@ -266,7 +265,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-африканский-корпус-мо-рф",
+    id: "vacancy-afrikanskiy-korpus",
     title: "Африканский Корпус МО РФ",
     subtitle: "зарубежное командирование",
     intro: "Служба в составе Африканского корпуса. Выполнение задач за рубежом, повышенное денежное довольствие, уникальный боевой опыт.",
@@ -280,7 +279,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Требуется среднее образование.",
   },
   {
-    id: "vacancy-начальник-радиостанции",
+    id: "vacancy-nachalnik-radiostancii",
     title: "Начальники радиостанции",
     subtitle: "полевая радиосвязь",
     intro: "Обеспечение устойчивой радиосвязи в подразделении, техническое обслуживание радиостанций, организация каналов связи в полевых условиях.",
@@ -294,7 +293,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-наводчики",
+    id: "vacancy-navodchiki",
     title: "Наводчики",
     subtitle: "орудия, ПТРК, зенитные комплексы",
     intro: "Наводчики обеспечивают точное прицеливание орудий и ракетных комплексов. Ключевые члены боевого расчёта, отвечающие за точность огня.",
@@ -308,7 +307,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-штурмовики",
+    id: "vacancy-shturmoviki",
     title: "Штурмовики",
     subtitle: "штурмовые группы, зачистка",
     intro: "Штурмовые подразделения первыми входят на позиции противника. Работа в малых группах, высокая слаженность и взаимовыручка.",
@@ -322,7 +321,7 @@ const VACANCY_DETAILS: VacancyDetail[] = [
     closingBold: "Достаточно основного общего образования (9 классов).",
   },
   {
-    id: "vacancy-телефонист",
+    id: "vacancy-telefonist",
     title: "Телефонисты",
     subtitle: "проводная связь, узлы связи",
     intro: "Телефонисты прокладывают и обслуживают полевые линии проводной связи, обеспечивают работу узлов связи в подразделении.",
@@ -400,10 +399,10 @@ export default function VakansiiPage() {
               gap: "clamp(0.5rem, 1vw, 0.75rem)",
             }}
           >
-            {VACANCIES.map((name) => (
+            {VACANCIES.map(({ label, id }) => (
               <a
-                key={name}
-                href={`#vacancy-${name.toLowerCase().replace(/\s+/g, "-")}`}
+                key={id}
+                href={`#${id}`}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -430,7 +429,7 @@ export default function VakansiiPage() {
                   el.style.color = "#1a1a1a"
                 }}
               >
-                {name}
+                {label}
               </a>
             ))}
           </div>
