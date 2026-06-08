@@ -5,7 +5,7 @@
  * Kept small and focused — no external dependencies beyond React.
  */
 
-import { type ChangeEvent, useRef } from "react"
+import { type ChangeEvent, useRef, useState } from "react"
 
 // ---------------------------------------------------------------------------
 // Text field
@@ -51,22 +51,36 @@ export function AdminTextField({ label, value, onChange, multiline = false, rows
 // ---------------------------------------------------------------------------
 interface ImageFieldProps {
   label: string
-  /** Current image src (path or data URL). */
+  /** Current image src (path or URL). */
   src: string
-  onChange: (dataUrl: string) => void
+  /** Receives the new public URL ("/uploads/...") after a successful upload. */
+  onChange: (url: string) => void
 }
 
 export function AdminImageField({ label, src, onChange }: ImageFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null)
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  function handleFile(e: ChangeEvent<HTMLInputElement>) {
+  async function handleFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = (ev) => {
-      if (ev.target?.result) onChange(ev.target.result as string)
+    setError(null)
+    setUploading(true)
+    try {
+      const formData = new FormData()
+      formData.append("file", file)
+      const res = await fetch("/api/upload", { method: "POST", body: formData })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data?.error || "Не удалось загрузить файл")
+      onChange(data.url as string)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Ошибка загрузки")
+    } finally {
+      setUploading(false)
+      // Allow re-selecting the same file.
+      if (inputRef.current) inputRef.current.value = ""
     }
-    reader.readAsDataURL(file)
   }
 
   return (
@@ -78,7 +92,7 @@ export function AdminImageField({ label, src, onChange }: ImageFieldProps) {
       {src && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={src}
+          src={src || "/placeholder.svg"}
           alt="preview"
           className="w-full max-h-40 object-contain rounded-md border border-gray-200 bg-gray-50"
         />
@@ -90,13 +104,18 @@ export function AdminImageField({ label, src, onChange }: ImageFieldProps) {
         className="hidden"
         onChange={handleFile}
       />
-      <button
-        type="button"
-        onClick={() => inputRef.current?.click()}
-        className="self-start text-xs font-medium text-[#c0392b] border border-[#c0392b] rounded-md px-3 py-1.5 hover:bg-[#c0392b]/5 transition-colors"
-      >
-        Загрузить изображение
-      </button>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          disabled={uploading}
+          onClick={() => inputRef.current?.click()}
+          className="self-start text-xs font-medium text-[#c0392b] border border-[#c0392b] rounded-md px-3 py-1.5 hover:bg-[#c0392b]/5 transition-colors disabled:opacity-50"
+        >
+          {uploading ? "Загрузка…" : "Загрузить изображение"}
+        </button>
+        {src && <span className="text-[11px] text-gray-400 truncate max-w-[160px]">{src}</span>}
+      </div>
+      {error && <span className="text-[11px] text-[#c0392b]">{error}</span>}
     </div>
   )
 }

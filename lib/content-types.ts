@@ -162,6 +162,193 @@ export interface RegionsContent {
   regions: RegionItem[]
 }
 
+// ── Vacancies page (/vakansii) ────────────────────────────────────────────────
+export interface VacancyDetailItem {
+  id: string
+  title: string
+  subtitle: string
+  intro: string
+  requirements: string[]
+  closing: string
+  closingBold: string
+}
+
+export interface VacanciesPageContent {
+  heading: string
+  tags: { label: string; id: string }[]
+  details: VacancyDetailItem[]
+}
+
+// ── Conditions page (/usloviya) ────────────────────────────────────────────────
+export interface ConditionCard {
+  num: string
+  title: string
+  desc: string
+}
+
+export interface ContractConditionsContent {
+  /** Heading where the first word is highlighted red. */
+  headingHighlight: string
+  headingRest: string
+  cards: ConditionCard[]
+}
+
+export interface BenefitsListContent {
+  /** Heading split so one word can be highlighted. */
+  headingBefore: string
+  headingHighlight: string
+  headingAfter: string
+  /** Each item may contain "\n" for manual line breaks. */
+  items: string[]
+}
+
+export interface AdditionalBenefitsContent {
+  title: string
+  items: string[]
+}
+
+// ── How to sign block (/usloviya, /chto-delat) ─────────────────────────────────
+export interface HowToSignCard {
+  num: string
+  title: string
+  text: string
+  linkLabel: string | null
+  linkHref: string | null
+}
+
+export interface HowToSignContent {
+  title: string
+  subtitle: string
+  leftHeadingRed: string
+  leftHeadingDark: string
+  advisorCaption: string
+  buttonLabel: string
+  cards: HowToSignCard[]
+}
+
+// ── Payments table (/viplaty) ──────────────────────────────────────────────────
+export interface PaymentsTableRow {
+  region: string
+  oneTime: string
+  perYear: string
+}
+
+export interface PaymentsTableContent {
+  columns: [string, string, string]
+  rows: PaymentsTableRow[]
+}
+
+// ── Payments tabs (/viplaty) ───────────────────────────────────────────────────
+export interface PaymentsTabItem {
+  amount: string
+  label: string
+}
+
+export interface PaymentsTab {
+  title: string
+  items: PaymentsTabItem[]
+}
+
+export interface PaymentsTabsContent {
+  tabs: PaymentsTab[]
+}
+
+// ── Equipment list (/viplaty) ──────────────────────────────────────────────────
+export interface EquipmentCategory {
+  title: string
+  items: string[]
+}
+
+export interface EquipmentIcon {
+  src: string
+  alt: string
+}
+
+export interface EquipmentListContent {
+  categories: EquipmentCategory[]
+  icons: EquipmentIcon[]
+}
+
+// ── Medical exam (/chto-delat) ─────────────────────────────────────────────────
+export interface MedicalExamItem {
+  num: string
+  text: string
+}
+
+export interface MedicalExamContent {
+  headingRed: string
+  headingDark: string
+  items: MedicalExamItem[]
+}
+
+// ── Contract signing (/chto-delat) ─────────────────────────────────────────────
+export interface ContractSigningContent {
+  headingRed: string
+  headingDark: string
+  body: string
+}
+
+// ── Where to go (/chto-delat) ──────────────────────────────────────────────────
+export interface WhereToGoCity {
+  label: string
+  slug: string
+}
+
+export interface WhereToGoContent {
+  headingRed: string
+  headingRest: string
+  subtitle: string
+  cities: WhereToGoCity[]
+}
+
+// ── About page (/about) ────────────────────────────────────────────────────────
+export interface AboutStat {
+  value: string
+  label: string
+}
+
+export interface AboutPageContent {
+  heading: string
+  description: string
+  stats: AboutStat[]
+}
+
+export interface AboutNumberedItem {
+  title: string
+  description: string
+}
+
+export interface AboutServicesContent {
+  items: AboutNumberedItem[]
+}
+
+export interface AboutOfferContent {
+  heading: string
+  items: AboutNumberedItem[]
+}
+
+export interface AboutOrganizationStat {
+  value: string
+  label: string
+}
+
+export interface AboutOrganizationContent {
+  headingBefore: string
+  headingHighlight: string
+  stats: AboutOrganizationStat[]
+}
+
+// ── Contract form (shared CTA on many pages) ───────────────────────────────────
+export interface ContractFormContent {
+  heading: string
+  subtitle: string
+  questions: string[]
+  submitLabel: string
+  consentText: string
+  successHeading: string
+  successBody: string
+}
+
 /** Top-level site content bag stored in localStorage. */
 export interface SiteContent {
   header: HeaderContent
@@ -179,4 +366,23 @@ export interface SiteContent {
   reviews: ReviewItem[]
   faqs: FaqItem[]
   about: AboutContent
+
+  // ── Secondary pages ──────────────────────────────────────────────
+  vacanciesPage: VacanciesPageContent
+  contractConditions: ContractConditionsContent
+  federalBenefits: BenefitsListContent
+  veteranBenefits: BenefitsListContent
+  additionalBenefits: AdditionalBenefitsContent
+  howToSign: HowToSignContent
+  paymentsTable: PaymentsTableContent
+  paymentsTabs: PaymentsTabsContent
+  equipmentList: EquipmentListContent
+  medicalExam: MedicalExamContent
+  contractSigning: ContractSigningContent
+  whereToGo: WhereToGoContent
+  aboutPage: AboutPageContent
+  aboutServices: AboutServicesContent
+  aboutOffer: AboutOfferContent
+  aboutOrganization: AboutOrganizationContent
+  contractForm: ContractFormContent
 }
