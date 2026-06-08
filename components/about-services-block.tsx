@@ -1,27 +1,11 @@
-const services = [
-  {
-    title: "Индивидуальный подбор",
-    description:
-      "анализируем военные округа, части и специальности, где условия наиболее выгодны, а выплаты максимальны.",
-  },
-  {
-    title: "Юридическая поддержка",
-    description:
-      "проверяем документы, помогаем правильно оформить заявление и подготовиться к собеседованию.",
-  },
-  {
-    title: "Логистика и размещение",
-    description:
-      "организуем проезд к месту службы, бронируем проживание, встречаем и координируем на месте.",
-  },
-  {
-    title: "Связь с командованием",
-    description:
-      "оперативно решаем вопросы взаимодействия с воинскими частями и военкоматами.",
-  },
-]
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
 
 export function AboutServicesBlock() {
+  const { content } = useSiteContent()
+  const services = content.aboutServices.items
+
   return (
     <section
       style={{

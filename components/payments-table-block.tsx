@@ -1,37 +1,11 @@
-const ROWS = [
-  {
-    region: "Владимирская",
-    oneTime: "2 500 000 ₽",
-    perYear: "от 5 020 000 ₽",
-  },
-  {
-    region: "Москва",
-    oneTime: "2 300 000 ₽ + 50 000 руб/мес Собянениские",
-    perYear: "от 5 420 000 ₽",
-  },
-  {
-    region: "Тольятти",
-    oneTime: "2 600 000 ₽",
-    perYear: "от 2 120 000 ₽",
-  },
-  {
-    region: "Ростов-на-Дону",
-    oneTime: "3 400 000 ₽",
-    perYear: "от 5 920 000 ₽",
-  },
-  {
-    region: "Волгоград",
-    oneTime: "300 000 ₽\nпо отношению\n1 400 000 ₽",
-    perYear: "от 5 520 000 ₽",
-  },
-  {
-    region: "Нефтекамск",
-    oneTime: "1 400 000 ₽",
-    perYear: "от 3 920 000 ₽",
-  },
-]
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
 
 export function PaymentsTableBlock() {
+  const { content } = useSiteContent()
+  const { columns, rows: ROWS } = content.paymentsTable
+
   return (
     <section
       style={{
@@ -57,7 +31,7 @@ export function PaymentsTableBlock() {
             gap: "1rem",
           }}
         >
-          {["Наименование региона", "Единовременная выплата кандидату", "Выплата за год"].map((col) => (
+          {columns.map((col) => (
             <span
               key={col}
               style={{

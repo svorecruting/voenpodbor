@@ -122,7 +122,7 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#a93226")}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c0392b")}
             >
-              Задать вопрос
+              {data.buttonLabel}
             </a>
           </div>
 
@@ -178,16 +178,16 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
                   <p style={{ fontSize: "clamp(0.72rem, 1.1vw, 0.8rem)", color: "#333", lineHeight: 1.5 }}>
                     {req.text}
                   </p>
-                  {req.link && (
+                  {req.linkLabel && req.linkHref && (
                     <a
-                      href={req.link.href}
+                      href={req.linkHref}
                       style={{
                         fontSize: "clamp(0.72rem, 1.1vw, 0.8rem)",
                         color: "#c0392b",
                         textDecoration: "underline",
                       }}
                     >
-                      {req.link.label}
+                      {req.linkLabel}
                     </a>
                   )}
                 </div>

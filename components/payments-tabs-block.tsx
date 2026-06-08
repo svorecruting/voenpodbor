@@ -1,44 +1,13 @@
 "use client"
 
 import { useState } from "react"
-
-const TABS = ["За боевые достижения", "За ранения", "По гибели"] as const
-type Tab = (typeof TABS)[number]
-
-const TAB_DATA: Record<Tab, { amount: string; label: string }[]> = {
-  "За боевые достижения": [
-    { amount: "1 000 000 ₽", label: "Захват вражеского Abrams, Leopard, Challenger" },
-    { amount: "1 000 000 ₽", label: "Захват вражеского HIMARS" },
-    { amount: "500 000 ₽",   label: "Уничтожение вражеского Abrams Leopard Challenger + премия российского бизнеса до 5 000 000" },
-    { amount: "300 000 ₽", label: "Уничтожение вражеского HIMARS, «Точки-У», самолета" },
-    { amount: "200 000 ₽", label: "Уничтожение вражеского вертолета" },
-    { amount: "100 000 ₽", label: "Уничтожение вражеского танка" },
-    { amount: "50 000 ₽",  label: "За каждый километр продвижения при участии в наступательных операциях" },
-    { amount: "50 000 ₽",  label: "Уничтожение вражеской: бронированной машины, самоходной артиллерийской или зенитной ракетной установок, реактивной системы залпового огня, беспилотников и тактических ракет, реактивных снарядов систем залпового огня «Ольха», «Смерч», «Ураган» или HIMARS." },
-    { amount: "3 481 ₽",   label: "Для контрактников со статусом ветерана боевых действий" },
-    { amount: "до 1391 ₽",  label: "За каждые сутки участия в специальной военной операции (по воинской должности)" },
-  ],
-  "За ранения": [
-    { amount: "3 000 000 ₽",  label: "Единовременная выплата в случае ранения" },
-    { amount: "3 131 729 ₽",  label: "Единовременная выплата при увольнении вследствие военной травмы" },
-    { amount: "2 579 672 ₽",  label: "Выплата при получении инвалидности первой группы" },
-    { amount: "1 719 782 ₽",  label: "Выплата при получении инвалидности второй группы" },
-    { amount: "859 891 ₽",    label: "Выплата при получении инвалидности третьей группы" },
-    { amount: "345 956 ₽",    label: "Пособие при получении тяжёлого увечья на службе (ранение, травма, контузия)" },
-    { amount: "100 000 ₽",    label: "При иных увечьях" },
-    { amount: "14 000 ₽",     label: "Ежемесячная компенсация инвалиду первой группы" },
-    { amount: "85 989 ₽",     label: "Пособие при получении лёгкого увечья на службе (ранение, травма, контузия)" },
-  ],
-  "По гибели": [
-    { amount: "5 160 500 ₽", label: "Единовременная выплата в случае гибели военнослужащего" },
-    { amount: "4 970 600 ₽", label: "Страховая выплата в случае гибели военнослужащего" },
-    { amount: "3 130 700 ₽", label: "Единовременное пособие в случае гибели военнослужащего" },
-  ],
-}
+import { useSiteContent } from "@/lib/content-context"
 
 export function PaymentsTabsBlock() {
-  const [activeTab, setActiveTab] = useState<Tab>("За боевые достижения")
-  const items = TAB_DATA[activeTab]
+  const { content } = useSiteContent()
+  const TABS = content.paymentsTabs.tabs
+  const [activeIndex, setActiveIndex] = useState(0)
+  const items = TABS[activeIndex]?.items ?? []
 
   return (
     <section
@@ -62,12 +31,12 @@ export function PaymentsTabsBlock() {
             marginBottom: "clamp(2rem, 4vw, 3rem)",
           }}
         >
-          {TABS.map((tab) => {
-            const isActive = tab === activeTab
+          {TABS.map((tab, idx) => {
+            const isActive = idx === activeIndex
             return (
               <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
+                key={tab.title}
+                onClick={() => setActiveIndex(idx)}
                 style={{
                   background: "none",
                   border: "none",
@@ -84,7 +53,7 @@ export function PaymentsTabsBlock() {
                   transition: "color 0.2s",
                 }}
               >
-                {tab}
+                {tab.title}
               </button>
             )
           })}

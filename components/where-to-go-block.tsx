@@ -1,85 +1,12 @@
-import Link from "next/link"
+"use client"
 
-const REGIONS: { label: string; slug: string }[] = [
-  { label: "Москва",              slug: "moskva" },
-  { label: "Санкт-Петербург",    slug: "sankt-peterburg" },
-  { label: "Нижний Новгород",    slug: "nijniy-novgorod" },
-  { label: "Краснодар",          slug: "krasnodar" },
-  { label: "Казань",             slug: "kazan" },
-  { label: "Курск",              slug: "kursk" },
-  { label: "Белгород",           slug: "belgorod" },
-  { label: "Екатеринбург",       slug: "ekaterinburg" },
-  { label: "Тюмень",             slug: "tyumen" },
-  { label: "Балашиха",           slug: "balashiha" },
-  { label: "Самара",             slug: "samara" },
-  { label: "Уфа",                slug: "ufa" },
-  { label: "Волгоград",          slug: "volgograd" },
-  { label: "Воронеж",            slug: "voronezh" },
-  { label: "Оренбург",           slug: "orenburg" },
-  { label: "Челябинск",          slug: "chelyabinsk" },
-  { label: "Новосибирск",        slug: "novosibirsk" },
-  { label: "Рязань",             slug: "ryazan" },
-  { label: "Брянск",             slug: "bryansk" },
-  { label: "Альметьевск",        slug: "almetevsk" },
-  { label: "Архангельск",        slug: "arhangelsk" },
-  { label: "Астрахань",          slug: "astrahan" },
-  { label: "Видное",             slug: "vidnoe" },
-  { label: "Владимир",           slug: "vladimir" },
-  { label: "Волжский",           slug: "volzhskiy" },
-  { label: "Вологда",            slug: "vologda" },
-  { label: "Зеленоград",         slug: "zelenograd" },
-  { label: "Иваново",            slug: "ivanovo" },
-  { label: "Ижевск",             slug: "izhevsk" },
-  { label: "Йошкар-Ола",         slug: "yoshkar-ola" },
-  { label: "Калининград",        slug: "kaliningrad" },
-  { label: "Калуга",             slug: "kaluga" },
-  { label: "Киров",              slug: "kirov" },
-  { label: "Королев",            slug: "korolev" },
-  { label: "Кострома",           slug: "kostroma" },
-  { label: "Красногорск",        slug: "krasnogorsk" },
-  { label: "Люберцы",            slug: "lubertsy" },
-  { label: "Магнитогорск",       slug: "magnitogorsk" },
-  { label: "Мурманск",           slug: "murmansk" },
-  { label: "Мытищи",             slug: "mytishchi" },
-  { label: "Набережные Челны",   slug: "naberezhnye-chelny" },
-  { label: "Нальчик",            slug: "nalchik" },
-  { label: "Нижнекамск",         slug: "nizhnekamsk" },
-  { label: "Нижний Тагил",       slug: "nizhniy-tagil" },
-  { label: "Новгород",           slug: "novgorod" },
-  { label: "Новороссийск",       slug: "novorossiysk" },
-  { label: "Одинцово",           slug: "odintsovo" },
-  { label: "Орел",               slug: "orel" },
-  { label: "Пенза",              slug: "penza" },
-  { label: "Пермь",              slug: "perm" },
-  { label: "Петрозаводск",       slug: "petrozavodsk" },
-  { label: "Подольск",           slug: "podolsk" },
-  { label: "Пушкино",            slug: "pushkino" },
-  { label: "Раменское",          slug: "ramenskoe" },
-  { label: "Ростов-на-Дону",     slug: "rostov-na-donu" },
-  { label: "Саранск",            slug: "saransk" },
-  { label: "Саратов",            slug: "saratov" },
-  { label: "Серпухов",           slug: "serpuhov" },
-  { label: "Севастополь",        slug: "sevastopol" },
-  { label: "Смоленск",           slug: "smolensk" },
-  { label: "Сочи",               slug: "sochi" },
-  { label: "Ставрополь",         slug: "stavropol" },
-  { label: "Старый Оскол",       slug: "staryy-oskol" },
-  { label: "Сургут",             slug: "surgut" },
-  { label: "Сыктывкар",          slug: "syktyvkar" },
-  { label: "Таганрог",           slug: "taganrog" },
-  { label: "Тамбов",             slug: "tambov" },
-  { label: "Тверь",              slug: "tver" },
-  { label: "Тольятти",           slug: "tolyatti" },
-  { label: "Тула",               slug: "tula" },
-  { label: "Ульяновск",          slug: "ulyanovsk" },
-  { label: "Химки",              slug: "himki" },
-  { label: "Чебоксары",          slug: "cheboksary" },
-  { label: "Череповец",          slug: "cherepovets" },
-  { label: "Чистополь",          slug: "chistopol" },
-  { label: "Ярославль",          slug: "yaroslavl" },
-]
+import Link from "next/link"
+import { useSiteContent } from "@/lib/content-context"
 
 export function WhereToGoBlock() {
+  const { content } = useSiteContent()
+  const { headingRed, headingRest, subtitle, cities: REGIONS } = content.whereToGo
+
   return (
     <section
       style={{
@@ -104,7 +31,7 @@ export function WhereToGoBlock() {
             lineHeight: 1.2,
           }}
         >
-          <span style={{ color: "#c0392b" }}>Куда</span> обратиться
+          <span style={{ color: "#c0392b" }}>{headingRed}</span> {headingRest}
         </h2>
         <p
           style={{
@@ -113,7 +40,7 @@ export function WhereToGoBlock() {
             marginBottom: "clamp(1.5rem, 3vw, 2.5rem)",
           }}
         >
-          Выберите ваш регион для получения подробной информации
+          {subtitle}
         </p>
 
         {/* City chips */}

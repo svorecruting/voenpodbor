@@ -1,19 +1,11 @@
-const offers = [
-  {
-    title: "Подбор лучшего варианта",
-    description: "Подскажем, где выплаты выше и какие условия наиболее выгодны.",
-  },
-  {
-    title: "Полное сопровождение",
-    description: "Профессиональные кураторы помогут на каждом этапе — до подписания контракта.",
-  },
-  {
-    title: "Организация поездки",
-    description: "Купим билеты, обеспечим проживание и всё необходимое для комфортного прибытия в нужный город.",
-  },
-]
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
 
 export function AboutOfferBlock() {
+  const { content } = useSiteContent()
+  const { heading, items: offers } = content.aboutOffer
+
   return (
     <section
       style={{
@@ -33,7 +25,7 @@ export function AboutOfferBlock() {
           lineHeight: 1.3,
         }}
       >
-        Что мы предлагаем
+        {heading}
       </h2>
 
       <div style={{ display: "flex", flexDirection: "column" }}>

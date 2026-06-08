@@ -1,4 +1,11 @@
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
+
 export function ContractSigningBlock() {
+  const { content } = useSiteContent()
+  const { headingRed, headingDark, body } = content.contractSigning
+
   return (
     <section style={{ backgroundColor: "#ffffff" }}>
       <div
@@ -17,8 +24,8 @@ export function ContractSigningBlock() {
             lineHeight: 1.2,
           }}
         >
-          <span style={{ color: "#c0392b" }}>Подписание</span>{" "}
-          <span style={{ color: "#1a1a1a" }}>контракта</span>
+          <span style={{ color: "#c0392b" }}>{headingRed}</span>{" "}
+          <span style={{ color: "#1a1a1a" }}>{headingDark}</span>
         </h2>
         <p
           style={{
@@ -29,7 +36,7 @@ export function ContractSigningBlock() {
             margin: 0,
           }}
         >
-          Остается поставить подпись в контракте и ожидать отправки сначала в учебную, а затем и в боевую часть. Минобороны РФ обеспечивает военнослужащих базовым комплектом снаряжения.
+          {body}
         </p>
       </div>
     </section>

@@ -1,11 +1,11 @@
-const stats = [
-  { value: "2022",  label: "начало работы организации" },
-  { value: "11",    label: "городов, с которыми мы сотрудничаем" },
-  { value: "1000+", label: "доверились нам в подборе" },
-  { value: "15+",   label: "войск, которые мы отправляем" },
-]
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
 
 export function AboutBlock() {
+  const { content } = useSiteContent()
+  const { heading, description, stats } = content.aboutPage
+
   return (
     <section
       style={{
@@ -25,7 +25,7 @@ export function AboutBlock() {
           lineHeight: 1.2,
         }}
       >
-        О компании
+        {heading}
       </h1>
 
       {/* Description */}
@@ -39,8 +39,7 @@ export function AboutBlock() {
           marginBottom: "clamp(2.5rem, 5vw, 4rem)",
         }}
       >
-        Мы помогаем гражданам поступать на контрактную службу, обеспечиваем максимальные выплаты, даём возможность выбрать
-        подразделение и специальность в соответствии с навыками. С нами процесс проходит прозрачно, быстро и без лишних сложностей.
+        {description}
       </p>
 
       {/* Stats */}
@@ -52,8 +51,8 @@ export function AboutBlock() {
         }}
         className="about-stats"
       >
-        {stats.map((stat) => (
-          <div key={stat.value}>
+        {stats.map((stat, idx) => (
+          <div key={idx}>
             <div
               style={{
                 fontFamily: "var(--font-sans)",

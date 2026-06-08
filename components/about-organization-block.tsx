@@ -2,17 +2,10 @@
 
 import { useSiteContent } from "@/lib/content-context"
 
-const stats = [
-  { value: "2022",  label: "начала работы\nорганизации" },
-  { value: "11",    label: "городов, с которыми\nмы сотрудничаем" },
-  { value: "1000+", label: "доверились нам\nв подборе" },
-  { value: "15+",   label: "войск, которые мы\nотправляем" },
-  { value: "99 %",  label: "Кандидатов\nрекомендуют нас" },
-]
-
 export function AboutOrganizationBlock() {
   const { content } = useSiteContent()
   const about = content.about
+  const { headingBefore, headingHighlight, stats } = content.aboutOrganization
 
   return (
     <section className="bg-white py-14">
@@ -21,7 +14,7 @@ export function AboutOrganizationBlock() {
           {/* Left */}
           <div className="flex-1 min-w-0">
             <h2 className="text-4xl font-bold text-foreground mb-5 leading-tight">
-              О нашей <span style={{ color: "#c0392b" }}>организации</span>
+              {headingBefore} <span style={{ color: "#c0392b" }}>{headingHighlight}</span>
             </h2>
             <p className="text-[15px] text-gray-700 leading-relaxed mb-5">{about.body1}</p>
             <ul className="space-y-3 mb-5">

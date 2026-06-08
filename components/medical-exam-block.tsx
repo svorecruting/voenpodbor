@@ -1,11 +1,11 @@
-const items = [
-  { num: "1", text: "Первичный осмотр терапевта со сбором анамнеза." },
-  { num: "2", text: "Консультации специалистов по установленному списку" },
-  { num: "3", text: "Инструментальные, лабораторные исследования" },
-  { num: "4", text: "Заключение комиссии" },
-]
+"use client"
+
+import { useSiteContent } from "@/lib/content-context"
 
 export function MedicalExamBlock() {
+  const { content } = useSiteContent()
+  const { headingRed, headingDark, items } = content.medicalExam
+
   return (
     <section style={{ backgroundColor: "#ffffff" }}>
       <div
@@ -24,8 +24,8 @@ export function MedicalExamBlock() {
             lineHeight: 1.2,
           }}
         >
-          <span style={{ color: "#c0392b" }}>Медицинское</span>{" "}
-          <span style={{ color: "#1a1a1a" }}>обследование</span>
+          <span style={{ color: "#c0392b" }}>{headingRed}</span>{" "}
+          <span style={{ color: "#1a1a1a" }}>{headingDark}</span>
         </h2>
 
         {/* Grid 2×2 */}

@@ -1,38 +1,11 @@
-const categories = [
-  {
-    title: "Рюкзак тактический",
-    items: ["Пенка", "Спальный мешок", "Дождевик", "Средства личной гигиены"],
-  },
-  {
-    title: "Снаряжение",
-    items: ["Берцы", "Перчатки", "Тактические очки", "Карабины", "Фонарик"],
-  },
-  {
-    title: "Одежда",
-    items: ["Термобельё (верх/низ)", "Носки", "Нижнее бельё"],
-  },
-  {
-    title: "Аптечка",
-    items: ["Гель противоожеговый", "Пластырь", "Статин", "Ножницы"],
-  },
-]
+"use client"
 
-const icons = [
-  { src: "/images/equipment/backpack.jpg",  alt: "Тактический рюкзак" },
-  { src: "/images/equipment/gloves.jpg",    alt: "Перчатки" },
-  { src: "/images/equipment/goggles.jpg",   alt: "Тактические очки" },
-  { src: "/images/equipment/first-aid.jpg", alt: "Аптечка" },
-  { src: "/images/equipment/grenades.jpg",  alt: "Гранаты" },
-  { src: "/images/equipment/radio.jpg",     alt: "Рация" },
-  { src: "/images/equipment/vest.jpg",      alt: "Бронежилет" },
-  { src: "/images/equipment/mat.jpg",       alt: "Пенка" },
-  { src: "/images/equipment/boots.jpg",     alt: "Берцы" },
-  { src: "/images/equipment/raincoat.jpg",  alt: "Дождевик" },
-  { src: "/images/equipment/jacket.jpg",    alt: "Камуфляж" },
-  { src: "/images/equipment/tourniquet.jpg",alt: "Жгут" },
-]
+import { useSiteContent } from "@/lib/content-context"
 
 export function EquipmentListBlock() {
+  const { content } = useSiteContent()
+  const { categories, icons } = content.equipmentList
+
   return (
     <section style={{ backgroundColor: "#ffffff" }}>
     <div
@@ -126,9 +99,9 @@ export function EquipmentListBlock() {
             gap: "clamp(0.5rem, 1.5vw, 1rem)",
           }}
         >
-          {icons.map((icon) => (
+          {icons.map((icon, idx) => (
             <div
-              key={icon.src}
+              key={idx}
               style={{
                 aspectRatio: "1",
                 display: "flex",
