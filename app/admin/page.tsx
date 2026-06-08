@@ -3,7 +3,7 @@
 /**
  * /admin — Main page editor.
  *
- * - Protected by a simple password gate (handled by AdminPageShell).
+ * - Protected by a simple password gate (handled by AdminSharedLayout).
  * - Visually identical to the main page.
  * - Every block is wrapped with <EditableBlock> which shows a red "Edit"
  *   button on hover and opens a slide-over editor panel.
