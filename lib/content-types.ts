@@ -162,6 +162,18 @@ export interface RegionsContent {
   regions: RegionItem[]
 }
 
+// ── Regions page (/regions) ───────────────────────────────────────────────────
+export interface RegionLinkItem {
+  label: string
+  slug: string
+}
+export interface RegionsPageContent {
+  heading: string
+  headingAccent: string
+  subtitle: string
+  regions: RegionLinkItem[]
+}
+
 // ── Vacancies page (/vakansii) ────────────────────────────────────────────────
 export interface VacancyDetailItem {
   id: string
@@ -269,7 +281,7 @@ export interface EquipmentListContent {
   icons: EquipmentIcon[]
 }
 
-// ── Medical exam (/chto-delat) ─────────────────────────────────────────────────
+// ── Medical exam (/chto-delat) ───────────────��─────────────────────────────────
 export interface MedicalExamItem {
   num: string
   text: string
@@ -369,6 +381,7 @@ export interface SiteContent {
 
   // ── Secondary pages ──────────────────────────────────────────────
   vacanciesPage: VacanciesPageContent
+  regionsPage: RegionsPageContent
   contractConditions: ContractConditionsContent
   federalBenefits: BenefitsListContent
   veteranBenefits: BenefitsListContent

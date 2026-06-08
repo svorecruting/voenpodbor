@@ -1,20 +1,18 @@
 "use client"
 
 import { useState } from "react"
+import { useSiteContent } from "@/lib/content-context"
 
 export function ContractFormBlock() {
+  const { content } = useSiteContent()
+  const data = content.contractForm
+  const questions = data.questions
+
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
   const [telegram, setTelegram] = useState("")
   const [agreed, setAgreed] = useState(true)
   const [submitted, setSubmitted] = useState(false)
-
-  const questions = [
-    "В какие войска вас могут взять?",
-    "Какие выплаты вам положены?",
-    "Что требуется перед подписанием контракта?",
-    "Сколько это займёт времени?",
-  ]
 
   const handleSubmit = () => {
     if (!agreed || !name || !phone) return
@@ -56,8 +54,12 @@ export function ContractFormBlock() {
                 marginBottom: "clamp(1.5rem, 3vw, 2.5rem)",
               }}
             >
-              Оставить заявку<br />
-              на службу по контракту
+              {data.heading.split("\n").map((line, i, arr) => (
+                <span key={i}>
+                  {line}
+                  {i < arr.length - 1 && <br />}
+                </span>
+              ))}
             </h2>
 
             <p
@@ -69,8 +71,12 @@ export function ContractFormBlock() {
                 lineHeight: 1.5,
               }}
             >
-              На консультации наш<br />
-              специалист ответит на вопросы:
+              {data.subtitle.split("\n").map((line, i, arr) => (
+                <span key={i}>
+                  {line}
+                  {i < arr.length - 1 && <br />}
+                </span>
+              ))}
             </p>
 
             <div
@@ -158,10 +164,10 @@ export function ContractFormBlock() {
                 marginBottom: "0.5rem",
               }}
             >
-              Заявка отправлена!
+              {data.successHeading}
             </p>
             <p style={{ color: "#aaa", fontFamily: "var(--font-inter), Inter, sans-serif" }}>
-              Наш специалист свяжется с вами в ближайшее время.
+              {data.successBody}
             </p>
           </div>
         ) : (
@@ -271,7 +277,7 @@ export function ContractFormBlock() {
                 onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#a93226")}
                 onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c0392b")}
               >
-                Получить консультацию
+                {data.submitLabel}
               </button>
             </div>
 
@@ -316,7 +322,7 @@ export function ContractFormBlock() {
               >
                 Я принимаю{" "}
                 <span style={{ textDecoration: "underline", color: "#ccc" }}>
-                  условия передачи информации
+                  {data.consentText}
                 </span>
               </span>
             </button>
