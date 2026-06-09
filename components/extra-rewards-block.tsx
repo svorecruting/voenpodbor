@@ -26,7 +26,7 @@ export function ExtraRewardsBlock() {
           }}
         >
           Дополнительные{" "}
-          <span style={{ color: "#c0392b" }}>вознаграждения</span>
+          <span style={{ color: "#4d675a" }}>вознаграждения</span>
         </h2>
 
         {/* 2 cols always on mobile, 4 from 600px */}

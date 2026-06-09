@@ -35,7 +35,7 @@ export function EditableBlock({ label, children, editor }: EditableBlockProps) {
         <div
           className="pointer-events-none absolute inset-0 z-20 transition-all duration-150 rounded"
           style={{
-            boxShadow: hovered ? "inset 0 0 0 2px #c0392b" : "inset 0 0 0 0px transparent",
+            boxShadow: hovered ? "inset 0 0 0 2px #4d675a" : "inset 0 0 0 0px transparent",
           }}
           aria-hidden
         />
@@ -44,7 +44,7 @@ export function EditableBlock({ label, children, editor }: EditableBlockProps) {
         {hovered && (
           <button
             onClick={() => setOpen(true)}
-            className="absolute top-3 right-3 z-30 flex items-center gap-1.5 bg-[#c0392b] text-white text-xs font-semibold px-3 py-1.5 rounded-md shadow-lg hover:bg-[#a93226] transition-colors"
+            className="absolute top-3 right-3 z-30 flex items-center gap-1.5 bg-[#4d675a] text-white text-xs font-semibold px-3 py-1.5 rounded-md shadow-lg hover:bg-[#3f5449] transition-colors"
           >
             <Pencil size={12} />
             Редактировать: {label}
@@ -69,7 +69,7 @@ export function EditableBlock({ label, children, editor }: EditableBlockProps) {
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gray-50 shrink-0">
               <h2 className="font-semibold text-[#1a1a1a] text-base">
-                Редактор: <span className="text-[#c0392b]">{label}</span>
+                Редактор: <span className="text-[#4d675a]">{label}</span>
               </h2>
               <button
                 onClick={() => setOpen(false)}

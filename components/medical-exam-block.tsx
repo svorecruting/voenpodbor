@@ -26,7 +26,7 @@ export function MedicalExamBlock() {
             lineHeight: 1.2,
           }}
         >
-          <span style={{ color: "#c0392b" }}>{headingRed}</span>{" "}
+          <span style={{ color: "#4d675a" }}>{headingRed}</span>{" "}
           <span style={{ color: "#1a1a1a" }}>{headingDark}</span>
         </h2>
 

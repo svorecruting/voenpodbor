@@ -14,13 +14,13 @@ export function AboutOrganizationBlock() {
           {/* Left */}
           <div className="flex-1 min-w-0">
             <h2 className="capture-heading text-foreground mb-5 leading-tight" style={{ fontSize: "clamp(1.6rem, 4vw, 2.6rem)", fontFamily: "'Capture it', sans-serif", fontWeight: 400 }}>
-              {headingBefore} <span style={{ color: "#c0392b" }}>{headingHighlight}</span>
+              {headingBefore} <span style={{ color: "#4d675a" }}>{headingHighlight}</span>
             </h2>
             <p className="text-[15px] text-gray-700 leading-relaxed mb-5">{about.body1}</p>
             <ul className="space-y-3 mb-5">
               {[about.bullet1, about.bullet2, about.bullet3].map((b, i) => (
                 <li key={i} className="flex items-start gap-2 text-[15px] text-gray-700 leading-relaxed">
-                  <span className="mt-1 shrink-0 text-base" style={{ color: "#c0392b" }}>◆</span>
+                  <span className="mt-1 shrink-0 text-base" style={{ color: "#4d675a" }}>◆</span>
                   <span>{b}</span>
                 </li>
               ))}
@@ -43,7 +43,7 @@ export function AboutOrganizationBlock() {
           <div className="flex flex-col sm:flex-row items-stretch divide-y sm:divide-y-0 sm:divide-x divide-gray-300">
             {stats.map((stat, i) => (
               <div key={i} className="flex-1 flex flex-col items-center justify-center text-center py-4 sm:py-0 px-4">
-                <span className="text-3xl font-bold mb-1" style={{ color: "#c0392b" }}>{stat.value}</span>
+                <span className="text-3xl font-bold mb-1" style={{ color: "#4d675a" }}>{stat.value}</span>
                 <span className="text-sm text-gray-500 leading-snug whitespace-pre-line">{stat.label}</span>
               </div>
             ))}

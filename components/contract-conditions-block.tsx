@@ -25,7 +25,7 @@ export function ContractConditionsBlock() {
             maxWidth: 800,
           }}
         >
-          <span style={{ color: "#c0392b" }}>{headingHighlight}</span>{" "}
+          <span style={{ color: "#4d675a" }}>{headingHighlight}</span>{" "}
           {headingRest}
         </h2>
 

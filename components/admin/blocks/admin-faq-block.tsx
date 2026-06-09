@@ -24,7 +24,7 @@ export function AdminFaqBlock() {
           aria-expanded={isOpen}
         >
           <span className="text-[#1a1a1a] text-[15px] leading-snug">{item.question}</span>
-          <span className="shrink-0 w-8 h-8 rounded-full border border-[#c5c7ca] flex items-center justify-center text-[#1a1a1a] group-hover:border-[#c0392b] group-hover:text-[#c0392b] transition-colors">
+          <span className="shrink-0 w-8 h-8 rounded-full border border-[#c5c7ca] flex items-center justify-center text-[#1a1a1a] group-hover:border-[#4d675a] group-hover:text-[#4d675a] transition-colors">
             {isOpen ? <Minus size={14} /> : <Plus size={14} />}
           </span>
         </button>
@@ -39,7 +39,7 @@ export function AdminFaqBlock() {
     <section className="bg-[#f0f2f5] py-14 px-6">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold text-[#1a1a1a] mb-1">
-          Отвечаем на часто задаваемые <span className="text-[#c0392b]">вопросы</span>
+          Отвечаем на часто задаваемые <span className="text-[#4d675a]">вопросы</span>
         </h2>
         <p className="text-[#888] text-sm mb-8">Нажмите по вопросу, чтобы получить на него ответ</p>
         <div className="grid grid-cols-2 gap-x-12 border-t border-[#d6d8db]">

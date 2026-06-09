@@ -11,7 +11,7 @@ export function AdminExtraRewardsBlock() {
     <section className="w-full bg-white py-12 px-4">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold text-foreground mb-10">
-          Дополнительные <span style={{ color: "#c0392b" }}>вознаграждения</span>
+          Дополнительные <span style={{ color: "#4d675a" }}>вознаграждения</span>
         </h2>
         <div className="grid grid-cols-4 gap-x-8 gap-y-10">
           {items.map((item, i) => (

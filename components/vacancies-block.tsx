@@ -24,7 +24,7 @@ export function VacanciesBlock() {
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >
-          <span style={{ color: "#c0392b" }}>
+          <span style={{ color: "#4d675a" }}>
             {v.heading.split(" ").slice(0, 1).join(" ")}
           </span>{" "}
           {v.heading.split(" ").slice(1).join(" ")}
@@ -81,12 +81,12 @@ export function VacanciesBlock() {
                     <span className="text-[#1e1e1e]" style={{ fontSize: "clamp(0.75rem, 2vw, 0.875rem)" }}>
                       {vacancy.name}
                       {vacancy.label && (
-                        <> <span style={{ color: "#c0392b" }} className="font-medium">({vacancy.label})</span></>
+                        <> <span style={{ color: "#4d675a" }} className="font-medium">({vacancy.label})</span></>
                       )}
                     </span>
                     <div className="flex items-center gap-1 shrink-0">
                       <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-                        <path d="M2 12L12 2M12 2H4M12 2V10" stroke="#c0392b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M2 12L12 2M12 2H4M12 2V10" stroke="#4d675a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                       <span className="text-gray-400" style={{ fontSize: "clamp(0.7rem, 1.8vw, 0.875rem)", whiteSpace: "nowrap" }}>подробнее</span>
                     </div>
@@ -98,7 +98,7 @@ export function VacanciesBlock() {
             <button
               className="text-white font-semibold rounded-xl hover:opacity-90 transition-opacity w-full"
               style={{
-                backgroundColor: "#c0392b",
+                backgroundColor: "#4d675a",
                 fontSize: "clamp(0.82rem, 2.5vw, 0.875rem)",
                 padding: "clamp(0.65rem, 2vw, 1rem) clamp(1rem, 3vw, 2rem)",
                 minHeight: 44,

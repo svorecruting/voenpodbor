@@ -56,7 +56,7 @@ export function RegionsBlock() {
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >
-          <span style={{ color: "#c0392b" }}>
+          <span style={{ color: "#4d675a" }}>
             {reg.heading.split(" ")[0]}
           </span>{" "}
           <span style={{ color: "#1a1a1a" }}>
@@ -102,7 +102,7 @@ export function RegionsBlock() {
                   {city.name}
                 </p>
                 <button
-                  className="self-start bg-[#c0392b] hover:bg-[#a93226] text-white font-medium rounded-md transition-colors"
+                  className="self-start bg-[#4d675a] hover:bg-[#3f5449] text-white font-medium rounded-md transition-colors"
                   style={{
                     padding: "clamp(0.35rem, 1.5vw, 0.5rem) clamp(0.65rem, 2vw, 1rem)",
                     fontSize: "clamp(0.72rem, 2vw, 0.875rem)",
@@ -132,7 +132,7 @@ export function RegionsBlock() {
 
         <div style={{ display: "flex", justifyContent: "center", marginTop: "clamp(1.25rem, 3vw, 3rem)" }}>
           <button
-            className="bg-[#c0392b] hover:bg-[#a93226] text-white font-bold rounded-xl transition-colors"
+            className="bg-[#4d675a] hover:bg-[#3f5449] text-white font-bold rounded-xl transition-colors"
             style={{
               padding: "clamp(0.65rem, 2vw, 1rem) clamp(2rem, 8vw, 5rem)",
               fontSize: "clamp(0.82rem, 2.5vw, 1rem)",

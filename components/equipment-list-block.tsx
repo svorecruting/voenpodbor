@@ -43,7 +43,7 @@ export function EquipmentListBlock() {
                     width: 22,
                     height: 22,
                     borderRadius: "50%",
-                    backgroundColor: "#c0392b",
+                    backgroundColor: "#4d675a",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -82,7 +82,7 @@ export function EquipmentListBlock() {
                       lineHeight: 1.5,
                     }}
                   >
-                    <span style={{ color: "#c0392b", marginTop: "0.25em", flexShrink: 0, fontSize: "0.55rem" }}>●</span>
+                    <span style={{ color: "#4d675a", marginTop: "0.25em", flexShrink: 0, fontSize: "0.55rem" }}>●</span>
                     {item}
                   </li>
                 ))}

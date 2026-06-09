@@ -41,13 +41,13 @@ export function PaymentsTabsBlock() {
                   background: "none",
                   border: "none",
                   borderBottom: isActive
-                    ? "2px solid #c0392b"
+                    ? "2px solid #4d675a"
                     : "2px solid #1a1a1a",
                   padding: "0 0 clamp(0.75rem, 1.5vw, 1rem) 0",
                   fontSize: "clamp(0.8125rem, 1.2vw, 1rem)",
                   fontFamily: "var(--font-sans)",
                   fontWeight: 400,
-                  color: isActive ? "#c0392b" : "var(--color-foreground)",
+                  color: isActive ? "#4d675a" : "var(--color-foreground)",
                   cursor: "pointer",
                   textAlign: "center",
                   transition: "color 0.2s",

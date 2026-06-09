@@ -11,7 +11,7 @@ export function AdminBonusesBlock() {
     <section className="w-full bg-white py-12">
       <div className="max-w-[1200px] mx-auto px-6">
         <h2 className="text-4xl font-bold text-foreground mb-10">
-          <span className="text-[#c0392b]">Премии</span> за выполненные задачи
+          <span className="text-[#4d675a]">Премии</span> за выполненные задачи
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
           {items.map((item, index) => (

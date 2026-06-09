@@ -25,7 +25,7 @@ export function RegionsPageBody() {
           className="capture-heading text-balance"
           style={{ fontSize: "clamp(1.6rem, 4.5vw, 2.6rem)", marginBottom: "0.5rem", fontFamily: "'Capture it', sans-serif", fontWeight: 400 }}
         >
-          <span style={{ color: "#c0392b" }}>{heading}</span>{" "}
+          <span style={{ color: "#4d675a" }}>{heading}</span>{" "}
           <span style={{ color: "#1a1a1a" }}>{headingAccent}</span>
         </h1>
         <p style={{ color: "#555", fontSize: "clamp(0.875rem, 2vw, 1rem)", marginBottom: "clamp(1.5rem, 3vw, 2.5rem)" }}>
@@ -64,7 +64,7 @@ export function RegionsPageBody() {
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  backgroundColor: "#c0392b",
+                  backgroundColor: "#4d675a",
                   flexShrink: 0,
                 }}
               />
