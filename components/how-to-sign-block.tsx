@@ -57,9 +57,11 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
           {/* Left */}
           <div>
             <h2
-              className="font-bold"
+              className="capture-heading"
               style={{
-                fontSize: "clamp(1.4rem, 2.8vw, 2rem)",
+                fontSize: "clamp(1.5rem, 3vw, 2.3rem)",
+                fontFamily: "'Capture it', sans-serif",
+                fontWeight: 400,
                 color: "#c0392b",
                 lineHeight: 1.25,
                 marginBottom: "clamp(1.25rem, 2.5vw, 2rem)",
