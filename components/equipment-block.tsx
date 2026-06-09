@@ -54,7 +54,7 @@ export function EquipmentBlock() {
               <h2
                 className="text-white capture-heading leading-tight text-balance"
                 style={{
-                  fontSize: "clamp(1.3rem, 4vw, 2.6rem)",
+                  fontSize: "clamp(1.3rem, 4vw, 2.6rem)", fontFamily: "\'CaptureIt\', sans-serif", fontWeight: 400,
                   marginBottom: "clamp(0.4rem, 1.5vw, 0.75rem)",
                 }}
               >

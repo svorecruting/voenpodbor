@@ -22,7 +22,7 @@ export function BonusesBlock() {
         <h2
           className="capture-heading text-foreground text-balance"
           style={{
-            fontSize: "clamp(1.4rem, 4.5vw, 2.8rem)",
+            fontSize: "clamp(1.4rem, 4.5vw, 2.8rem)", fontFamily: "\'CaptureIt\', sans-serif", fontWeight: 400,
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >
