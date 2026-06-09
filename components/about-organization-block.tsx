@@ -13,7 +13,7 @@ export function AboutOrganizationBlock() {
         <div className="flex flex-col lg:flex-row gap-10 items-start mb-10">
           {/* Left */}
           <div className="flex-1 min-w-0">
-            <h2 className="text-4xl font-bold text-foreground mb-5 leading-tight">
+            <h2 className="capture-heading text-foreground mb-5 leading-tight" style={{ fontSize: "clamp(1.6rem, 4vw, 2.6rem)", fontFamily: "'Capture it', sans-serif", fontWeight: 400 }}>
               {headingBefore} <span style={{ color: "#c0392b" }}>{headingHighlight}</span>
             </h2>
             <p className="text-[15px] text-gray-700 leading-relaxed mb-5">{about.body1}</p>

@@ -23,9 +23,11 @@ export function WhereToGoBlock() {
       >
         {/* Heading */}
         <h2
+          className="capture-heading"
           style={{
-            fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
-            fontWeight: 700,
+            fontFamily: "'Capture it', sans-serif",
+            fontSize: "clamp(1.6rem, 3.2vw, 2.4rem)",
+            fontWeight: 400,
             color: "var(--color-foreground)",
             marginBottom: "0.5rem",
             lineHeight: 1.2,

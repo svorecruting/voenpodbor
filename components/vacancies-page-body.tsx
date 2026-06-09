@@ -46,10 +46,11 @@ export function VacanciesPageBody() {
 
         {/* Heading */}
         <h1
+          className="capture-heading"
           style={{
-            fontFamily: "var(--font-manrope), Manrope, sans-serif",
-            fontWeight: 700,
-            fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
+            fontFamily: "'Capture it', sans-serif",
+            fontWeight: 400,
+            fontSize: "clamp(1.9rem, 4.5vw, 3rem)",
             color: "#1a1a1a",
             lineHeight: 1.15,
             marginBottom: "clamp(1.5rem, 3vw, 2.5rem)",

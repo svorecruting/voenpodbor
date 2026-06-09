@@ -28,9 +28,9 @@ export function DocumentsBlock() {
     >
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <h2
-          className="font-bold text-foreground text-balance"
+          className="capture-heading text-foreground text-balance"
           style={{
-            fontSize: "clamp(1.2rem, 4vw, 2rem)",
+            fontSize: "clamp(1.4rem, 4.5vw, 2.4rem)", fontFamily: "'Capture it', sans-serif", fontWeight: 400,
             marginBottom: "clamp(0.4rem, 1vw, 0.75rem)",
           }}
         >

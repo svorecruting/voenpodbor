@@ -193,10 +193,11 @@ export function CityAdvantagesBlock({ city, slug }: CityAdvantagesBlockProps) {
         {/* Left: text */}
         <div>
           <h2
+            className="capture-heading"
             style={{
-              fontFamily: "var(--font-manrope), Manrope, sans-serif",
-              fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
-              fontWeight: 700,
+              fontFamily: "'Capture it', sans-serif",
+              fontSize: "clamp(1.6rem, 3.5vw, 2.5rem)",
+              fontWeight: 400,
               color: "#fff",
               lineHeight: 1.25,
               marginBottom: "clamp(1.25rem, 2.5vw, 2rem)",

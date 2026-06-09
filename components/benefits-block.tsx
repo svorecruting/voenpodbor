@@ -39,9 +39,9 @@ export function BenefitsBlock() {
     >
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <h2
-          className="font-bold leading-tight text-balance"
+          className="capture-heading leading-tight text-balance"
           style={{
-            fontSize: "clamp(1.2rem, 4vw, 2rem)",
+            fontSize: "clamp(1.4rem, 4.5vw, 2.4rem)", fontFamily: "'Capture it', sans-serif", fontWeight: 400,
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >

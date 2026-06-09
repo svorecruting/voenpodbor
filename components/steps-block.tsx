@@ -41,8 +41,8 @@ export function StepsBlock() {
         }}
       >
         <h2
-          className="font-bold text-balance"
-          style={{ color: "#1e1e1e", fontSize: "clamp(1.2rem, 4vw, 2rem)", marginBottom: "0.4rem" }}
+          className="capture-heading text-balance"
+          style={{ color: "#1e1e1e", fontFamily: "'Capture it', sans-serif", fontWeight: 400, fontSize: "clamp(1.4rem, 4.5vw, 2.4rem)", marginBottom: "0.4rem" }}
         >
           <span style={{ color: "#c0392b" }}>
             {st.heading.split(" ")[0]}
