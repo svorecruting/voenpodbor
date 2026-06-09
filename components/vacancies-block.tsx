@@ -18,9 +18,9 @@ export function VacanciesBlock() {
     >
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <h2
-          className="text-white font-bold leading-tight text-balance"
+          className="text-white capture-heading leading-tight text-balance"
           style={{
-            fontSize: "clamp(1.2rem, 4vw, 2rem)",
+            fontSize: "clamp(1.4rem, 4.5vw, 2.4rem)",
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >

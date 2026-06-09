@@ -19,9 +19,9 @@ export function ExtraRewardsBlock() {
     >
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <h2
-          className="font-bold text-foreground text-balance"
+          className="capture-heading text-foreground text-balance"
           style={{
-            fontSize: "clamp(1.2rem, 4vw, 2rem)",
+            fontSize: "clamp(1.4rem, 4.5vw, 2.4rem)",
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >

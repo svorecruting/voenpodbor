@@ -50,9 +50,9 @@ export function QuizBlock() {
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
         <h2
-          className="font-bold text-gray-900 text-balance"
+          className="capture-heading text-gray-900 text-balance"
           style={{
-            fontSize: "clamp(1.3rem, 3vw, 2rem)",
+            fontSize: "clamp(1.5rem, 3.5vw, 2.4rem)",
             marginBottom: "clamp(1.25rem, 3vw, 2rem)",
           }}
         >

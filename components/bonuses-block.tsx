@@ -20,9 +20,9 @@ export function BonusesBlock() {
         }}
       >
         <h2
-          className="font-bold text-foreground text-balance"
+          className="capture-heading text-foreground text-balance"
           style={{
-            fontSize: "clamp(1.2rem, 4vw, 2.5rem)",
+            fontSize: "clamp(1.4rem, 4.5vw, 2.8rem)",
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >

@@ -17,9 +17,9 @@ export function FederalBenefitsBlock() {
       >
         {/* Title */}
         <h2
+          className="capture-heading"
           style={{
-            fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
-            fontWeight: 700,
+            fontSize: "clamp(1.6rem, 3.5vw, 2.6rem)",
             lineHeight: 1.2,
             marginBottom: "clamp(2rem, 4vw, 3rem)",
             color: "var(--color-foreground)",

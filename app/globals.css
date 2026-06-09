@@ -136,6 +136,14 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@layer utilities {
+  .capture-heading {
+    font-family: 'CaptureIt', sans-serif !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.01em;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
