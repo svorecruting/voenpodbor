@@ -45,7 +45,7 @@ export function BenefitsBlock() {
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >
-          <span style={{ color: "#c0392b" }}>Льготы участникам СВО и гарантии</span>{" "}
+          <span style={{ color: "#4d675a" }}>Льготы участникам СВО и гарантии</span>{" "}
           <span className="text-foreground">от государства</span>
         </h2>
 
@@ -61,12 +61,12 @@ export function BenefitsBlock() {
                 paddingTop: "0.5rem",
                 fontSize: "clamp(0.72rem, 2.5vw, 0.875rem)",
                 fontWeight: "normal",
-                color: activeTab === i ? "#c0392b" : "#1a1a1a",
+                color: activeTab === i ? "#4d675a" : "#1a1a1a",
                 transition: "color 0.2s, border-color 0.2s",
                 minHeight: 44,
                 background: "none",
                 border: "none",
-                borderBottom: activeTab === i ? "2px solid #c0392b" : "2px solid #d0d0d0",
+                borderBottom: activeTab === i ? "2px solid #4d675a" : "2px solid #d0d0d0",
                 cursor: "pointer",
                 textAlign: "center",
               }}
@@ -91,7 +91,7 @@ export function BenefitsBlock() {
                 className="inline-flex items-center justify-center font-bold"
                 style={{
                   backgroundColor: "#1e1e1e",
-                  color: "#c0392b",
+                  color: "#4d675a",
                   borderRadius: "4px",
                   width: "clamp(26px, 5vw, 36px)",
                   height: "clamp(26px, 5vw, 36px)",

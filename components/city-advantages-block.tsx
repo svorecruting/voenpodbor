@@ -203,7 +203,7 @@ export function CityAdvantagesBlock({ city, slug }: CityAdvantagesBlockProps) {
               marginBottom: "clamp(1.25rem, 2.5vw, 2rem)",
             }}
           >
-            <span style={{ color: "#c0392b" }}>Преимущества</span>{" "}
+            <span style={{ color: "#4d675a" }}>Преимущества</span>{" "}
             подписания контракта в {cityPrep}:
           </h2>
 

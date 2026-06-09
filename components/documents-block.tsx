@@ -37,7 +37,7 @@ export function DocumentsBlock() {
           {docs.heading.includes("документы") ? (
             <>
               {docs.heading.split("документы")[0]}
-              <span style={{ color: "#c0392b" }}>документы</span>
+              <span style={{ color: "#4d675a" }}>документы</span>
               {docs.heading.split("документы")[1]}
             </>
           ) : docs.heading}

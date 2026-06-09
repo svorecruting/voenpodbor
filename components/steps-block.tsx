@@ -44,7 +44,7 @@ export function StepsBlock() {
           className="capture-heading text-balance"
           style={{ color: "#1e1e1e", fontFamily: "'Capture it', sans-serif", fontWeight: 400, fontSize: "clamp(1.4rem, 4.5vw, 2.4rem)", marginBottom: "0.4rem" }}
         >
-          <span style={{ color: "#c0392b" }}>
+          <span style={{ color: "#4d675a" }}>
             {st.heading.split(" ")[0]}
           </span>{" "}
           {st.heading.split(" ").slice(1).join(" ")}
@@ -69,9 +69,9 @@ export function StepsBlock() {
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: "clamp(0.75rem,2vw,1rem)" }}>
                 {STEP_ICONS[idx % STEP_ICONS.length]}
-                <span className="font-bold" style={{ color: "#c0392b", fontSize: "clamp(1rem, 3vw, 1.5rem)" }}>{step.num}</span>
+                <span className="font-bold" style={{ color: "#4d675a", fontSize: "clamp(1rem, 3vw, 1.5rem)" }}>{step.num}</span>
               </div>
-              <p className="font-bold" style={{ color: "#c0392b", fontSize: "clamp(0.82rem, 2.5vw, 0.9375rem)", marginBottom: "0.375rem" }}>
+              <p className="font-bold" style={{ color: "#4d675a", fontSize: "clamp(0.82rem, 2.5vw, 0.9375rem)", marginBottom: "0.375rem" }}>
                 {step.title}
               </p>
               <p className="leading-relaxed" style={{ color: "#555", fontSize: "clamp(0.75rem, 2vw, 0.875rem)" }}>

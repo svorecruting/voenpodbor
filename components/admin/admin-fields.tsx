@@ -20,7 +20,7 @@ interface TextFieldProps {
 
 export function AdminTextField({ label, value, onChange, multiline = false, rows = 3 }: TextFieldProps) {
   const baseClass =
-    "w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#c0392b]/40 focus:border-[#c0392b] transition resize-none"
+    "w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#4d675a]/40 focus:border-[#4d675a] transition resize-none"
 
   return (
     <div className="flex flex-col gap-1">
@@ -109,13 +109,13 @@ export function AdminImageField({ label, src, onChange }: ImageFieldProps) {
           type="button"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="self-start text-xs font-medium text-[#c0392b] border border-[#c0392b] rounded-md px-3 py-1.5 hover:bg-[#c0392b]/5 transition-colors disabled:opacity-50"
+          className="self-start text-xs font-medium text-[#4d675a] border border-[#4d675a] rounded-md px-3 py-1.5 hover:bg-[#4d675a]/5 transition-colors disabled:opacity-50"
         >
           {uploading ? "Загрузка…" : "Загрузить изображение"}
         </button>
         {src && <span className="text-[11px] text-gray-400 truncate max-w-[160px]">{src}</span>}
       </div>
-      {error && <span className="text-[11px] text-[#c0392b]">{error}</span>}
+      {error && <span className="text-[11px] text-[#4d675a]">{error}</span>}
     </div>
   )
 }

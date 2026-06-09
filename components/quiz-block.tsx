@@ -59,7 +59,7 @@ export function QuizBlock() {
           {headingParts ? (
             <>
               {headingParts[1]}
-              <span style={{ color: "#c0392b" }}>{headingParts[2]}</span>
+              <span style={{ color: "#4d675a" }}>{headingParts[2]}</span>
               {headingParts[3]}
             </>
           ) : quiz.heading}
@@ -112,7 +112,7 @@ export function QuizBlock() {
           <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
             {/* Progress */}
             <div className="w-full" style={{ height: 6, backgroundColor: "#f0d0cf" }}>
-              <div className="h-full transition-all duration-300" style={{ width: `${progress}%`, backgroundColor: "#c0392b" }} />
+              <div className="h-full transition-all duration-300" style={{ width: `${progress}%`, backgroundColor: "#4d675a" }} />
             </div>
 
             <div
@@ -141,14 +141,14 @@ export function QuizBlock() {
                             style={{
                               padding: "clamp(0.6rem, 1.2vw, 0.875rem) clamp(0.75rem, 1.5vw, 1rem)",
                               backgroundColor: selected ? "#fdf0ef" : "#f5f5f7",
-                              border: selected ? "1.5px solid #c0392b" : "1.5px solid transparent",
+                              border: selected ? "1.5px solid #4d675a" : "1.5px solid transparent",
                               color: "#222",
                               gridColumn: isFullWidth ? "1 / -1" : undefined,
                               minHeight: 44,
                             }}
                           >
-                            <span className="flex-shrink-0 rounded-full flex items-center justify-center" style={{ width: 20, height: 20, border: "2px solid #c0392b", backgroundColor: "transparent" }}>
-                              {selected && <span className="rounded-full" style={{ width: 10, height: 10, backgroundColor: "#c0392b" }} />}
+                            <span className="flex-shrink-0 rounded-full flex items-center justify-center" style={{ width: 20, height: 20, border: "2px solid #4d675a", backgroundColor: "transparent" }}>
+                              {selected && <span className="rounded-full" style={{ width: 10, height: 10, backgroundColor: "#4d675a" }} />}
                             </span>
                             {option}
                           </button>
@@ -182,8 +182,8 @@ export function QuizBlock() {
                         onChange={(e) => setSliderValue(Number(e.target.value))}
                         className="w-full appearance-none h-0.5 rounded-full outline-none cursor-pointer"
                         style={{
-                          background: `linear-gradient(to right, #c0392b 0%, #c0392b ${((sliderValue - (current.min ?? 18)) / ((current.max ?? 64) - (current.min ?? 18))) * 100}%, #e0e0e0 ${((sliderValue - (current.min ?? 18)) / ((current.max ?? 64) - (current.min ?? 18))) * 100}%, #e0e0e0 100%)`,
-                          accentColor: "#c0392b",
+                          background: `linear-gradient(to right, #4d675a 0%, #4d675a ${((sliderValue - (current.min ?? 18)) / ((current.max ?? 64) - (current.min ?? 18))) * 100}%, #e0e0e0 ${((sliderValue - (current.min ?? 18)) / ((current.max ?? 64) - (current.min ?? 18))) * 100}%, #e0e0e0 100%)`,
+                          accentColor: "#4d675a",
                         }}
                       />
                       <div className="flex justify-between text-gray-500" style={{ fontSize: "clamp(0.72rem, 1vw, 0.875rem)" }}>
@@ -208,12 +208,12 @@ export function QuizBlock() {
                             style={{
                               padding: "clamp(0.6rem, 1.2vw, 0.875rem) clamp(0.75rem, 1.5vw, 1rem)",
                               backgroundColor: "#f5f5f7",
-                              border: selected ? "1.5px solid #c0392b" : "1.5px solid transparent",
+                              border: selected ? "1.5px solid #4d675a" : "1.5px solid transparent",
                               color: "#222",
                               minHeight: 44,
                             }}
                           >
-                            <span className="flex-shrink-0 rounded flex items-center justify-center" style={{ width: 18, height: 18, border: "2px solid #c0392b", backgroundColor: selected ? "#c0392b" : "transparent" }}>
+                            <span className="flex-shrink-0 rounded flex items-center justify-center" style={{ width: 18, height: 18, border: "2px solid #4d675a", backgroundColor: selected ? "#4d675a" : "transparent" }}>
                               {selected && <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                             </span>
                             {option}
@@ -228,7 +228,7 @@ export function QuizBlock() {
                 {current.type === "contact" && (
                   submitted ? (
                     <div className="flex flex-col items-center justify-center h-full py-12">
-                      <div className="text-4xl mb-4" style={{ color: "#c0392b" }}>&#10003;</div>
+                      <div className="text-4xl mb-4" style={{ color: "#4d675a" }}>&#10003;</div>
                       <h3 className="font-bold text-gray-900 mb-2" style={{ fontSize: "clamp(1.1rem, 2vw, 1.5rem)" }}>{quiz.successHeading}</h3>
                       <p className="text-gray-500" style={{ fontSize: "clamp(0.78rem, 1.1vw, 0.875rem)" }}>{quiz.successBody}</p>
                     </div>
@@ -239,7 +239,7 @@ export function QuizBlock() {
                       <p className="text-gray-700" style={{ fontSize: "clamp(0.72rem, 1vw, 0.875rem)", marginBottom: "0.5rem" }}>Удобный способ для связи</p>
                       <div className="flex items-center justify-between rounded-xl cursor-pointer" style={{ backgroundColor: "#f5f5f7", border: "1.5px solid #e0e0e0", padding: "clamp(0.6rem, 1.2vw, 0.875rem) clamp(0.75rem, 1.5vw, 1rem)", marginBottom: "clamp(0.5rem, 1vw, 1rem)" }}>
                         <span className="text-gray-800" style={{ fontSize: "clamp(0.78rem, 1.1vw, 0.875rem)" }}>{contactMethod}</span>
-                        <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 6L11 1" stroke="#c0392b" strokeWidth="2" strokeLinecap="round"/></svg>
+                        <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 6L11 1" stroke="#4d675a" strokeWidth="2" strokeLinecap="round"/></svg>
                       </div>
                       <input
                         type="text" placeholder="Ваше имя" value={name} onChange={(e) => setName(e.target.value)}
@@ -252,7 +252,7 @@ export function QuizBlock() {
                         <input type="tel" placeholder="+7 (000) 000-00-00" value={phone} onChange={(e) => setPhone(e.target.value)} className="flex-1 outline-none bg-transparent text-gray-800" style={{ fontSize: "clamp(0.78rem, 1.1vw, 0.875rem)" }} />
                       </div>
                       <button onClick={() => setAgreed(!agreed)} className="flex items-center gap-3 text-gray-700" style={{ fontSize: "clamp(0.72rem, 1vw, 0.875rem)" }}>
-                        <span className="flex-shrink-0 rounded flex items-center justify-center" style={{ width: 18, height: 18, border: "2px solid #c0392b", backgroundColor: agreed ? "#c0392b" : "transparent" }}>
+                        <span className="flex-shrink-0 rounded flex items-center justify-center" style={{ width: 18, height: 18, border: "2px solid #4d675a", backgroundColor: agreed ? "#4d675a" : "transparent" }}>
                           {agreed && <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                         </span>
                         <span>Я принимаю <span className="underline cursor-pointer">условия передачи информации</span></span>
@@ -270,7 +270,7 @@ export function QuizBlock() {
                     <button
                       onClick={handlePrev} disabled={step === 0}
                       className="flex items-center justify-center rounded-xl transition-all"
-                      style={{ width: 44, height: 44, border: "1.5px solid #e0e0e0", backgroundColor: step === 0 ? "#f5f5f7" : "#fff", color: step === 0 ? "#bbb" : "#c0392b" }}
+                      style={{ width: 44, height: 44, border: "1.5px solid #e0e0e0", backgroundColor: step === 0 ? "#f5f5f7" : "#fff", color: step === 0 ? "#bbb" : "#4d675a" }}
                     >
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                     </button>
@@ -278,7 +278,7 @@ export function QuizBlock() {
                       onClick={current.type === "contact" ? () => setSubmitted(true) : handleNext}
                       className="flex items-center gap-2 rounded-xl font-bold text-white transition-all"
                       style={{
-                        backgroundColor: "#c0392b",
+                        backgroundColor: "#4d675a",
                         height: 44,
                         padding: "0 clamp(0.75rem, 2vw, 1.25rem)",
                         fontSize: "clamp(0.72rem, 1vw, 0.875rem)",
@@ -296,8 +296,8 @@ export function QuizBlock() {
       </div>
 
       <style>{`
-        input[type='range']::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:#c0392b; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.18); }
-        input[type='range']::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:#c0392b; cursor:pointer; border:none; }
+        input[type='range']::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:#4d675a; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.18); }
+        input[type='range']::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:#4d675a; cursor:pointer; border:none; }
         @media (max-width: 500px) { .quiz-sidebar { display: none !important; } }
       `}</style>
     </section>

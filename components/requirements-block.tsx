@@ -55,7 +55,7 @@ export function RequirementsBlock() {
                 marginBottom: "clamp(1rem, 3vw, 2rem)",
               }}
             >
-              <span style={{ color: "#c0392b" }}>{redPart}</span>
+              <span style={{ color: "#4d675a" }}>{redPart}</span>
               <span style={{ color: "#111" }}>{blackPart}</span>
             </h2>
 
@@ -84,7 +84,7 @@ export function RequirementsBlock() {
             <button
               className="w-full text-white font-bold uppercase tracking-widest rounded-lg hover:opacity-90 transition-opacity"
               style={{
-                background: "#b03025",
+                background: "#4d675a",
                 padding: "clamp(0.65rem, 2vw, 1.25rem)",
                 fontSize: "clamp(0.72rem, 2vw, 0.875rem)",
                 letterSpacing: "0.1em",
@@ -117,7 +117,7 @@ export function RequirementsBlock() {
                 <span
                   className="absolute text-white font-bold rounded-full"
                   style={{
-                    background: "#c0392b",
+                    background: "#4d675a",
                     top: "clamp(0.75rem, 1.5vw, 1.25rem)",
                     right: "clamp(0.75rem, 1.5vw, 1.25rem)",
                     fontSize: "clamp(0.62rem, 1.5vw, 0.75rem)",

@@ -155,7 +155,7 @@ export function SiteHeader() {
             style={{ fontSize: "clamp(0.65rem, 1.1vw, 0.8rem)" }}
           >
             {hdr.logoSubtitle.replace("СВО", "")}
-            <span className="text-[#c0392b]">СВО</span>
+            <span className="text-[#4d675a]">СВО</span>
           </span>
         </a>
 
@@ -180,7 +180,7 @@ export function SiteHeader() {
                 <div key={item.label} className="relative" ref={aboutDropdownRef}>
                   <button
                     onClick={() => setAboutOpen((v) => !v)}
-                    className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                    className="flex items-center text-[#1a1a1a] hover:text-[#4d675a] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                     style={{
                       gap: "2px",
                       padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
@@ -207,7 +207,7 @@ export function SiteHeader() {
                           key={link.href}
                           href={link.href}
                           onClick={() => setAboutOpen(false)}
-                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 transition-colors"
                           style={{ textDecoration: "none", whiteSpace: "nowrap", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                         >
                           {link.label}
@@ -223,7 +223,7 @@ export function SiteHeader() {
                 <div key={item.label} className="relative" ref={infoDropdownRef}>
                   <button
                     onClick={() => setInfoOpen((v) => !v)}
-                    className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                    className="flex items-center text-[#1a1a1a] hover:text-[#4d675a] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                     style={{
                       gap: "2px",
                       padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
@@ -250,7 +250,7 @@ export function SiteHeader() {
                           key={link.href}
                           href={link.href}
                           onClick={() => setInfoOpen(false)}
-                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 transition-colors"
                           style={{ textDecoration: "none", whiteSpace: "nowrap", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                         >
                           {link.label}
@@ -266,7 +266,7 @@ export function SiteHeader() {
                 <div key={item.label} className="relative" ref={regionsDropdownRef}>
                   <button
                     onClick={() => setRegionsOpen((v) => !v)}
-                    className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                    className="flex items-center text-[#1a1a1a] hover:text-[#4d675a] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                     style={{
                       gap: "2px",
                       padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
@@ -293,7 +293,7 @@ export function SiteHeader() {
                           key={link.href}
                           href={link.href}
                           onClick={() => setRegionsOpen(false)}
-                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 transition-colors"
                           style={{ textDecoration: "none", whiteSpace: "nowrap", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                         >
                           {link.label}
@@ -309,7 +309,7 @@ export function SiteHeader() {
                 <div key={item.label} className="relative" ref={dropdownRef}>
                   <button
                     onClick={() => { router.push("/vakansii"); setVacanciesOpen((v) => !v) }}
-                    className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                    className="flex items-center text-[#1a1a1a] hover:text-[#4d675a] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                     style={{
                       gap: "2px",
                       padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
@@ -336,7 +336,7 @@ export function SiteHeader() {
                           key={link.href}
                           href={link.href}
                           onClick={() => setVacanciesOpen(false)}
-                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 transition-colors"
+                          className="block px-4 py-2.5 text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 transition-colors"
                           style={{ textDecoration: "none", whiteSpace: "nowrap", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                         >
                           {link.label}
@@ -356,7 +356,7 @@ export function SiteHeader() {
                 <a
                   key={item.label}
                   href={NAV_HREFS[item.label]}
-                  className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                  className="flex items-center text-[#1a1a1a] hover:text-[#4d675a] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                   style={{
                     gap: "2px",
                     padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
@@ -372,7 +372,7 @@ export function SiteHeader() {
             return (
               <button
                 key={item.label}
-                className="flex items-center text-[#1a1a1a] hover:text-[#c0392b] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
+                className="flex items-center text-[#1a1a1a] hover:text-[#4d675a] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                 style={{
                   gap: "2px",
                   padding: "clamp(0.3rem, 0.8vw, 0.5rem) clamp(0.4rem, 0.8vw, 0.75rem)",
@@ -406,9 +406,9 @@ export function SiteHeader() {
               gap: "0.4rem",
               padding: "0.35rem 0.75rem",
               borderRadius: 8,
-              border: "1.5px solid #c0392b",
+              border: "1.5px solid #4d675a",
               backgroundColor: "transparent",
-              color: "#c0392b",
+              color: "#4d675a",
               fontSize: "clamp(0.7rem, 1vw, 0.82rem)",
               fontWeight: 600,
               whiteSpace: "nowrap",
@@ -429,7 +429,7 @@ export function SiteHeader() {
               width: 36,
               height: 36,
               borderRadius: 8,
-              border: "1.5px solid #c0392b",
+              border: "1.5px solid #4d675a",
               backgroundColor: "transparent",
               flexShrink: 0,
             }}
@@ -458,14 +458,14 @@ export function SiteHeader() {
               height: 36,
               borderRadius: 8,
               backgroundColor: "transparent",
-              border: "1.5px solid #c0392b",
+              border: "1.5px solid #4d675a",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               flexShrink: 0,
             }}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#c0392b">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#4d675a">
               <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
             </svg>
           </a>
@@ -479,7 +479,7 @@ export function SiteHeader() {
               height: 36,
               borderRadius: 8,
               backgroundColor: "transparent",
-              border: "1.5px solid #c0392b",
+              border: "1.5px solid #4d675a",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -530,7 +530,7 @@ export function SiteHeader() {
                   <div key={item.label}>
                     <button
                       onClick={() => setMobileAboutOpen((v) => !v)}
-                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
+                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors text-left"
                       style={{ minHeight: 44 }}
                     >
                       {item.label}
@@ -547,7 +547,7 @@ export function SiteHeader() {
                             key={link.href}
                             href={link.href}
                             onClick={() => { setMobileOpen(false); setMobileAboutOpen(false) }}
-                            className="block px-3 py-2.5 text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            className="block px-3 py-2.5 text-[#444] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors"
                             style={{ textDecoration: "none", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                           >
                             {link.label}
@@ -563,7 +563,7 @@ export function SiteHeader() {
                   <div key={item.label}>
                     <button
                       onClick={() => setMobileInfoOpen((v) => !v)}
-                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
+                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors text-left"
                       style={{ minHeight: 44 }}
                     >
                       {item.label}
@@ -580,7 +580,7 @@ export function SiteHeader() {
                             key={link.href}
                             href={link.href}
                             onClick={() => { setMobileOpen(false); setMobileInfoOpen(false) }}
-                            className="block px-3 py-2.5 text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            className="block px-3 py-2.5 text-[#444] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors"
                             style={{ textDecoration: "none", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                           >
                             {link.label}
@@ -596,7 +596,7 @@ export function SiteHeader() {
                   <div key={item.label}>
                     <button
                       onClick={() => setMobileRegionsOpen((v) => !v)}
-                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
+                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors text-left"
                       style={{ minHeight: 44 }}
                     >
                       {item.label}
@@ -613,7 +613,7 @@ export function SiteHeader() {
                             key={link.href}
                             href={link.href}
                             onClick={() => { setMobileOpen(false); setMobileRegionsOpen(false) }}
-                            className="block px-3 py-2.5 text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            className="block px-3 py-2.5 text-[#444] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors"
                             style={{ textDecoration: "none", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                           >
                             {link.label}
@@ -629,7 +629,7 @@ export function SiteHeader() {
                   <div key={item.label}>
                     <button
                       onClick={() => { router.push("/vakansii"); setMobileVacanciesOpen((v) => !v) }}
-                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
+                      className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors text-left"
                       style={{ minHeight: 44 }}
                     >
                       {item.label}
@@ -646,7 +646,7 @@ export function SiteHeader() {
                             key={link.href}
                             href={link.href}
                             onClick={() => { setMobileOpen(false); setMobileVacanciesOpen(false) }}
-                            className="block px-3 py-2.5 text-[#444] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                            className="block px-3 py-2.5 text-[#444] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors"
                             style={{ textDecoration: "none", fontSize: "clamp(0.7rem, 1.1vw, 0.875rem)" }}
                           >
                             {link.label}
@@ -667,7 +667,7 @@ export function SiteHeader() {
                     key={item.label}
                     href={MOBILE_NAV_HREFS[item.label]}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors"
+                    className="flex items-center w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors"
                     style={{ minHeight: 44, textDecoration: "none" }}
                   >
                     {item.label}
@@ -677,7 +677,7 @@ export function SiteHeader() {
               return (
                 <button
                   key={item.label}
-                  className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#c0392b] hover:bg-gray-50 rounded-md transition-colors text-left"
+                  className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors text-left"
                   style={{ minHeight: 44 }}
                 >
                   {item.label}

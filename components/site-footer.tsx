@@ -35,13 +35,13 @@ export function SiteFooter() {
   ]
 
   const ColHeading = ({ label }: { label: string }) => (
-    <p className="font-semibold" style={{ color: "#c0392b", fontSize: "clamp(0.8rem, 2.5vw, 1rem)", marginBottom: "0.5rem" }}>
+    <p className="font-semibold" style={{ color: "#4d675a", fontSize: "clamp(0.8rem, 2.5vw, 1rem)", marginBottom: "0.5rem" }}>
       {label}
     </p>
   )
 
   const NavLink = ({ label, href = "#" }: { label: string; href?: string }) => (
-    <a href={href} className="text-[#1a1a1a] hover:text-[#c0392b] transition-colors leading-snug" style={{ fontSize: "clamp(0.72rem, 2vw, 0.875rem)", textDecoration: "none" }}>
+    <a href={href} className="text-[#1a1a1a] hover:text-[#4d675a] transition-colors leading-snug" style={{ fontSize: "clamp(0.72rem, 2vw, 0.875rem)", textDecoration: "none" }}>
       {label}
     </a>
   )
@@ -65,13 +65,13 @@ export function SiteFooter() {
               <text x="50%" y="54%" dominantBaseline="middle" textAnchor="middle" fill="white" fontSize="22" fontWeight="bold" fontFamily="Arial">Z</text>
             </svg>
             <span className="font-bold uppercase tracking-wide text-[#1a1a1a]" style={{ fontSize: "clamp(0.65rem, 2vw, 0.875rem)", lineHeight: 1.3 }}>
-              КОНТРАКТ НА <span style={{ color: "#c0392b" }}>СВО</span>
+              КОНТРАКТ НА <span style={{ color: "#4d675a" }}>СВО</span>
             </span>
           </div>
 
           <nav className="footer-legal" style={{ display: "flex", flexDirection: "column", gap: "0.4rem", marginBottom: "clamp(0.5rem, 1.5vw, 1rem)" }}>
             {["Политика конфиденциальности", "Пользовательское соглашение", "Политика в отношении обработки персональных данных", "Отказ от ответственности"].map((link) => (
-              <a key={link} href="#" className="text-[#1a1a1a] underline underline-offset-2 hover:text-[#c0392b] transition-colors leading-snug" style={{ fontSize: "clamp(0.65rem, 1.8vw, 0.8125rem)" }}>
+              <a key={link} href="#" className="text-[#1a1a1a] underline underline-offset-2 hover:text-[#4d675a] transition-colors leading-snug" style={{ fontSize: "clamp(0.65rem, 1.8vw, 0.8125rem)" }}>
                 {link}
               </a>
             ))}

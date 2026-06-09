@@ -28,7 +28,7 @@ import type {
 import { AdminImageField, AdminSection, AdminTextField } from "./admin-fields"
 
 const addBtnCls =
-  "text-xs font-medium text-[#c0392b] border border-[#c0392b] rounded-md px-3 py-1.5 hover:bg-[#c0392b]/5 transition-colors"
+  "text-xs font-medium text-[#4d675a] border border-[#4d675a] rounded-md px-3 py-1.5 hover:bg-[#4d675a]/5 transition-colors"
 const removeBtnCls = "text-xs text-red-500 hover:text-red-700 transition-colors"
 const rowCls = "space-y-1 border-l-2 border-gray-100 pl-3"
 

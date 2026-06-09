@@ -297,7 +297,7 @@ export function VacanciesEditor() {
       ))}
       <button
         onClick={addVacancy}
-        className="text-xs font-medium text-[#c0392b] border border-[#c0392b] rounded-md px-3 py-1.5 hover:bg-[#c0392b]/5 transition-colors"
+        className="text-xs font-medium text-[#4d675a] border border-[#4d675a] rounded-md px-3 py-1.5 hover:bg-[#4d675a]/5 transition-colors"
       >
         + Добавить вакансию
       </button>
@@ -417,7 +417,7 @@ export function EquipmentEditor() {
       ))}
       <button
         onClick={addItem}
-        className="text-xs font-medium text-[#c0392b] border border-[#c0392b] rounded-md px-3 py-1.5 hover:bg-[#c0392b]/5 transition-colors"
+        className="text-xs font-medium text-[#4d675a] border border-[#4d675a] rounded-md px-3 py-1.5 hover:bg-[#4d675a]/5 transition-colors"
       >
         + Добавить позицию
       </button>
@@ -466,7 +466,7 @@ export function RequirementsEditor() {
       ))}
       <button
         onClick={addCard}
-        className="text-xs font-medium text-[#c0392b] border border-[#c0392b] rounded-md px-3 py-1.5 hover:bg-[#c0392b]/5 transition-colors"
+        className="text-xs font-medium text-[#4d675a] border border-[#4d675a] rounded-md px-3 py-1.5 hover:bg-[#4d675a]/5 transition-colors"
       >
         + Добавить карточку
       </button>
@@ -554,7 +554,7 @@ export function DocumentsEditor() {
       ))}
       <button
         onClick={addDoc}
-        className="text-xs font-medium text-[#c0392b] border border-[#c0392b] rounded-md px-3 py-1.5 hover:bg-[#c0392b]/5 transition-colors"
+        className="text-xs font-medium text-[#4d675a] border border-[#4d675a] rounded-md px-3 py-1.5 hover:bg-[#4d675a]/5 transition-colors"
       >
         + Добавить документ
       </button>
@@ -608,7 +608,7 @@ export function RegionsEditor() {
       ))}
       <button
         onClick={addRegion}
-        className="text-xs font-medium text-[#c0392b] border border-[#c0392b] rounded-md px-3 py-1.5 hover:bg-[#c0392b]/5 transition-colors"
+        className="text-xs font-medium text-[#4d675a] border border-[#4d675a] rounded-md px-3 py-1.5 hover:bg-[#4d675a]/5 transition-colors"
       >
         + Добавить регион
       </button>

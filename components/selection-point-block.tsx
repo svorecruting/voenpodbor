@@ -258,7 +258,7 @@ export function SelectionPointBlock({
                   width: 44,
                   height: 44,
                   borderRadius: "50%",
-                  backgroundColor: "#c0392b",
+                  backgroundColor: "#4d675a",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -306,7 +306,7 @@ export function SelectionPointBlock({
                 gap: "0.5rem",
                 padding: "0.875rem 1.5rem",
                 borderRadius: "0.75rem",
-                backgroundColor: "#c0392b",
+                backgroundColor: "#4d675a",
                 color: "#fff",
                 fontFamily: "var(--font-manrope), Manrope, sans-serif",
                 fontSize: "clamp(0.8rem, 1.1vw, 0.9375rem)",
@@ -316,8 +316,8 @@ export function SelectionPointBlock({
                 letterSpacing: "0.05em",
                 transition: "background 0.15s",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#a93226")}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c0392b")}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#3f5449")}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#4d675a")}
             >
               <MapPin size={16} />
               Открыть в Google Maps

@@ -33,7 +33,7 @@ export function WhereToGoBlock() {
             lineHeight: 1.2,
           }}
         >
-          <span style={{ color: "#c0392b" }}>{headingRed}</span> {headingRest}
+          <span style={{ color: "#4d675a" }}>{headingRed}</span> {headingRest}
         </h2>
         <p
           style={{

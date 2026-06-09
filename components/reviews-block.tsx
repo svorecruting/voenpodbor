@@ -36,7 +36,7 @@ export function ReviewsBlock() {
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >
-          <span style={{ color: "#c0392b" }}>Отзывы</span>{" "}
+          <span style={{ color: "#4d675a" }}>Отзывы</span>{" "}
           <span style={{ color: "#1a1a1a" }}>людей, которым мы помогли</span>
         </h2>
 

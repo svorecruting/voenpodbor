@@ -61,7 +61,7 @@ export function EquipmentBlock() {
                 {eq.heading.includes("экипировку") ? (
                   <>
                     {eq.heading.split("экипировку")[0]}
-                    <span style={{ color: "#c0392b" }}>экипировку</span>
+                    <span style={{ color: "#4d675a" }}>экипировку</span>
                     {eq.heading.split("экипировку")[1]}
                   </>
                 ) : eq.heading}
@@ -71,7 +71,7 @@ export function EquipmentBlock() {
                 style={{
                   width: "clamp(40px, 6vw, 80px)",
                   height: "3px",
-                  backgroundColor: "#c0392b",
+                  backgroundColor: "#4d675a",
                   borderRadius: "2px",
                   marginBottom: "clamp(1rem, 2.5vw, 1.5rem)",
                 }}

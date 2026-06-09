@@ -22,7 +22,7 @@ export function FaqBlock() {
         >
           <span style={{ color: "#1a1a1a", fontSize: "clamp(0.8rem, 2.5vw, 0.9375rem)", lineHeight: 1.4 }}>{item.question}</span>
           <span
-            className="shrink-0 rounded-full border border-[#c5c7ca] flex items-center justify-center text-[#1a1a1a] group-hover:border-[#c0392b] group-hover:text-[#c0392b] transition-colors"
+            className="shrink-0 rounded-full border border-[#c5c7ca] flex items-center justify-center text-[#1a1a1a] group-hover:border-[#4d675a] group-hover:text-[#4d675a] transition-colors"
             style={{ width: 30, height: 30, minWidth: 30 }}
           >
             {isOpen ? <Minus size={13} /> : <Plus size={13} />}
@@ -56,7 +56,7 @@ export function FaqBlock() {
           }}
         >
           Отвечаем на часто задаваемые{" "}
-          <span style={{ color: "#c0392b" }}>вопросы</span>
+          <span style={{ color: "#4d675a" }}>вопросы</span>
         </h2>
         <p style={{ color: "#888", fontSize: "clamp(0.75rem, 2.2vw, 0.875rem)", marginBottom: "clamp(1rem, 3vw, 2rem)" }}>
           Нажмите по вопросу, чтобы получить на него ответ

@@ -102,7 +102,7 @@ export function ContractFormBlock() {
                       width: 28,
                       height: 28,
                       borderRadius: "50%",
-                      backgroundColor: "#c0392b",
+                      backgroundColor: "#4d675a",
                       color: "#fff",
                       display: "flex",
                       alignItems: "center",
@@ -146,7 +146,7 @@ export function ContractFormBlock() {
                 width: 56,
                 height: 56,
                 borderRadius: "50%",
-                backgroundColor: "#c0392b",
+                backgroundColor: "#4d675a",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -263,7 +263,7 @@ export function ContractFormBlock() {
                   padding: "0 clamp(1.5rem, 2.5vw, 2.5rem)",
                   borderRadius: "0.75rem",
                   border: "none",
-                  backgroundColor: "#c0392b",
+                  backgroundColor: "#4d675a",
                   color: "#fff",
                   fontFamily: "var(--font-manrope), Manrope, sans-serif",
                   fontSize: "clamp(0.75rem, 1vw, 0.875rem)",
@@ -275,8 +275,8 @@ export function ContractFormBlock() {
                   whiteSpace: "nowrap",
                   transition: "background 0.15s",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#a93226")}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c0392b")}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#3f5449")}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#4d675a")}
               >
                 {data.submitLabel}
               </button>
@@ -301,8 +301,8 @@ export function ContractFormBlock() {
                   width: 18,
                   height: 18,
                   borderRadius: 3,
-                  border: "2px solid #c0392b",
-                  backgroundColor: agreed ? "#c0392b" : "transparent",
+                  border: "2px solid #4d675a",
+                  backgroundColor: agreed ? "#4d675a" : "transparent",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",

@@ -114,7 +114,7 @@ export default function RegionPage() {
             <a
               href="/"
               style={{ color: "#888", textDecoration: "none" }}
-              className="hover:text-[#c0392b] transition-colors"
+              className="hover:text-[#4d675a] transition-colors"
             >
               Главная
             </a>
@@ -156,8 +156,8 @@ export default function RegionPage() {
                   alignItems: "center",
                   padding: "0.5rem 1rem",
                   borderRadius: "0.5rem",
-                  border: "1.5px solid #c0392b",
-                  background: hovered === slug ? "#c0392b" : "#fff",
+                  border: "1.5px solid #4d675a",
+                  background: hovered === slug ? "#4d675a" : "#fff",
                   color: hovered === slug ? "#fff" : "#1a1a1a",
                   fontFamily: "var(--font-inter), Inter, sans-serif",
                   fontSize: "clamp(0.8rem, 1.2vw, 0.9375rem)",

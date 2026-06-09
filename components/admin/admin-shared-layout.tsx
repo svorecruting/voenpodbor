@@ -55,7 +55,7 @@ function PasswordGate({ onLogin }: { onLogin: (pw: string) => boolean }) {
             <span className="text-white font-bold text-base leading-none">Z</span>
           </div>
           <span className="font-bold text-sm uppercase tracking-wide text-[#1a1a1a]">
-            КОНТРАКТ НА <span className="text-[#c0392b]">СВО</span>
+            КОНТРАКТ НА <span className="text-[#4d675a]">СВО</span>
           </span>
         </div>
         <h1 className="text-xl font-bold text-[#1a1a1a] mb-1">Вход в панель управления</h1>
@@ -69,14 +69,14 @@ function PasswordGate({ onLogin }: { onLogin: (pw: string) => boolean }) {
             onChange={(e) => { setPw(e.target.value); setError(false) }}
             className={`w-full border rounded-lg px-4 py-2.5 text-sm outline-none transition focus:ring-2 ${
               error
-                ? "border-[#c0392b] focus:ring-[#c0392b]/30"
-                : "border-gray-200 focus:ring-[#c0392b]/30 focus:border-[#c0392b]"
+                ? "border-[#4d675a] focus:ring-[#4d675a]/30"
+                : "border-gray-200 focus:ring-[#4d675a]/30 focus:border-[#4d675a]"
             }`}
           />
-          {error && <p className="text-xs text-[#c0392b]">Неверный пароль. Попробуйте снова.</p>}
+          {error && <p className="text-xs text-[#4d675a]">Неверный пароль. Попробуйте снова.</p>}
           <button
             type="submit"
-            className="w-full bg-[#c0392b] hover:bg-[#a93226] text-white font-semibold text-sm py-2.5 rounded-lg transition-colors"
+            className="w-full bg-[#4d675a] hover:bg-[#3f5449] text-white font-semibold text-sm py-2.5 rounded-lg transition-colors"
           >
             Войти
           </button>
@@ -122,11 +122,11 @@ function AdminToolbar({
   const saveColor =
     saveStatus === "saving" ? "text-yellow-400" :
     saveStatus === "saved"  ? "text-green-400"  :
-    saveStatus === "error"  ? "text-[#c0392b]"  : "text-gray-300 hover:text-white"
+    saveStatus === "error"  ? "text-[#4d675a]"  : "text-gray-300 hover:text-white"
 
   return (
     <div className="fixed top-0 left-0 right-0 z-[100] bg-[#1e1e1e] text-white flex items-center gap-3 px-6 py-2.5 shadow-lg">
-      <span className="text-xs font-bold uppercase tracking-widest text-[#c0392b] shrink-0">
+      <span className="text-xs font-bold uppercase tracking-widest text-[#4d675a] shrink-0">
         ADMIN MODE
       </span>
       <span className="text-gray-600 text-xs">|</span>
@@ -150,7 +150,7 @@ function AdminToolbar({
         <Eye size={13} /> Открыть сайт
       </a>
       <button onClick={handleReset}
-        className={`flex items-center gap-1.5 text-xs transition-colors ${resetConfirm ? "text-[#c0392b] font-semibold" : "text-gray-300 hover:text-white"}`}>
+        className={`flex items-center gap-1.5 text-xs transition-colors ${resetConfirm ? "text-[#4d675a] font-semibold" : "text-gray-300 hover:text-white"}`}>
         <RotateCcw size={13} />
         {resetConfirm ? "Нажмите ещё раз" : "Сбросить"}
       </button>
@@ -176,7 +176,7 @@ function AdminPageNav() {
         <Link key={item.href} href={item.href}
           className={`text-xs px-2.5 py-1 rounded transition-colors whitespace-nowrap ${
             pathname === item.href
-              ? "bg-[#c0392b] text-white"
+              ? "bg-[#4d675a] text-white"
               : "text-gray-300 hover:bg-[#3a3a3a] hover:text-white"
           }`}>
           {item.label}

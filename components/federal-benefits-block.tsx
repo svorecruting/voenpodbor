@@ -25,7 +25,7 @@ export function FederalBenefitsBlock() {
             color: "var(--color-foreground)",
           }}
         >
-          {headingBefore} <span style={{ color: "#c0392b" }}>{headingHighlight}</span> {headingAfter}
+          {headingBefore} <span style={{ color: "#4d675a" }}>{headingHighlight}</span> {headingAfter}
         </h2>
 
         {/* Grid 2×2 */}

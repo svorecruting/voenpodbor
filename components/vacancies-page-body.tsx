@@ -35,7 +35,7 @@ export function VacanciesPageBody() {
           <a
             href="/"
             style={{ color: "#888", textDecoration: "none", transition: "color 0.15s" }}
-            onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#c0392b")}
+            onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#4d675a")}
             onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#888")}
           >
             Главная
@@ -68,7 +68,7 @@ export function VacanciesPageBody() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                border: "1.5px solid #c0392b",
+                border: "1.5px solid #4d675a",
                 borderRadius: "clamp(0.5rem, 1vw, 0.75rem)",
                 padding: "clamp(0.5rem, 1vw, 0.625rem) clamp(0.875rem, 1.5vw, 1.25rem)",
                 fontSize: "clamp(0.8rem, 1.1vw, 0.9375rem)",
@@ -82,7 +82,7 @@ export function VacanciesPageBody() {
               }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget as HTMLElement
-                el.style.background = "#c0392b"
+                el.style.background = "#4d675a"
                 el.style.color = "#fff"
               }}
               onMouseLeave={(e) => {

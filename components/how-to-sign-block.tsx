@@ -38,7 +38,7 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
               }}
             >
               Как подписать{" "}
-              <span style={{ color: "#c0392b" }}>{data.title.replace("Как подписать ", "")}</span>
+              <span style={{ color: "#4d675a" }}>{data.title.replace("Как подписать ", "")}</span>
             </h1>
             <p style={{ fontSize: "clamp(0.85rem, 1.5vw, 1rem)", color: "#555", marginBottom: "clamp(2rem, 4vw, 3rem)" }}>
               {data.subtitle}
@@ -64,7 +64,7 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
                 fontSize: "clamp(1.5rem, 3vw, 2.3rem)",
                 fontFamily: "'Capture it', sans-serif",
                 fontWeight: 400,
-                color: "#c0392b",
+                color: "#4d675a",
                 lineHeight: 1.25,
                 marginBottom: "clamp(1.25rem, 2.5vw, 2rem)",
               }}
@@ -112,7 +112,7 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
               href="#contract-form"
               style={{
                 display: "inline-block",
-                backgroundColor: "#c0392b",
+                backgroundColor: "#4d675a",
                 color: "#fff",
                 fontWeight: 700,
                 letterSpacing: "0.08em",
@@ -123,8 +123,8 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
                 borderRadius: 4,
                 transition: "background 0.2s",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#a93226")}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c0392b")}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#3f5449")}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#4d675a")}
             >
               {data.buttonLabel}
             </a>
@@ -161,7 +161,7 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
                       position: "absolute",
                       top: "clamp(0.6rem, 1vw, 0.9rem)",
                       right: "clamp(0.6rem, 1vw, 0.9rem)",
-                      backgroundColor: "#c0392b",
+                      backgroundColor: "#4d675a",
                       color: "#fff",
                       fontSize: "0.7rem",
                       fontWeight: 700,
@@ -187,7 +187,7 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
                       href={req.linkHref}
                       style={{
                         fontSize: "clamp(0.72rem, 1.1vw, 0.8rem)",
-                        color: "#c0392b",
+                        color: "#4d675a",
                         textDecoration: "underline",
                       }}
                     >

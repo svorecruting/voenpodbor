@@ -26,7 +26,7 @@ export function BonusesBlock() {
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >
-          <span style={{ color: "#c0392b" }}>Премии</span>{" "}
+          <span style={{ color: "#4d675a" }}>Премии</span>{" "}
           за выполненные задачи
         </h2>
 

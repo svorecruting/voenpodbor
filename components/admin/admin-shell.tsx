@@ -39,7 +39,7 @@ function PasswordGate({ onLogin }: { onLogin: (pw: string) => boolean }) {
             <span className="text-white font-bold text-base leading-none">Z</span>
           </div>
           <span className="font-bold text-sm uppercase tracking-wide text-[#1a1a1a]">
-            КОНТРАКТ НА <span className="text-[#c0392b]">СВО</span>
+            КОНТРАКТ НА <span className="text-[#4d675a]">СВО</span>
           </span>
         </div>
 
@@ -58,14 +58,14 @@ function PasswordGate({ onLogin }: { onLogin: (pw: string) => boolean }) {
             }}
             className={`w-full border rounded-lg px-4 py-2.5 text-sm outline-none transition focus:ring-2 ${
               error
-                ? "border-[#c0392b] focus:ring-[#c0392b]/30"
-                : "border-gray-200 focus:ring-[#c0392b]/30 focus:border-[#c0392b]"
+                ? "border-[#4d675a] focus:ring-[#4d675a]/30"
+                : "border-gray-200 focus:ring-[#4d675a]/30 focus:border-[#4d675a]"
             }`}
           />
-          {error && <p className="text-xs text-[#c0392b]">Неверный пароль. Попробуйте снова.</p>}
+          {error && <p className="text-xs text-[#4d675a]">Неверный пароль. Попробуйте снова.</p>}
           <button
             type="submit"
-            className="w-full bg-[#c0392b] hover:bg-[#a93226] text-white font-semibold text-sm py-2.5 rounded-lg transition-colors"
+            className="w-full bg-[#4d675a] hover:bg-[#3f5449] text-white font-semibold text-sm py-2.5 rounded-lg transition-colors"
           >
             Войти
           </button>
@@ -98,7 +98,7 @@ function SaveStatus() {
     )
   if (saveStatus === "error")
     return (
-      <span className="flex items-center gap-1.5 text-xs text-[#e74c3c]">
+      <span className="flex items-center gap-1.5 text-xs text-[#5e7d6e]">
         <AlertCircle size={13} /> Ошибка сохранения
       </span>
     )
@@ -131,7 +131,7 @@ function AdminToolbar({
 
   return (
     <div className="fixed top-0 left-0 right-0 z-[100] bg-[#1e1e1e] text-white flex items-center gap-3 px-6 py-2.5 shadow-lg">
-      <span className="text-xs font-bold uppercase tracking-widest text-[#c0392b] shrink-0">
+      <span className="text-xs font-bold uppercase tracking-widest text-[#4d675a] shrink-0">
         ADMIN
       </span>
       <span className="text-gray-600 text-xs">|</span>
@@ -163,7 +163,7 @@ function AdminToolbar({
       <button
         onClick={handleReset}
         className={`flex items-center gap-1.5 text-xs transition-colors ${
-          resetConfirm ? "text-[#c0392b] font-semibold" : "text-gray-300 hover:text-white"
+          resetConfirm ? "text-[#4d675a] font-semibold" : "text-gray-300 hover:text-white"
         }`}
       >
         <RotateCcw size={13} />

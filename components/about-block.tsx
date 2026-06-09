@@ -59,7 +59,7 @@ export function AboutBlock() {
                 fontFamily: "var(--font-sans)",
                 fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
                 fontWeight: 700,
-                color: "#c0392b",
+                color: "#4d675a",
                 marginBottom: "0.75rem",
                 lineHeight: 1,
               }}
