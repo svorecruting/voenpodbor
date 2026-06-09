@@ -440,7 +440,7 @@ export function SiteHeader() {
               width={18}
               height={18}
               style={{
-                filter: "brightness(0) saturate(100%) invert(18%) sepia(85%) saturate(1200%) hue-rotate(345deg) brightness(90%) contrast(110%)",
+                filter: "brightness(0) saturate(100%) invert(35%) sepia(30%) saturate(600%) hue-rotate(115deg) brightness(85%) contrast(90%)",
               }}
             />
           </a>
@@ -492,7 +492,7 @@ export function SiteHeader() {
               width={18}
               height={18}
               style={{
-                filter: "brightness(0) saturate(100%) invert(18%) sepia(85%) saturate(1200%) hue-rotate(345deg) brightness(90%) contrast(110%)",
+                filter: "brightness(0) saturate(100%) invert(35%) sepia(30%) saturate(600%) hue-rotate(115deg) brightness(85%) contrast(90%)",
               }}
             />
           </a>
