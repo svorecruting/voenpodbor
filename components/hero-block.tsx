@@ -56,17 +56,21 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
             }}
           >
             <h1
-              className="text-white font-bold leading-tight text-balance"
+              className="text-white capture-heading leading-tight text-balance"
               style={{
-                fontSize: "clamp(1.25rem, 4vw, 2.75rem)",
+                fontFamily: "'Capture it', sans-serif",
+                fontWeight: 400,
+                fontSize: "clamp(1.4rem, 4.5vw, 3rem)",
                 marginBottom: "clamp(0.5rem, 2vw, 1.5rem)",
               }}
             >
               {headingOverride ?? hero.heading}
               <span
-                className="block font-normal"
+                className="block"
                 style={{
-                  fontSize: "clamp(1rem, 3.2vw, 2.2rem)",
+                  fontFamily: "'Capture it', sans-serif",
+                  fontWeight: 400,
+                  fontSize: "clamp(1.05rem, 3.4vw, 2.3rem)",
                   marginTop: "clamp(0.15rem, 0.5vw, 0.4rem)",
                 }}
               >
