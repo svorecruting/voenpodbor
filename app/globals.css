@@ -10,7 +10,7 @@
 }
 
 @font-face {
-  font-family: 'CaptureIt';
+  font-family: 'Capture it';
   src: url('/fonts/Capture_it_v2.ttf') format('truetype');
   font-weight: 400 700;
   font-style: normal;
@@ -97,7 +97,7 @@
 
 @theme inline {
   --font-sans: 'TildaSans', sans-serif;
-  --font-serif: 'CaptureIt', sans-serif;
+  --font-serif: 'Capture it', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -138,7 +138,7 @@
 
 @layer utilities {
   .capture-heading {
-    font-family: 'CaptureIt', sans-serif !important;
+    font-family: 'Capture it', sans-serif !important;
     font-weight: 400 !important;
     letter-spacing: 0.01em;
   }

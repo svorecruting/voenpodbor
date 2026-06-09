@@ -51,7 +51,7 @@ export function PaymentsBlock() {
       <h2
         className="text-foreground text-balance"
         style={{
-          fontFamily: "'CaptureIt', sans-serif",
+          fontFamily: "'Capture it', sans-serif",
           fontWeight: 400,
           fontSize: "clamp(1.4rem, 4.5vw, 2.8rem)",
           marginBottom: "clamp(1rem, 3vw, 2.5rem)",

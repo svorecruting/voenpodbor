@@ -52,7 +52,7 @@ export function QuizBlock() {
         <h2
           className="capture-heading text-gray-900 text-balance"
           style={{
-            fontSize: "clamp(1.5rem, 3.5vw, 2.4rem)", fontFamily: "\'CaptureIt\', sans-serif", fontWeight: 400,
+            fontSize: "clamp(1.5rem, 3.5vw, 2.4rem)", fontFamily: "'Capture it', sans-serif", fontWeight: 400,
             marginBottom: "clamp(1.25rem, 3vw, 2rem)",
           }}
         >

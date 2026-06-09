@@ -30,7 +30,7 @@ export function DocumentsBlock() {
         <h2
           className="capture-heading text-foreground text-balance"
           style={{
-            fontSize: "clamp(1.4rem, 4.5vw, 2.4rem)", fontFamily: "\'CaptureIt\', sans-serif", fontWeight: 400,
+            fontSize: "clamp(1.4rem, 4.5vw, 2.4rem)", fontFamily: "'Capture it', sans-serif", fontWeight: 400,
             marginBottom: "clamp(0.4rem, 1vw, 0.75rem)",
           }}
         >
