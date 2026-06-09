@@ -48,9 +48,11 @@ export function RegionsBlock() {
     >
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <h2
-          className="font-bold text-balance"
+          className="capture-heading text-balance"
           style={{
-            fontSize: "clamp(1.2rem, 4vw, 2rem)",
+            fontFamily: "'Capture it', sans-serif",
+            fontWeight: 400,
+            fontSize: "clamp(1.4rem, 4.5vw, 2.4rem)",
             marginBottom: "clamp(1rem, 3vw, 2.5rem)",
           }}
         >

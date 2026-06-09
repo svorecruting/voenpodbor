@@ -47,9 +47,11 @@ export function RequirementsBlock() {
           {/* Left column */}
           <div style={{ width: "100%" }}>
             <h2
-              className="font-bold leading-tight text-balance"
+              className="capture-heading leading-tight text-balance"
               style={{
-                fontSize: "clamp(1.2rem, 4vw, 2.25rem)",
+                fontFamily: "'Capture it', sans-serif",
+                fontWeight: 400,
+                fontSize: "clamp(1.4rem, 4.5vw, 2.6rem)",
                 marginBottom: "clamp(1rem, 3vw, 2rem)",
               }}
             >

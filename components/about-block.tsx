@@ -16,10 +16,11 @@ export function AboutBlock() {
     >
       {/* Heading */}
       <h1
+        className="capture-heading"
         style={{
-          fontFamily: "var(--font-sans)",
-          fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-          fontWeight: 700,
+          fontFamily: "'Capture it', sans-serif",
+          fontSize: "clamp(1.9rem, 4vw, 2.8rem)",
+          fontWeight: 400,
           color: "var(--color-foreground)",
           marginBottom: "clamp(1.25rem, 2.5vw, 2rem)",
           lineHeight: 1.2,
