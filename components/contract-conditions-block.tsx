@@ -19,7 +19,7 @@ export function ContractConditionsBlock() {
         <h2
           className="capture-heading"
           style={{
-            fontSize: "clamp(1.6rem, 3.5vw, 2.6rem)", fontFamily: "\'CaptureIt\', sans-serif", fontWeight: 400,
+            fontSize: "clamp(1.6rem, 3.5vw, 2.6rem)", fontFamily: "'CaptureIt', sans-serif", fontWeight: 400,
             lineHeight: 1.2,
             marginBottom: "clamp(2rem, 4vw, 3.5rem)",
             maxWidth: 800,
