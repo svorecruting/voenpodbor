@@ -40,7 +40,8 @@ export function PaymentsBlock() {
 
   return (
     <section
-      className="w-full bg-background font-sans"
+      className="w-full font-sans"
+      style={{ backgroundColor: "#ffffff" }}
       style={{
         paddingTop: "clamp(1.5rem, 4vw, 4rem)",
         paddingBottom: "clamp(1.5rem, 4vw, 4rem)",
