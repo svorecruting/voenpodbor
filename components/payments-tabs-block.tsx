@@ -18,9 +18,9 @@ export function PaymentsTabsBlock() {
     >
       <div
         style={{
-          maxWidth: 1200,
+          maxWidth: 1280,
           margin: "0 auto",
-          padding: "0 clamp(1rem, 4vw, 2rem)",
+          padding: "0 clamp(0.75rem, 3vw, 4rem)",
         }}
       >
         {/* Tabs */}
