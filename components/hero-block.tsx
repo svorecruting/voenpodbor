@@ -29,18 +29,24 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
         paddingBottom: "clamp(0.75rem, 2vw, 2rem)",
       }}
     >
-      {/* Hero card — soldier is background-image aligned right */}
+      {/* Hero card — soldier image is an <img> for LCP prioritisation */}
       <div
         className="relative w-full rounded-2xl overflow-hidden hero-card"
-        style={{
-          backgroundColor: "var(--hero-bg)",
-          backgroundImage: `url(${hero.heroImage})`,
-          backgroundRepeat: "no-repeat",
-          backgroundPosition: "right bottom",
-          backgroundSize: "auto 100%",
-        }}
+        style={{ backgroundColor: "var(--hero-bg)" }}
       >
-          {/* Desktop: left→right gradient. Mobile: top→bottom via CSS class override */}
+        {/* Real <img> so browser assigns fetchpriority="high" and reports it as LCP */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={hero.heroImage}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 pointer-events-none select-none hero-soldier-img"
+          style={{ objectFit: "cover", objectPosition: "right bottom", width: "100%", height: "100%" }}
+        />
+
+        {/* Desktop: left→right gradient. Mobile: top→bottom via CSS class override */}
         <div className="absolute inset-0 pointer-events-none hero-overlay" />
 
         {/* Content — text only, left-aligned, z above overlay */}
@@ -155,8 +161,12 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
         /* ── Desktop ── */
         .hero-card {
           min-height: clamp(220px, 45vw, 500px);
-          background-position: right bottom;
-          background-size: auto 100%;
+        }
+        .hero-soldier-img {
+          object-fit: cover;
+          object-position: right bottom;
+          width: 100%;
+          height: 100%;
         }
         .hero-overlay {
           background: linear-gradient(to right,
@@ -173,8 +183,9 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
         @media (max-width: 480px) {
           .hero-card {
             min-height: unset;
-            background-position: center top;
-            background-size: cover;
+          }
+          .hero-soldier-img {
+            object-position: center top;
           }
           .hero-text-col {
             padding-bottom: clamp(2.5rem, 10vw, 4rem) !important;

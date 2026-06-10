@@ -53,6 +53,7 @@ export function BonusesBlock() {
                   src={item.iconSrc}
                   alt={item.iconAlt}
                   fill
+                  sizes="140px"
                   className="object-contain"
                   unoptimized={item.iconSrc.startsWith("data:")}
                 />

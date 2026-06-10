@@ -53,6 +53,7 @@ export function ExtraRewardsBlock() {
                     src={item.iconSrc}
                     alt={item.iconAlt}
                     fill
+                    sizes="56px"
                     className="object-contain"
                     unoptimized={item.iconSrc.startsWith("data:")}
                   />

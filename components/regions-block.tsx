@@ -175,6 +175,7 @@ export function RegionsBlock() {
                     src={city.image}
                     alt={city.name}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                     unoptimized={city.image.startsWith("data:")}
                   />
