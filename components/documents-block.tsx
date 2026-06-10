@@ -111,13 +111,7 @@ export function DocumentsBlock() {
                     src={style.img}
                     alt={doc.name}
                     className="object-contain"
-                    style={{
-                      maxHeight: "100%",
-                      maxWidth: "100%",
-                      // Blend the image background into the card background so
-                      // any remaining background colour in the PNG is invisible.
-                      mixBlendMode: style.dark ? "lighten" : "multiply",
-                    }}
+                    style={{ maxHeight: "100%", maxWidth: "100%" }}
                   />
                 </div>
               </div>
