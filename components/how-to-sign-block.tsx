@@ -109,7 +109,9 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
             </div>
 
             <a
-              href="#contract-form"
+              href="https://t.me/+79150259894"
+              target="_blank"
+              rel="noopener noreferrer"
               style={{
                 display: "inline-block",
                 backgroundColor: "#4d675a",
