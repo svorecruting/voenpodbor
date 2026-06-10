@@ -36,7 +36,8 @@ export function VeteranBenefitsBlock() {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(2, 1fr)",
-            gap: "clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 6vw, 5rem)",
+            gap: "clamp(1.5rem, 3vw, 2.5rem)",
+            alignItems: "start",
           }}
         >
           {items.map((item, i) => (

@@ -26,6 +26,36 @@ export function QuizBlock() {
 
   const handleNext = () => { if (step < total - 1) setStep(step + 1) }
   const handlePrev = () => { if (step > 0) setStep(step - 1) }
+
+  const buildTelegramMessage = () => {
+    const lines: string[] = []
+    lines.push("📋 Новая заявка с квиза")
+    lines.push("")
+    QUESTIONS.forEach((q, idx) => {
+      if (q.type === "contact") return
+      lines.push(`❓ ${q.question}`)
+      if (q.type === "radio") {
+        lines.push(`   ✅ ${radioAnswers[idx] ?? "не выбрано"}`)
+      } else if (q.type === "slider") {
+        lines.push(`   ✅ ${sliderValue} лет`)
+      } else if (q.type === "checkbox") {
+        const chosen = checkboxAnswers[idx] ?? []
+        lines.push(`   ✅ ${chosen.length > 0 ? chosen.join(", ") : "не выбрано"}`)
+      }
+      lines.push("")
+    })
+    lines.push("👤 Контактные данные:")
+    lines.push(`   Имя: ${name || "не указано"}`)
+    lines.push(`   Телефон: ${phone || "не указан"}`)
+    return lines.join("\n")
+  }
+
+  const handleSubmit = () => {
+    const text = buildTelegramMessage()
+    const encoded = encodeURIComponent(text)
+    window.open(`https://t.me/79150259894?text=${encoded}`, "_blank")
+    setSubmitted(true)
+  }
   const toggleCheckbox = (idx: number, option: string) => {
     setCheckboxAnswers((prev) => {
       const existing = prev[idx] || []
@@ -111,7 +141,7 @@ export function QuizBlock() {
           {/* Content */}
           <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
             {/* Progress */}
-            <div className="w-full" style={{ height: 6, backgroundColor: "#f0d0cf" }}>
+            <div className="w-full" style={{ height: 6, backgroundColor: "#7a9b8e" }}>
               <div className="h-full transition-all duration-300" style={{ width: `${progress}%`, backgroundColor: "#4d675a" }} />
             </div>
 
@@ -275,7 +305,7 @@ export function QuizBlock() {
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                     </button>
                     <button
-                      onClick={current.type === "contact" ? () => setSubmitted(true) : handleNext}
+                      onClick={current.type === "contact" ? handleSubmit : handleNext}
                       className="flex items-center gap-2 rounded-xl font-bold text-white transition-all"
                       style={{
                         backgroundColor: "#4d675a",

@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { FileText, Plane, Shirt, Coins } from "lucide-react"
 import { useSiteContent } from "@/lib/content-context"
 
@@ -88,7 +89,10 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
               {hero.bodyText}
             </p>
 
-            <button
+            <Link
+              href="https://t.me/+79150259894"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center font-semibold text-white transition-colors focus:outline-none"
               style={{
                 backgroundColor: "var(--cta-red)",
@@ -97,16 +101,17 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
                 borderRadius: "clamp(0.4rem, 1vw, 0.6rem)",
                 alignSelf: "flex-start",
                 minHeight: 44,
+                textDecoration: "none",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--cta-red-hover)"
+                (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "var(--cta-red-hover)"
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--cta-red)"
+                (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "var(--cta-red)"
               }}
             >
               {hero.ctaLabel}
-            </button>
+            </Link>
           </div>
         </div>
       </div>

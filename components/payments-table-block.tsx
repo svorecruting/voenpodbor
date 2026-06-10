@@ -8,6 +8,7 @@ export function PaymentsTableBlock() {
 
   return (
     <section
+      className="payments-table-section"
       style={{
         maxWidth: 1200,
         margin: "0 auto",
@@ -97,6 +98,14 @@ export function PaymentsTableBlock() {
           </div>
         ))}
       </div>
+
+      <style>{`
+        @media (max-width: 639px) {
+          .payments-table-section {
+            display: none !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }
