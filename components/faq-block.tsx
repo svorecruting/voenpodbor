@@ -40,7 +40,7 @@ export function FaqBlock() {
   return (
     <section
       style={{
-        backgroundColor: "#f0f2f5",
+        backgroundColor: "#ffffff",
         paddingTop: "clamp(1.5rem, 4vw, 4rem)",
         paddingBottom: "clamp(1.5rem, 4vw, 4rem)",
       }}
