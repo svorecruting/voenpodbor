@@ -94,9 +94,8 @@ export function SiteHeader() {
         backgroundColor: "#1a1a1a",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "0 clamp(0.75rem, 2vw, 1.5rem)",
+        padding: "0 clamp(0.75rem, 3vw, 4rem)",
         height: 30,
-        maxWidth: "100%",
       }}>
         <span style={{ color: "#fff", fontSize: "0.7rem", fontWeight: 500, letterSpacing: "0.02em" }}>
           {hdr.topBarText}
@@ -114,7 +113,7 @@ export function SiteHeader() {
         backgroundColor: "#1a1a1a",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "0 1rem",
+        padding: "0 clamp(0.75rem, 3vw, 4rem)",
         height: 30,
       }}>
         <span style={{ color: "#fff", fontSize: "0.68rem", fontWeight: 500, letterSpacing: "0.01em" }}>
@@ -132,10 +131,8 @@ export function SiteHeader() {
       <div
         style={{
           width: "100%",
-          maxWidth: 1280,
-          margin: "0 auto",
-          paddingLeft: "clamp(0.75rem, 2vw, 1.5rem)",
-          paddingRight: "clamp(0.75rem, 2vw, 1.5rem)",
+          paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
+          paddingRight: "clamp(0.75rem, 3vw, 4rem)",
           display: "flex",
           alignItems: "center",
           gap: "clamp(0.5rem, 2vw, 1.5rem)",
