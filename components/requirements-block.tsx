@@ -85,8 +85,9 @@ export function RequirementsBlock() {
               href="https://t.me/+79150259894"
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full text-center text-white font-bold uppercase tracking-widest rounded-lg hover:opacity-90 transition-opacity"
+              className="block w-full text-center text-white font-bold uppercase tracking-widest hover:opacity-90 transition-opacity"
               style={{
+                borderRadius: "0.75rem",
                 background: "#4d675a",
                 padding: "clamp(0.65rem, 2vw, 1.25rem)",
                 fontSize: "clamp(0.72rem, 2vw, 0.875rem)",

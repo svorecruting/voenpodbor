@@ -122,7 +122,7 @@ export function HowToSignBlock({ hideTitle = false }: { hideTitle?: boolean }) {
                 textTransform: "uppercase",
                 fontSize: "clamp(0.8rem, 1.3vw, 0.9rem)",
                 padding: "clamp(0.8rem, 1.5vw, 1rem) clamp(1.5rem, 3vw, 2.5rem)",
-                borderRadius: 4,
+                borderRadius: "0.75rem",
                 transition: "background 0.2s",
               }}
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#3f5449")}
