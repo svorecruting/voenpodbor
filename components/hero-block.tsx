@@ -43,7 +43,7 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
           fetchPriority="high"
           decoding="async"
           className="absolute inset-0 pointer-events-none select-none hero-soldier-img"
-          style={{ objectFit: "cover", objectPosition: "right bottom", width: "100%", height: "100%" }}
+          style={{ objectFit: "contain", objectPosition: "right bottom", width: "100%", height: "100%" }}
         />
 
         {/* Desktop: left→right gradient. Mobile: top→bottom via CSS class override */}
@@ -163,7 +163,7 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
           min-height: clamp(220px, 45vw, 500px);
         }
         .hero-soldier-img {
-          object-fit: cover;
+          object-fit: contain;
           object-position: right bottom;
           width: 100%;
           height: 100%;
@@ -185,7 +185,8 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
             min-height: unset;
           }
           .hero-soldier-img {
-            object-position: center top;
+            object-fit: contain;
+            object-position: center bottom;
           }
           .hero-text-col {
             padding-bottom: clamp(2.5rem, 10vw, 4rem) !important;
