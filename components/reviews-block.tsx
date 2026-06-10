@@ -22,13 +22,11 @@ export function ReviewsBlock() {
     <section
       className="bg-white"
       style={{
-        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
-        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
         paddingTop: "clamp(1.5rem, 4vw, 4rem)",
         paddingBottom: "clamp(1.5rem, 4vw, 4rem)",
       }}
     >
-      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto", paddingLeft: "clamp(1rem, 4vw, 2rem)", paddingRight: "clamp(1rem, 4vw, 2rem)" }}>
         <h2
           className="capture-heading text-balance"
           style={{
