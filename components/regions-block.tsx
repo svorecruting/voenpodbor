@@ -144,7 +144,7 @@ export function RegionsBlock() {
           </span>
         </h2>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "clamp(0.5rem, 1.5vw, 1rem)" }}>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: "clamp(0.5rem, 1.5vw, 1rem)" }}>
           <button
             onClick={prev}
             disabled={!canPrev}
@@ -154,6 +154,7 @@ export function RegionsBlock() {
               width: "clamp(32px, 5vw, 44px)",
               height: "clamp(32px, 5vw, 44px)",
               opacity: canPrev ? 1 : 0.25,
+              marginTop: "clamp(1.5rem, 5vw, 2.5rem)",
             }}
           >
             <ChevronLeft size={18} />
@@ -208,6 +209,7 @@ export function RegionsBlock() {
               width: "clamp(32px, 5vw, 44px)",
               height: "clamp(32px, 5vw, 44px)",
               opacity: canNext ? 1 : 0.25,
+              marginTop: "clamp(1.5rem, 5vw, 2.5rem)",
             }}
           >
             <ChevronRight size={18} />
