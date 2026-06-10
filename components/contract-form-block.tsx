@@ -16,6 +16,16 @@ export function ContractFormBlock() {
 
   const handleSubmit = () => {
     if (!agreed || !name || !phone) return
+
+    const lines: string[] = []
+    lines.push("📋 Новая заявка на службу по контракту")
+    lines.push("")
+    lines.push(`👤 Имя: ${name}`)
+    lines.push(`📞 Телефон: ${phone}`)
+    if (telegram) lines.push(`✈️ Telegram: ${telegram}`)
+
+    const text = encodeURIComponent(lines.join("\n"))
+    window.open(`https://t.me/+79150259894?text=${text}`, "_blank")
     setSubmitted(true)
   }
 
