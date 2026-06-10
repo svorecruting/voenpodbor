@@ -82,7 +82,7 @@ export function RequirementsBlock() {
             </div>
 
             <a
-              href="https://t.me/79150259894"
+              href="https://t.me/+79150259894"
               target="_blank"
               rel="noopener noreferrer"
               className="block w-full text-center text-white font-bold uppercase tracking-widest rounded-lg hover:opacity-90 transition-opacity"
