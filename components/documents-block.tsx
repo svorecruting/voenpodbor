@@ -110,6 +110,8 @@ export function DocumentsBlock() {
                   <img
                     src={style.img}
                     alt={doc.name}
+                    loading="lazy"
+                    decoding="async"
                     className="object-contain"
                     style={{ maxHeight: "100%", maxWidth: "100%" }}
                   />
