@@ -90,7 +90,7 @@ export function HeroBlock({ headingOverride }: HeroBlockProps = {}) {
             </p>
 
             <Link
-              href="https://t.me/79150259894"
+              href="https://t.me/+79150259894"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center font-semibold text-white transition-colors focus:outline-none"
