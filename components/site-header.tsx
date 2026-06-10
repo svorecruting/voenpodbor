@@ -308,7 +308,7 @@ export function SiteHeader() {
               return (
                 <div key={item.label} className="relative" ref={dropdownRef}>
                   <button
-                    onClick={() => { router.push("/vakansii"); setVacanciesOpen((v) => !v) }}
+                    onClick={() => { setVacanciesOpen((v) => !v) }}
                     className="flex items-center text-[#1a1a1a] hover:text-[#4d675a] transition-colors whitespace-nowrap rounded-md hover:bg-gray-50"
                     style={{
                       gap: "2px",
@@ -628,7 +628,7 @@ export function SiteHeader() {
                 return (
                   <div key={item.label}>
                     <button
-                      onClick={() => { router.push("/vakansii"); setMobileVacanciesOpen((v) => !v) }}
+                      onClick={() => { setMobileVacanciesOpen((v) => !v) }}
                       className="flex items-center justify-between w-full px-3 py-3 text-sm text-[#1a1a1a] hover:text-[#4d675a] hover:bg-gray-50 rounded-md transition-colors text-left"
                       style={{ minHeight: 44 }}
                     >
