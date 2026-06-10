@@ -184,6 +184,7 @@ export function ContractFormBlock() {
         ) : (
           <div>
             <div
+              className="contract-form-row"
               style={{
                 display: "flex",
                 flexDirection: "row",
@@ -295,6 +296,7 @@ export function ContractFormBlock() {
             {/* Checkbox */}
             <button
               onClick={() => setAgreed((v) => !v)}
+              className="contract-form-checkbox"
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -340,6 +342,27 @@ export function ContractFormBlock() {
           </div>
         )}
       </div>
+
+      <style>{`
+        @media (max-width: 639px) {
+          .contract-form-row {
+            flex-direction: column !important;
+            align-items: center !important;
+          }
+          .contract-form-row input,
+          .contract-form-row > div,
+          .contract-form-row button[type="submit"],
+          .contract-form-row button {
+            flex: none !important;
+            width: 100% !important;
+            max-width: 360px;
+            box-sizing: border-box;
+          }
+          .contract-form-checkbox {
+            justify-content: center;
+          }
+        }
+      `}</style>
     </section>
   )
 }
