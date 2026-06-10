@@ -4,12 +4,12 @@ import { useSiteContent } from "@/lib/content-context"
 
 // Static image/layout config per document index
 const DOC_STYLES = [
-  { dark: true,  img: "/docs/passport.png",     imgH: "72%", imgW: "55%" },
-  { dark: false, img: "/docs/military-id.png",  imgH: "72%", imgW: "55%" },
-  { dark: true,  img: "/docs/inn.png",          imgH: "70%", imgW: "60%" },
-  { dark: false, img: "/docs/diploma.png",      imgH: "78%", imgW: "65%" },
-  { dark: true,  img: "/docs/snils.png",        imgH: "50%", imgW: "65%" },
-  { dark: false, img: "/docs/certificates.png", imgH: "80%", imgW: "52%" },
+  { dark: true,  img: "/docs/passport.png"     },
+  { dark: false, img: "/docs/military-id.png"  },
+  { dark: true,  img: "/docs/inn.png"          },
+  { dark: false, img: "/docs/diploma.png"      },
+  { dark: true,  img: "/docs/snils.png"        },
+  { dark: false, img: "/docs/certificates.png" },
 ]
 
 export function DocumentsBlock() {
@@ -104,8 +104,8 @@ export function DocumentsBlock() {
                 </div>
 
                 <div
-                  className="absolute bottom-2 right-2 flex items-end justify-end"
-                  style={{ width: style.imgW, height: style.imgH }}
+                  className="absolute bottom-0 right-0 flex items-end justify-end"
+                  style={{ width: "75%", height: "80%" }}
                 >
                   <img
                     src={style.img}
