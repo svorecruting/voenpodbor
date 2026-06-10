@@ -169,7 +169,7 @@ export function RegionsBlock() {
             }}
           >
             {shown.map((city) => (
-              <div key={city.name} style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              <div key={city.name} style={{ display: "flex", flexDirection: "column", gap: "0.5rem", alignItems: visible === 1 ? "center" : "flex-start" }}>
                 <div className="relative w-full rounded-xl overflow-hidden" style={{ aspectRatio: "4/3" }}>
                   <Image
                     src={city.image}
@@ -179,12 +179,12 @@ export function RegionsBlock() {
                     unoptimized={city.image.startsWith("data:")}
                   />
                 </div>
-                <p style={{ color: "#1a1a1a", fontSize: "clamp(0.8rem, 2.5vw, 1.125rem)", fontWeight: 400 }}>
+                <p style={{ color: "#1a1a1a", fontSize: "clamp(0.8rem, 2.5vw, 1.125rem)", fontWeight: 400, textAlign: visible === 1 ? "center" : "left", width: "100%" }}>
                   {city.name}
                 </p>
                 <Link
                   href={CITY_TO_SLUG[city.name] ? `/region/${CITY_TO_SLUG[city.name]}` : "/regions"}
-                  className="self-start bg-[#4d675a] hover:bg-[#3f5449] text-white font-medium rounded-md transition-colors"
+                  className="bg-[#4d675a] hover:bg-[#3f5449] text-white font-medium rounded-md transition-colors"
                   style={{
                     padding: "clamp(0.35rem, 1.5vw, 0.5rem) clamp(0.65rem, 2vw, 1rem)",
                     fontSize: "clamp(0.72rem, 2vw, 0.875rem)",
