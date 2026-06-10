@@ -72,13 +72,11 @@ export function QuizBlock() {
     <section
       style={{
         backgroundColor: "#f5f5f7",
-        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
-        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
         paddingTop: "clamp(2rem, 4vw, 4rem)",
         paddingBottom: "clamp(2rem, 4vw, 4rem)",
       }}
     >
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+      <div style={{ maxWidth: "1280px", margin: "0 auto", paddingLeft: "clamp(0.75rem, 3vw, 4rem)", paddingRight: "clamp(0.75rem, 3vw, 4rem)" }}>
         <h2
           className="capture-heading text-gray-900 text-balance"
           style={{

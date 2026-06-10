@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { SiteContentProvider } from '@/lib/content-context'
+import { readContent } from '@/lib/content-store'
 import './globals.css'
 
 export const viewport: Viewport = {
@@ -32,15 +33,31 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // Read live content on the server so the first HTML response already contains
+  // the real hero text/image — eliminates the client fetch round-trip that was
+  // delaying LCP. Falls back to defaults if Blob is unavailable.
+  const initialContent = await readContent()
+
   return (
     <html lang="ru" className="bg-background">
+      <head>
+        {/* Preload the LCP hero image at high priority so the browser starts
+            fetching it immediately, before CSS/JS parsing reveals the
+            background-image. Greatly improves Largest Contentful Paint. */}
+        <link
+          rel="preload"
+          as="image"
+          href={initialContent.hero?.heroImage ?? '/soldier.jpg'}
+          fetchPriority="high"
+        />
+      </head>
       <body className="font-sans antialiased">
-        <SiteContentProvider>
+        <SiteContentProvider initialContent={initialContent}>
           {children}
         </SiteContentProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}

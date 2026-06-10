@@ -40,9 +40,21 @@ interface ContentContextValue {
 
 const ContentContext = createContext<ContentContextValue | null>(null)
 
-export function SiteContentProvider({ children }: { children: ReactNode }) {
-  const [content, setContent] = useState<SiteContent>(DEFAULT_CONTENT)
-  const [loaded, setLoaded] = useState(false)
+export function SiteContentProvider({
+  children,
+  initialContent,
+}: {
+  children: ReactNode
+  /**
+   * Server-rendered content, read from Blob in the root layout. When provided,
+   * the very first paint already has the real content (critical for LCP — the
+   * hero no longer waits for a client-side fetch round-trip).
+   */
+  initialContent?: SiteContent
+}) {
+  const [content, setContent] = useState<SiteContent>(initialContent ?? DEFAULT_CONTENT)
+  // If we were given server content, we're effectively loaded from the start.
+  const [loaded, setLoaded] = useState(Boolean(initialContent))
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle")
 
   // Keep a ref to the latest content so the debounced saver always sends the
@@ -51,8 +63,11 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   latest.current = content
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Fetch live content from the server once on mount.
+  // Fetch live content from the server once on mount — but only if we weren't
+  // already handed server-rendered content. When initialContent is present the
+  // first paint is already correct, so an extra fetch would just cause churn.
   useEffect(() => {
+    if (initialContent) return
     let cancelled = false
     fetch("/api/content")
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("fetch failed"))))
@@ -68,7 +83,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [initialContent])
 
   const persist = useCallback(() => {
     setSaveStatus("saving")

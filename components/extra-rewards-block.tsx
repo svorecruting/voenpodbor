@@ -8,16 +8,17 @@ export function ExtraRewardsBlock() {
   const items = content.extraRewards
 
   return (
-    <section
-      className="w-full bg-white"
-      style={{
-        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
-        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
-        paddingTop: "clamp(1.5rem, 4vw, 4rem)",
-        paddingBottom: "clamp(1.5rem, 4vw, 4rem)",
-      }}
-    >
-      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+    <section className="w-full bg-white">
+      <div
+        style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
+          paddingRight: "clamp(0.75rem, 3vw, 4rem)",
+          paddingTop: "clamp(1.5rem, 4vw, 4rem)",
+          paddingBottom: "clamp(1.5rem, 4vw, 4rem)",
+        }}
+      >
         <h2
           className="capture-heading text-foreground text-balance"
           style={{
