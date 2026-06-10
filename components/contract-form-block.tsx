@@ -18,7 +18,7 @@ export function ContractFormBlock() {
     if (!agreed || !name || !phone) return
 
     const lines: string[] = []
-    lines.push("📋 Новая заявка на службу по контракту")
+    lines.push("📋 Новая заявка на консультацию")
     lines.push("")
     lines.push(`👤 Имя: ${name}`)
     lines.push(`📞 Телефон: ${phone}`)
