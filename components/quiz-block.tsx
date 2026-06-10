@@ -111,7 +111,7 @@ export function QuizBlock() {
           {/* Content */}
           <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
             {/* Progress */}
-            <div className="w-full" style={{ height: 6, backgroundColor: "#f0d0cf" }}>
+            <div className="w-full" style={{ height: 6, backgroundColor: "#7a9b8e" }}>
               <div className="h-full transition-all duration-300" style={{ width: `${progress}%`, backgroundColor: "#4d675a" }} />
             </div>
 
