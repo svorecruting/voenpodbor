@@ -19,10 +19,36 @@ const BLOB_PATHNAME = "svo-content/content.json"
 /**
  * Deep-merge persisted content over defaults so newly added keys (after a
  * deploy) always have a value even if the stored blob predates them.
+ * Uses a recursive merge so nested objects (e.g. header) get field-level
+ * defaults applied, not wholesale overwritten.
  */
+function deepMerge<T extends Record<string, unknown>>(defaults: T, stored: Partial<T>): T {
+  const result = { ...defaults }
+  for (const key of Object.keys(stored) as (keyof T)[]) {
+    const storedVal = stored[key]
+    const defaultVal = defaults[key]
+    if (
+      storedVal !== null &&
+      typeof storedVal === "object" &&
+      !Array.isArray(storedVal) &&
+      typeof defaultVal === "object" &&
+      defaultVal !== null &&
+      !Array.isArray(defaultVal)
+    ) {
+      result[key] = deepMerge(
+        defaultVal as Record<string, unknown>,
+        storedVal as Record<string, unknown>,
+      ) as T[keyof T]
+    } else {
+      result[key] = storedVal as T[keyof T]
+    }
+  }
+  return result
+}
+
 function mergeWithDefaults(stored: Partial<SiteContent> | null): SiteContent {
   if (!stored || typeof stored !== "object") return DEFAULT_CONTENT
-  return { ...DEFAULT_CONTENT, ...stored } as SiteContent
+  return deepMerge(DEFAULT_CONTENT as unknown as Record<string, unknown>, stored as Record<string, unknown>) as SiteContent
 }
 
 /** Read the live content from Blob. Falls back to defaults if absent. */
