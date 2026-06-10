@@ -29,8 +29,9 @@ export function ContractConditionsBlock() {
           {headingRest}
         </h2>
 
-        {/* Grid 4×2 */}
+        {/* Grid 4×2 desktop, 1 col mobile */}
         <div
+          className="conditions-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(4, 1fr)",
@@ -41,6 +42,7 @@ export function ContractConditionsBlock() {
           {CONDITIONS.map((item, i) => (
             <div
               key={item.num}
+              className="conditions-cell"
               style={{
                 position: "relative",
                 padding: "clamp(1.25rem, 2.5vw, 2rem) clamp(1rem, 2vw, 1.5rem) clamp(1.5rem, 3vw, 2.5rem)",
@@ -94,6 +96,25 @@ export function ContractConditionsBlock() {
           ))}
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 639px) {
+          .conditions-grid {
+            grid-template-columns: 1fr !important;
+          }
+          .conditions-cell {
+            border-right: none !important;
+          }
+        }
+        @media (min-width: 640px) and (max-width: 899px) {
+          .conditions-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+          }
+          .conditions-cell:nth-child(2n) {
+            border-right: none !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }
