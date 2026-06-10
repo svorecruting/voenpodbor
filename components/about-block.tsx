@@ -7,12 +7,12 @@ export function AboutBlock() {
   const { heading, description, stats } = content.aboutPage
 
   return (
-    <section>
+    <section style={{ backgroundColor: "#ffffff" }}>
       <div
         style={{
-          maxWidth: 1280,
+          maxWidth: 1200,
           margin: "0 auto",
-          padding: "clamp(2rem, 4vw, 3.5rem) clamp(0.75rem, 3vw, 4rem) clamp(3rem, 6vw, 5rem)",
+          padding: "clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem) clamp(3rem, 6vw, 5rem)",
         }}
       >
       {/* Heading */}

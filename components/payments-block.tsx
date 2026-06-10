@@ -40,14 +40,21 @@ export function PaymentsBlock() {
 
   return (
     <section
-      className="w-full bg-background font-sans"
+      className="w-full font-sans"
+      style={{ backgroundColor: "#ffffff" }}
       style={{
-        paddingLeft: "clamp(0.75rem, 3vw, 4rem)",
-        paddingRight: "clamp(0.75rem, 3vw, 4rem)",
         paddingTop: "clamp(1.5rem, 4vw, 4rem)",
         paddingBottom: "clamp(1.5rem, 4vw, 4rem)",
       }}
     >
+      <div
+        style={{
+          maxWidth: 1200,
+          margin: "0 auto",
+          paddingLeft: "clamp(1rem, 4vw, 2rem)",
+          paddingRight: "clamp(1rem, 4vw, 2rem)",
+        }}
+      >
       <h2
         className="text-foreground text-balance"
         style={{
@@ -66,6 +73,7 @@ export function PaymentsBlock() {
       {/* Single column on mobile, two columns from 580px */}
       <div className="payments-grid" style={{ display: "flex", flexDirection: "column", gap: "clamp(0.4rem, 1vw, 0.75rem)" }}>
         {payments.map((p, i) => <Row key={i} item={p} />)}
+      </div>
       </div>
 
       <style>{`
