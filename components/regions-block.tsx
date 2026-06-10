@@ -2,8 +2,88 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useSiteContent } from "@/lib/content-context"
+
+const CITY_TO_SLUG: Record<string, string> = {
+  "Москва": "moskva",
+  "Нижний Новгород": "nijniy-novgorod",
+  "Краснодар": "krasnodar",
+  "Казань": "kazan",
+  "Курск": "kursk",
+  "Белгород": "belgorod",
+  "Екатеринбург": "ekaterinburg",
+  "Тюмень": "tyumen",
+  "Балашиха": "balashiha",
+  "Санкт-Петербург": "sankt-peterburg",
+  "Самара": "samara",
+  "Уфа": "ufa",
+  "Волгоград": "volgograd",
+  "Воронеж": "voronezh",
+  "Оренбург": "orenburg",
+  "Челябинск": "chelyabinsk",
+  "Новосибирск": "novosibirsk",
+  "Рязань": "ryazan",
+  "Брянск": "bryansk",
+  "Альметьевск": "almetevsk",
+  "Архангельск": "arhangelsk",
+  "Астрахань": "astrahan",
+  "Видное": "vidnoe",
+  "Владимир": "vladimir",
+  "Волжский": "volzhskiy",
+  "Вологда": "vologda",
+  "Зеленоград": "zelenograd",
+  "Иваново": "ivanovo",
+  "Ижевск": "izhevsk",
+  "Йошкар-Ола": "yoshkar-ola",
+  "Калининград": "kaliningrad",
+  "Калуга": "kaluga",
+  "Киров": "kirov",
+  "Королев": "korolev",
+  "Кострома": "kostroma",
+  "Красногорск": "krasnogorsk",
+  "Люберцы": "lubertsy",
+  "Магнитогорск": "magnitogorsk",
+  "Мурманск": "murmansk",
+  "Мытищи": "mytishchi",
+  "Набережные Челны": "naberezhnye-chelny",
+  "Нальчик": "nalchik",
+  "Нижнекамск": "nizhnekamsk",
+  "Нижний Тагил": "nizhniy-tagil",
+  "Новгород": "novgorod",
+  "Новороссийск": "novorossiysk",
+  "Одинцово": "odintsovo",
+  "Орел": "orel",
+  "Пенза": "penza",
+  "Череповец": "cherepovets",
+  "Сочи": "sochi",
+  "Серпухов": "serpuhov",
+  "Тамбов": "tambov",
+  "Чистополь": "chistopol",
+  "Химки": "himki",
+  "Саранск": "saransk",
+  "Ульяновск": "ulyanovsk",
+  "Ставрополь": "stavropol",
+  "Смоленск": "smolensk",
+  "Старый Оскол": "staryy-oskol",
+  "Таганрог": "taganrog",
+  "Подольск": "podolsk",
+  "Пушкино": "pushkino",
+  "Тверь": "tver",
+  "Севастополь": "sevastopol",
+  "Раменское": "ramenskoe",
+  "Тольятти": "tolyatti",
+  "Саратов": "saratov",
+  "Ярославль": "yaroslavl",
+  "Тула": "tula",
+  "Сургут": "surgut",
+  "Пермь": "perm",
+  "Чебоксары": "cheboksary",
+  "Ростов-на-Дону": "rostov-na-donu",
+  "Сыктывкар": "syktyvkar",
+  "Петрозаводск": "petrozavodsk",
+}
 
 function getVisible(w: number) {
   if (w < 480) return 1
@@ -101,16 +181,20 @@ export function RegionsBlock() {
                 <p style={{ color: "#1a1a1a", fontSize: "clamp(0.8rem, 2.5vw, 1.125rem)", fontWeight: 400 }}>
                   {city.name}
                 </p>
-                <button
+                <Link
+                  href={CITY_TO_SLUG[city.name] ? `/region/${CITY_TO_SLUG[city.name]}` : "/regions"}
                   className="self-start bg-[#4d675a] hover:bg-[#3f5449] text-white font-medium rounded-md transition-colors"
                   style={{
                     padding: "clamp(0.35rem, 1.5vw, 0.5rem) clamp(0.65rem, 2vw, 1rem)",
                     fontSize: "clamp(0.72rem, 2vw, 0.875rem)",
                     minHeight: 40,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    textDecoration: "none",
                   }}
                 >
                   Подробнее
-                </button>
+                </Link>
               </div>
             ))}
           </div>
@@ -131,17 +215,22 @@ export function RegionsBlock() {
         </div>
 
         <div style={{ display: "flex", justifyContent: "center", marginTop: "clamp(1.25rem, 3vw, 3rem)" }}>
-          <button
+          <Link
+            href="/regions"
             className="bg-[#4d675a] hover:bg-[#3f5449] text-white font-bold rounded-xl transition-colors"
             style={{
               padding: "clamp(0.65rem, 2vw, 1rem) clamp(2rem, 8vw, 5rem)",
               fontSize: "clamp(0.82rem, 2.5vw, 1rem)",
               minHeight: 44,
               width: "clamp(200px, 60%, 400px)",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              textDecoration: "none",
             }}
           >
             {reg.buttonLabel}
-          </button>
+          </Link>
         </div>
       </div>
     </section>
