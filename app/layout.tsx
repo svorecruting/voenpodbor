@@ -46,14 +46,20 @@ export default async function RootLayout({
   return (
     <html lang="ru" className="bg-background">
       <head>
-        {/* Preload the LCP hero image at high priority so the browser starts
-            fetching it immediately, before CSS/JS parsing reveals the
-            background-image. Greatly improves Largest Contentful Paint. */}
+        {/* Preload LCP hero image — browser fetches it before CSS reveals background-image */}
         <link
           rel="preload"
           as="image"
           href={initialContent.hero?.heroImage ?? '/soldier.jpg'}
           fetchPriority="high"
+        />
+        {/* Preload hero font — woff2 is 53KB vs 679KB TTF, swap avoids invisible text */}
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          href="/fonts/Capture_it_v5.woff2"
+          crossOrigin="anonymous"
         />
       </head>
       <body className="font-sans antialiased">

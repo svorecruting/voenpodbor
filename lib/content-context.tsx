@@ -63,23 +63,39 @@ export function SiteContentProvider({
   latest.current = content
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Fetch live content from the server once on mount — but only if we weren't
-  // already handed server-rendered content. When initialContent is present the
-  // first paint is already correct, so an extra fetch would just cause churn.
+  // Fetch live content from the server once on mount.
+  //
+  // When initialContent is provided (SSR path), the first paint is already
+  // correct, so we defer the sync fetch until after the browser has painted
+  // (setTimeout 0). This keeps LCP fast while ensuring the admin always sees
+  // the latest saved content — including images changed in a previous session.
   useEffect(() => {
-    if (initialContent) return
     let cancelled = false
-    fetch("/api/content")
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("fetch failed"))))
-      .then((data: SiteContent) => {
-        if (!cancelled) setContent((prev) => ({ ...prev, ...data }))
-      })
-      .catch(() => {
-        // Network/server error — keep defaults so the site still renders.
-      })
-      .finally(() => {
-        if (!cancelled) setLoaded(true)
-      })
+
+    const run = () => {
+      fetch("/api/content")
+        .then((res) => (res.ok ? res.json() : Promise.reject(new Error("fetch failed"))))
+        .then((data: SiteContent) => {
+          if (!cancelled) setContent((prev) => ({ ...prev, ...data }))
+        })
+        .catch(() => {
+          // Network/server error — keep current state so the site still renders.
+        })
+        .finally(() => {
+          if (!cancelled) setLoaded(true)
+        })
+    }
+
+    if (initialContent) {
+      // Already have server content — defer the sync so it never delays LCP.
+      const timer = setTimeout(run, 0)
+      return () => {
+        cancelled = true
+        clearTimeout(timer)
+      }
+    }
+
+    run()
     return () => {
       cancelled = true
     }
