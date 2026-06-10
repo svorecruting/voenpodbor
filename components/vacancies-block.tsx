@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useSiteContent } from "@/lib/content-context"
 
 export function VacanciesBlock() {
@@ -77,7 +78,7 @@ export function VacanciesBlock() {
               </p>
               <div className="divide-y divide-gray-100">
                 {v.vacancies.map((vacancy, i) => (
-                  <div key={i} className="flex items-center justify-between" style={{ padding: "clamp(0.5rem, 1.5vw, 0.75rem) 0", gap: "0.5rem" }}>
+                  <Link key={i} href="/vakansii" className="flex items-center justify-between hover:bg-gray-50 transition-colors rounded-lg" style={{ padding: "clamp(0.5rem, 1.5vw, 0.75rem) 0", gap: "0.5rem", textDecoration: "none" }}>
                     <span className="text-[#1e1e1e]" style={{ fontSize: "clamp(0.75rem, 2vw, 0.875rem)" }}>
                       {vacancy.name}
                       {vacancy.label && (
@@ -90,7 +91,7 @@ export function VacanciesBlock() {
                       </svg>
                       <span className="text-gray-400" style={{ fontSize: "clamp(0.7rem, 1.8vw, 0.875rem)", whiteSpace: "nowrap" }}>подробнее</span>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
