@@ -53,7 +53,7 @@ export function QuizBlock() {
   const handleSubmit = () => {
     const text = buildTelegramMessage()
     const encoded = encodeURIComponent(text)
-    window.open(`https://t.me/+79879871747?text=${encoded}`, "_blank")
+    window.open(`https://t.me/79150259894?text=${encoded}`, "_blank")
     setSubmitted(true)
   }
   const toggleCheckbox = (idx: number, option: string) => {
