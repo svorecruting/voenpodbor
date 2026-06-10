@@ -7,7 +7,7 @@ export function AboutBlock() {
   const { heading, description, stats } = content.aboutPage
 
   return (
-    <section>
+    <section style={{ backgroundColor: "#ffffff" }}>
       <div
         style={{
           maxWidth: 1200,
