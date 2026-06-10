@@ -96,17 +96,22 @@ export function VacanciesBlock() {
               </div>
             </div>
 
-            <button
+            <Link
+              href="/vakansii"
               className="text-white font-semibold rounded-xl hover:opacity-90 transition-opacity w-full"
               style={{
                 backgroundColor: "#4d675a",
                 fontSize: "clamp(0.82rem, 2.5vw, 0.875rem)",
                 padding: "clamp(0.65rem, 2vw, 1rem) clamp(1rem, 3vw, 2rem)",
                 minHeight: 44,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                textDecoration: "none",
               }}
             >
               {v.buttonLabel}
-            </button>
+            </Link>
           </div>
         </div>
       </div>
