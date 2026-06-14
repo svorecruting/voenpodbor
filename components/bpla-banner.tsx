@@ -13,9 +13,9 @@ export function BplaBanner() {
     >
       <div
         className="relative w-full rounded-2xl overflow-hidden"
-        style={{ minHeight: "clamp(180px, 35vw, 440px)" }}
+        style={{ aspectRatio: "16/9" }}
       >
-        {/* Banner image */}
+        {/* Banner image — object-contain so the full image is always visible */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/bpla-banner.webp"
@@ -23,7 +23,7 @@ export function BplaBanner() {
           loading="lazy"
           decoding="async"
           className="absolute inset-0 w-full h-full"
-          style={{ objectFit: "cover", objectPosition: "center center" }}
+          style={{ objectFit: "contain", objectPosition: "center center" }}
         />
 
         {/* Dark overlay for button readability */}
@@ -36,11 +36,8 @@ export function BplaBanner() {
 
         {/* CTA button — bottom-left, same style as hero */}
         <div
-          className="relative z-10 flex items-end"
-          style={{
-            padding: "clamp(1rem, 4vw, 2.5rem)",
-            minHeight: "clamp(180px, 35vw, 440px)",
-          }}
+          className="absolute inset-0 z-10 flex items-end"
+          style={{ padding: "clamp(1rem, 4vw, 2.5rem)" }}
         >
           <Link
             href="https://t.me/+79150259894"
