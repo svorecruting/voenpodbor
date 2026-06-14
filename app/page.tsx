@@ -3,6 +3,7 @@ import { HeroBlock } from "@/components/hero-block"
 import { PaymentsBlock } from "@/components/payments-block"
 import { BonusesBlock } from "@/components/bonuses-block"
 import { ExtraRewardsBlock } from "@/components/extra-rewards-block"
+import { BplaBanner } from "@/components/bpla-banner"
 import { BenefitsBlock } from "@/components/benefits-block"
 import { VacanciesBlock } from "@/components/vacancies-block"
 import { QuizBlock } from "@/components/quiz-block"
@@ -25,6 +26,7 @@ export default function Home() {
         <PaymentsBlock />
         <BonusesBlock />
         <ExtraRewardsBlock />
+        <BplaBanner />
         <BenefitsBlock />
         <VacanciesBlock />
         <QuizBlock />
