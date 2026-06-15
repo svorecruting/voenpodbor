@@ -1,0 +1,43 @@
+// Prisma schema for SQLite — VPS deployment (Beget Ubuntu)
+// Run: npx prisma db push
+// DB file location is set via DATABASE_URL in .env
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// SiteContent — one row per "page" of content.
+//
+// The main site has a single global content blob (slug = "global") that maps
+// to the full SiteContent type in lib/content-types.ts.
+// Additional per-page overrides (e.g. region pages) are stored with their
+// own slug (e.g. "region/moskva").
+// ---------------------------------------------------------------------------
+model Page {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  content   String   // JSON-serialised SiteContent (or partial override)
+  updatedAt DateTime @updatedAt
+
+  @@index([slug])
+}
+
+// ---------------------------------------------------------------------------
+// Upload — tracks every image saved to public/uploads/ on the server disk.
+// ---------------------------------------------------------------------------
+model Upload {
+  id          Int      @id @default(autoincrement())
+  filename    String   // e.g. "1718000000-abc123.jpg"
+  path        String   @unique // relative path served by Next.js, e.g. "/uploads/..."
+  mimeType    String
+  sizeBytes   Int
+  createdAt   DateTime @default(now())
+
+  @@index([path])
+}

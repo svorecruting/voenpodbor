@@ -10,8 +10,22 @@
  */
 
 import { NextResponse } from "next/server"
+import { revalidatePath } from "next/cache"
 import { readContent, writeContent, resetContent } from "@/lib/content-store"
 import type { SiteContent } from "@/lib/content-types"
+
+// Routes that depend on global SiteContent
+const CONTENT_ROUTES = [
+  "/",
+  "/usloviya",
+  "/chto-delat",
+  "/viplaty",
+  "/vakansii",
+  "/regions",
+  "/otzivy",
+  "/faq",
+  "/about",
+]
 
 export const dynamic = "force-dynamic"
 
@@ -27,6 +41,9 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: "Invalid content payload" }, { status: 400 })
     }
     await writeContent(body)
+    // Purge ISR cache for all content-dependent routes
+    for (const route of CONTENT_ROUTES) revalidatePath(route)
+    revalidatePath("/region/[slug]", "page")
     return NextResponse.json({ ok: true })
   } catch (err) {
     console.error("[v0] Failed to write content:", err)

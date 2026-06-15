@@ -1,14 +1,19 @@
 /**
- * Image upload API — saves an uploaded image to Vercel Blob and returns
- * a signed download URL served through /api/image proxy.
+ * Image upload API — saves an uploaded image to public/uploads/ on the
+ * local server disk and records the path in SQLite via Prisma.
  *
  *   POST /api/upload   (multipart/form-data, field "file")
- *     → { url: "/api/image?pathname=uploads/<name>" }
+ *     → { url: "/uploads/<filename>" }
+ *
+ * The returned URL is a plain public path served by Next.js static file
+ * serving, so no proxy route is needed.
  */
 
 import { NextResponse } from "next/server"
-import { put } from "@vercel/blob"
+import { writeFile, mkdir } from "node:fs/promises"
+import { join } from "node:path"
 import crypto from "node:crypto"
+import { prisma } from "@/lib/prisma"
 
 export const dynamic = "force-dynamic"
 
@@ -21,6 +26,9 @@ const ALLOWED: Record<string, string> = {
   "image/svg+xml": "svg",
   "image/avif": "avif",
 }
+
+// Absolute path to the uploads directory on disk
+const UPLOADS_DIR = join(process.cwd(), "public", "uploads")
 
 export async function POST(request: Request) {
   try {
@@ -43,16 +51,31 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Файл слишком большой (макс. 8 МБ)" }, { status: 413 })
     }
 
-    const name = `uploads/${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${ext}`
-    const blob = await put(name, file, {
-      access: "private",
-      addRandomSuffix: false,
-      contentType: file.type,
+    // Ensure the uploads directory exists
+    await mkdir(UPLOADS_DIR, { recursive: true })
+
+    // Generate a unique filename
+    const filename = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${ext}`
+    const filePath = join(UPLOADS_DIR, filename)
+
+    // Write file to disk
+    const buffer = Buffer.from(await file.arrayBuffer())
+    await writeFile(filePath, buffer)
+
+    // The public URL — Next.js serves /public/* as static files
+    const publicPath = `/uploads/${filename}`
+
+    // Record in SQLite so we can track uploads and clean up later
+    await prisma.upload.create({
+      data: {
+        filename,
+        path: publicPath,
+        mimeType: file.type,
+        sizeBytes: file.size,
+      },
     })
 
-    // Return a proxy URL so the private blob is accessible in <img> tags.
-    const proxyUrl = `/api/image?pathname=${encodeURIComponent(blob.pathname)}`
-    return NextResponse.json({ url: proxyUrl })
+    return NextResponse.json({ url: publicPath })
   } catch (err) {
     console.error("[upload] failed:", err)
     return NextResponse.json({ error: "Не удалось загрузить файл" }, { status: 500 })

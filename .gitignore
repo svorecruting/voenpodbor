@@ -25,3 +25,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# VPS local data
+data/
+public/uploads/
+*.db
+*.db-journal
