@@ -10,13 +10,11 @@
  */
 
 import { NextResponse } from "next/server"
-import { writeFile, mkdir } from "node:fs/promises"
-import { join } from "node:path"
 import crypto from "node:crypto"
-import { prisma } from "@/lib/prisma"
 
 export const dynamic = "force-dynamic"
 
+const IS_PRODUCTION = process.env.NODE_ENV === "production"
 const MAX_BYTES = 8 * 1024 * 1024 // 8 MB
 const ALLOWED: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -26,9 +24,6 @@ const ALLOWED: Record<string, string> = {
   "image/svg+xml": "svg",
   "image/avif": "avif",
 }
-
-// Absolute path to the uploads directory on disk
-const UPLOADS_DIR = join(process.cwd(), "public", "uploads")
 
 export async function POST(request: Request) {
   try {
@@ -51,30 +46,24 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Файл слишком большой (макс. 8 МБ)" }, { status: 413 })
     }
 
-    // Ensure the uploads directory exists
-    await mkdir(UPLOADS_DIR, { recursive: true })
-
-    // Generate a unique filename
     const filename = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${ext}`
-    const filePath = join(UPLOADS_DIR, filename)
-
-    // Write file to disk
-    const buffer = Buffer.from(await file.arrayBuffer())
-    await writeFile(filePath, buffer)
-
-    // The public URL — Next.js serves /public/* as static files
     const publicPath = `/uploads/${filename}`
 
-    // Record in SQLite so we can track uploads and clean up later
-    await prisma.upload.create({
-      data: {
-        filename,
-        path: publicPath,
-        mimeType: file.type,
-        sizeBytes: file.size,
-      },
-    })
+    if (IS_PRODUCTION) {
+      // On VPS: write to disk and record in SQLite
+      const { writeFile, mkdir } = await import("node:fs/promises")
+      const { join } = await import("node:path")
+      const { prisma } = await import("@/lib/prisma")
 
+      const uploadsDir = join(process.cwd(), "public", "uploads")
+      await mkdir(uploadsDir, { recursive: true })
+      await writeFile(join(uploadsDir, filename), Buffer.from(await file.arrayBuffer()))
+
+      await prisma.upload.create({
+        data: { filename, path: publicPath, mimeType: file.type, sizeBytes: file.size },
+      })
+    }
+    // In dev (v0.app preview): skip disk/db, just return the would-be URL
     return NextResponse.json({ url: publicPath })
   } catch (err) {
     console.error("[upload] failed:", err)

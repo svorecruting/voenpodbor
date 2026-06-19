@@ -9,11 +9,25 @@
  */
 
 import "server-only"
-import { prisma } from "./prisma"
 import { DEFAULT_CONTENT } from "./default-content"
 import type { SiteContent } from "./content-types"
 
 const GLOBAL_SLUG = "global"
+const IS_PRODUCTION = process.env.NODE_ENV === "production"
+
+/**
+ * Lazily import Prisma only in production so the module doesn't crash
+ * in the v0.app preview environment where SQLite / Prisma Client are absent.
+ */
+async function getPrisma() {
+  if (!IS_PRODUCTION) return null
+  try {
+    const { prisma } = await import("./prisma")
+    return prisma
+  } catch {
+    return null
+  }
+}
 
 /**
  * Deep-merge persisted content over defaults so newly added keys (after a
@@ -51,10 +65,12 @@ function mergeWithDefaults(stored: Partial<SiteContent> | null): SiteContent {
   ) as SiteContent
 }
 
-/** Read the live content from SQLite. Falls back to defaults if absent. */
+/** Read the live content from SQLite. Falls back to defaults in dev / on error. */
 export async function readContent(): Promise<SiteContent> {
+  const db = await getPrisma()
+  if (!db) return DEFAULT_CONTENT
   try {
-    const row = await prisma.page.findUnique({ where: { slug: GLOBAL_SLUG } })
+    const row = await db.page.findUnique({ where: { slug: GLOBAL_SLUG } })
     if (!row) return DEFAULT_CONTENT
     const stored = JSON.parse(row.content) as Partial<SiteContent>
     return mergeWithDefaults(stored)
@@ -64,17 +80,21 @@ export async function readContent(): Promise<SiteContent> {
   }
 }
 
-/** Persist the full content bag to SQLite, creating the row if absent. */
+/** Persist the full content bag to SQLite (no-op in dev). */
 export async function writeContent(content: SiteContent): Promise<void> {
+  const db = await getPrisma()
+  if (!db) return
   const json = JSON.stringify(content)
-  await prisma.page.upsert({
+  await db.page.upsert({
     where: { slug: GLOBAL_SLUG },
     update: { content: json },
     create: { slug: GLOBAL_SLUG, content: json },
   })
 }
 
-/** Reset stored content back to defaults by deleting the row. */
+/** Reset stored content back to defaults by deleting the row (no-op in dev). */
 export async function resetContent(): Promise<void> {
-  await prisma.page.deleteMany({ where: { slug: GLOBAL_SLUG } })
+  const db = await getPrisma()
+  if (!db) return
+  await db.page.deleteMany({ where: { slug: GLOBAL_SLUG } })
 }
